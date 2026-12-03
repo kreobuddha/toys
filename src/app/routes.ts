@@ -11,6 +11,7 @@ export const paths = {
   success: 'success',
   paymentError: 'payment-error',
   sellToUs: 'sell-to-us',
+  sellSuccess: 'sell-to-us/success',
   ourStory: 'our-story',
   journal: 'journal',
   article: (slug = ':slug'): string => `journal/${slug}`,
@@ -45,6 +46,7 @@ export interface Links {
   success: string;
   paymentError: string;
   sellToUs: string;
+  sellSuccess: string;
   ourStory: string;
   journal: string;
   article: (slug: string) => string;
@@ -61,6 +63,7 @@ export const buildLinks = (locale: Locale): Links => {
     success: to(paths.success),
     paymentError: to(paths.paymentError),
     sellToUs: to(paths.sellToUs),
+    sellSuccess: to(paths.sellSuccess),
     ourStory: to(paths.ourStory),
     journal: to(paths.journal),
     article: (slug) => to(paths.article(slug)),

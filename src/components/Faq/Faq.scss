@@ -1,41 +1,57 @@
+@use '@/styles/variables' as *;
+
 .faq {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--color-border);
+  gap: fluid(24px, 12px);
 }
 
-.faq__item {
-  border-bottom: 1px solid var(--color-border);
+// An open answer stands further from the next question than closed questions from each other.
+.faq__item[open]:not(:last-child) {
+  margin-bottom: fluid(24px, 12px);
 }
 
+// A framed row with the design's plus, which becomes a cross while open.
 .faq__question {
-  padding: 16px 0;
-  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: fluid(120px, 64px);
+  padding: 12px fluid(20px, 14px);
+  border: 1.5px solid var(--color-border);
+  border-radius: fluid(16px, 12px);
+  background: var(--white);
+  font-size: font-size(32px);
+  font-weight: 600;
+  line-height: 1.2;
   cursor: pointer;
   list-style: none;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
 
   &::-webkit-details-marker {
     display: none;
   }
 
   &::after {
-    content: '+';
-    color: var(--color-muted);
-    font-size: 20px;
-    line-height: 1;
+    content: '';
+    flex-shrink: 0;
+    width: fluid(40px, 28px);
+    height: fluid(40px, 28px);
+    background: url('/icons/plus.svg') center / contain no-repeat;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--blue-green);
+    outline-offset: 2px;
   }
 }
 
 .faq__item[open] .faq__question::after {
-  content: '−';
+  background-image: url('/icons/xmark.svg');
 }
 
 .faq__answer {
-  margin: 0;
-  padding: 0 0 16px;
-  color: var(--color-muted);
+  margin: fluid(24px, 12px) 0 0;
+  font-size: font-size(28px);
+  line-height: 1.4;
 }

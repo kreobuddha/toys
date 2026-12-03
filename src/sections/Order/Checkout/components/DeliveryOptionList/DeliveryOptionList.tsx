@@ -2,12 +2,11 @@ import './DeliveryOptionList.scss';
 import type { ReactElement } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import clsx from 'clsx';
 import { CURRENCY } from '@/constants/productAttributes';
 import { formatPrice, useLocale } from '@/i18n';
 import type { CheckoutFormValues } from '@sections/Order/Checkout/checkoutForm';
 import type { DeliveryType, IDeliveryChoice } from '@sections/Order/Checkout/deliveryOptions';
-import Radio from '@components/Radio/Radio';
+import OptionCard from '@components/OptionCard/OptionCard';
 
 interface DeliveryOptionListProps {
   choices: readonly IDeliveryChoice[];
@@ -43,27 +42,17 @@ const DeliveryOptionList = ({ choices }: DeliveryOptionListProps): ReactElement 
       <legend className="delivery-options__title">{t('checkout.delivery')}</legend>
       <div className="delivery-options__list">
         {choices.map((choice) => (
-          <label
+          <OptionCard
             key={choice.type}
-            className={clsx(
-              'delivery-options__option',
-              selected === choice.type && 'delivery-options__option--selected'
-            )}
-          >
-            <Radio
-              value={choice.type}
-              {...register('delivery', { required: t('checkout.errors.deliveryRequired') })}
-            />
-            <span className="delivery-options__details">
-              <span className="delivery-options__name">
-                {t(`checkout.methods.${LABELS[choice.type]}.name`)}
-              </span>
-              <span className="delivery-options__hint">
-                {t(`checkout.methods.${LABELS[choice.type]}.hint`)}
-              </span>
-            </span>
-            <span className="delivery-options__price">{priceLabel(choice.price)}</span>
-          </label>
+            selected={selected === choice.type}
+            title={t(`checkout.methods.${LABELS[choice.type]}.name`)}
+            hint={t(`checkout.methods.${LABELS[choice.type]}.hint`)}
+            aside={priceLabel(choice.price)}
+            radio={{
+              value: choice.type,
+              ...register('delivery', { required: t('checkout.errors.deliveryRequired') }),
+            }}
+          />
         ))}
       </div>
       {error && <p className="delivery-options__error">{error}</p>}
