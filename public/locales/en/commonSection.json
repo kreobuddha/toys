@@ -1,36 +1,36 @@
 {
   "home": {
     "heroEyebrow": "Pre-loved + new toys · ages 0–4",
-    "heroTitle": "Good toys deserve another childhood.",
+    "heroTitle": "Good toys deserve\nanother childhood",
     "heroText": "Choose what fits now — pass it on later.",
     "heroShop": "Shop",
     "heroSell": "Sell to us",
     "trust": [
-      "Every toy is here for a reason",
-      "Checked, cleaned & ready to play",
-      "Natural materials first",
-      "Good toys can come back"
+      "Every toy is here\nfor a reason",
+      "Checked, cleaned\n& ready to play",
+      "Natural materials\nfirst",
+      "Good toys can\ncome back"
     ],
     "howTitle": "How it works",
     "how": [
       {
-        "title": "It starts with good toys",
-        "text": "New or pre-loved, every toy is thoughtfully chosen for play.",
+        "title": "It starts with\ngood toys",
+        "text": "New or pre-loved, every\ntoy is thoughtfully chosen\nfor play.",
         "link": "How we choose"
       },
       {
-        "title": "We check and clean them",
+        "title": "We check and\nclean them",
         "text": "So your toy arrives clean, safe and ready to play.",
         "link": "How we care"
       },
       {
-        "title": "Choose a toy that fits now",
+        "title": "Choose a toy\nthat fits now",
         "text": "Discover toys for what your child is learning and loving right now.",
         "link": "Explore toys"
       },
       {
-        "title": "Outgrown it? Pass it on",
-        "text": "Still in good condition? Sell it to us and we’ll get it ready for the next child.",
+        "title": "Outgrown it?\nPass it on",
+        "text": "Still in good condition?\nSell it to us and we’ll get it\nready for the next child.",
         "link": "Sell to us"
       }
     ],
@@ -46,11 +46,11 @@
     "activities": {
       "0-6": [
         {
-          "title": "Sensory discovery",
+          "title": "Sensory\ndiscovery",
           "text": "Exploring textures, patterns and reflections through looking and touching."
         },
         {
-          "title": "Reaching & grasping",
+          "title": "Reaching &\ngrasping",
           "text": "Reaching for toys, holding them and turning them in little hands."
         },
         {

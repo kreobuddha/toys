@@ -71,6 +71,7 @@
   font-weight: 700;
   font-size: font-size(50px);
   line-height: 1;
+  @include design-breaks;
 }
 
 .footer__location {
