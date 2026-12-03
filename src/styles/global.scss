@@ -41,21 +41,23 @@
     --font-size-#{math.div($size, 1px)}: #{$size};
   }
 
-  @include laptop {
-    @each $size, $steps in $font-sizes {
-      --font-size-#{math.div($size, 1px)}: #{list.nth($steps, 1)};
+  @each $below, $share in $font-steps {
+    @media (max-width: $below - 1px) {
+      @each $size, $steps in $font-sizes {
+        --font-size-#{math.div($size, 1px)}: #{font-step($size, $share)};
+      }
     }
   }
 
   @include tablet {
     @each $size, $steps in $font-sizes {
-      --font-size-#{math.div($size, 1px)}: #{list.nth($steps, 2)};
+      --font-size-#{math.div($size, 1px)}: #{list.nth($steps, 1)};
     }
   }
 
   @include mobile {
     @each $size, $steps in $font-sizes {
-      --font-size-#{math.div($size, 1px)}: #{list.nth($steps, 3)};
+      --font-size-#{math.div($size, 1px)}: #{list.nth($steps, 2)};
     }
   }
 }
@@ -79,6 +81,9 @@ body {
   background: var(--color-bg);
   // The design sets text to auto line height; blocks with a set leading declare it.
   line-height: normal;
+  // macOS thickens text by default; the design tool does not.
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 h1,
@@ -86,7 +91,7 @@ h2,
 h3 {
   font-family: var(--font-display);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: normal;
 }
 
 img {

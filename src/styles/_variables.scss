@@ -3,7 +3,6 @@
 
 $bp-tablet: 768px;
 $bp-desktop: 1024px;
-$bp-wide: 1440px;
 
 // The design is drawn on a 1920px frame with 100px side margins.
 $design-width: 1920px;
@@ -20,122 +19,122 @@ $container-max: 1720px;
 $container-pad: fluid(100px, 16px);
 
 /**
- * Font sizes as drawn in the design (1920px frame), with the fixed sizes they step down to
- * on laptops (below 1440px, from 30px up), tablets and phones. Components use `font-size(28px)`; global.scss turns the map into
- * `--font-size-*` properties and swaps their values at the breakpoints.
+ * Font sizes as drawn in the design (1920px frame), with the fixed sizes for tablets and phones.
+ * Components use `font-size(28px)`; global.scss turns the map into `--font-size-*` properties and
+ * swaps their values at the breakpoints. Between a tablet and the full frame the sizes step down by
+ * `$font-steps`.
  */
 $font-sizes: (
   12px: (
     12px,
     12px,
-    12px,
   ),
   16px: (
-    16px,
     16px,
     14px,
   ),
   18px: (
     18px,
-    18px,
     15px,
   ),
   20px: (
-    20px,
     20px,
     15px,
   ),
   22px: (
     22px,
-    22px,
     16px,
   ),
   24px: (
-    24px,
     22px,
     16px,
   ),
   26px: (
-    26px,
     22px,
     17px,
   ),
   28px: (
-    28px,
     22px,
     17px,
   ),
   30px: (
-    26px,
     24px,
     18px,
   ),
   32px: (
-    28px,
     24px,
     18px,
   ),
   34px: (
-    30px,
     26px,
     20px,
   ),
   36px: (
-    32px,
     28px,
     22px,
   ),
   40px: (
-    32px,
     30px,
     24px,
   ),
   48px: (
-    40px,
     36px,
     28px,
   ),
   50px: (
-    40px,
     36px,
     28px,
   ),
   64px: (
-    52px,
     44px,
     32px,
   ),
   72px: (
-    56px,
     48px,
     34px,
   ),
   80px: (
-    64px,
     52px,
     36px,
   ),
   94px: (
-    64px,
     48px,
     40px,
   ),
   98px: (
-    64px,
     48px,
     40px,
   ),
   120px: (
-    92px,
     64px,
     44px,
   ),
   140px: (
-    108px,
     72px,
     48px,
   ),
 );
+
+/**
+ * Screens narrower than the key show the sizes at the given share of the design. The share is the
+ * width the step starts from over 1920px, so text keeps its proportion to the layout, which shrinks
+ * with the viewport, and lines break where the design breaks them.
+ */
+$font-steps: (
+  1920px: math.div(1728, 1920),
+  1728px: math.div(1536, 1920),
+  1536px: math.div(1440, 1920),
+  1440px: math.div(1280, 1920),
+  1280px: math.div(1152, 1920),
+  1152px: math.div(1024, 1920),
+);
+
+/** The smallest size a step may bring text down to. */
+$font-step-floor: 16px;
+
+@function font-step($size, $share) {
+  @return math.max(math.round($size * $share), math.min($size, $font-step-floor));
+}
 
 @function font-size($size) {
   @if not map.has-key($font-sizes, $size) {
