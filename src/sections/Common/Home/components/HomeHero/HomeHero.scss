@@ -64,11 +64,6 @@
   display: flex;
   flex-direction: column;
   gap: fluid(30px, 12px);
-  max-width: fluid(923px, 320px);
-
-  @include tablet {
-    max-width: none;
-  }
 }
 
 .home-hero__eyebrow {
@@ -84,6 +79,7 @@
   font-weight: 900;
   font-size: font-size(98px);
   line-height: 1;
+  @include design-breaks;
   color: var(--brown);
 }
 

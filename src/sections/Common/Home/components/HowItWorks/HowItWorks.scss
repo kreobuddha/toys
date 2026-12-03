@@ -82,19 +82,20 @@
 }
 
 .how-it-works__step-title {
-  max-width: 9em;
   margin: 0;
   font-family: var(--font-body);
   font-weight: 600;
   font-size: font-size(40px);
-  line-height: 1.2;
+  line-height: normal;
+  @include design-breaks;
 }
 
 .how-it-works__step-text {
   flex: 1;
   margin: 0 0 fluid(20px, 8px);
   font-size: font-size(28px);
-  line-height: 1.2;
+  line-height: normal;
+  @include design-breaks;
 }
 
 .how-it-works__link {
