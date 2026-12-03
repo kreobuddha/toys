@@ -57,7 +57,7 @@ src/
 | `icons/`           | Interface icons                                                    |
 | `illustrations/`   | Drawings and decorative shapes                                     |
 | `photos/`          | Photographs                                                        |
-| `toys/color/`      | Toy drawings in full colour                                        |
+| `toys/color/`      | Toy drawings in full colour, in the design's 320px frame           |
 | `toys/silhouette/` | The same toys in one colour; also masks for the falling background |
 | `locales/`         | Translations                                                       |
 | `config.json`      | Runtime config, rewritten by the container on start                |
