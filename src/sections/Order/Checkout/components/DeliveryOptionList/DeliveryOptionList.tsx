@@ -33,6 +33,11 @@ const DeliveryOptionList = ({ choices }: DeliveryOptionListProps): ReactElement 
   const selected = watch('delivery');
   const error = errors.delivery?.message;
 
+  const priceLabel = (price?: number): string => {
+    if (price === undefined) return '—';
+    return price === 0 ? t('checkout.free') : formatPrice(price, CURRENCY, locale);
+  };
+
   return (
     <fieldset className="delivery-options" aria-invalid={error ? true : undefined}>
       <legend className="delivery-options__title">{t('checkout.delivery')}</legend>
@@ -57,11 +62,7 @@ const DeliveryOptionList = ({ choices }: DeliveryOptionListProps): ReactElement 
                 {t(`checkout.methods.${LABELS[choice.type]}.hint`)}
               </span>
             </span>
-            <span className="delivery-options__price">
-              {choice.price === 0
-                ? t('checkout.free')
-                : formatPrice(choice.price, CURRENCY, locale)}
-            </span>
+            <span className="delivery-options__price">{priceLabel(choice.price)}</span>
           </label>
         ))}
       </div>

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useLinks } from '@/app/useLinks';
+import { fieldViolationsOf } from '@/utils/apiError';
 import Button from '@components/Button/Button';
 import Input from '@components/Input/Input';
 import { useSubscribeToLaunchMutation } from '@sections/Shop/api/launchApi';
@@ -24,6 +25,7 @@ const LaunchSignup = (): ReactElement => {
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<LaunchForm>({ defaultValues: { email: '' } });
 
@@ -32,8 +34,16 @@ const LaunchSignup = (): ReactElement => {
     try {
       await subscribe({ email: email.trim() }).unwrap();
       setDone(true);
-    } catch {
-      setFailed(true);
+    } catch (error) {
+      // The backend is stricter about addresses than the pattern: say so instead of "try again".
+      const violation = fieldViolationsOf(error).email;
+      if (violation) {
+        const message =
+          violation === 'REQUIRED' ? t('launch.emailRequired') : t('launch.emailInvalid');
+        setError('email', { message }, { shouldFocus: true });
+      } else {
+        setFailed(true);
+      }
     }
   };
 

@@ -27,6 +27,8 @@
         "hint": "Collect from our point in Amsterdam"
       }
     },
+    "deliveryPricesError": "We couldn’t load the delivery prices.",
+    "retry": "Try again",
     "details": "Delivery details",
     "address": "Delivery address",
     "postcode": "Postcode",

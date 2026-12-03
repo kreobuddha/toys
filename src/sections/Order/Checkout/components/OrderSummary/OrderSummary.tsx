@@ -15,7 +15,7 @@ interface OrderSummaryProps {
   items: ICartItem[];
   previews: ICartItemPreview[];
   subtotal: number;
-  /** Undefined until a delivery method is chosen. */
+  /** Undefined until a delivery method is chosen and priced. */
   deliveryCost?: number;
   onRemove: (productId: number) => void;
   onSetQuantity: (productId: number, quantity: number) => void;
