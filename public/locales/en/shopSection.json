@@ -28,7 +28,10 @@
     "category": "Category",
     "brand": "Brand",
     "age": "Age",
+    "material": "Material",
+    "dimensions": "Dimensions",
     "condition": "Condition",
+    "conditionNotes": "Condition notes",
     "outOfStock": "Sold out",
     "description": "Description",
     "notFound": "This toy is no longer available.",
@@ -37,6 +40,7 @@
     "enlarge": "Enlarge image",
     "buyback": "Sell it back to us later and get some of your money back.",
     "buybackLink": "How buyback works",
+    "included": "What’s included",
     "details": "Product details",
     "relatedArticles": "Related articles",
     "addToCart": "Add to cart"

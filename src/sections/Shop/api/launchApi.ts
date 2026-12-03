@@ -5,7 +5,7 @@ export const launchApi = api.injectEndpoints({
   endpoints: (build) => ({
     /** Remembers an email to notify when the shop opens; a repeat is not an error. */
     subscribeToLaunch: build.mutation<ISubscribeToLaunchResponse, ISubscribeToLaunchRequest>({
-      query: (data) => ({ url: '/launch-subscriptions', method: 'post', data }),
+      query: (data) => ({ url: '/launch-notifications', method: 'post', data }),
     }),
   }),
 });

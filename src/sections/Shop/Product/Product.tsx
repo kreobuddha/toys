@@ -74,7 +74,10 @@ const Product = (): ReactElement => {
           // "Others" is the catalog's placeholder for a toy without a public brand.
           value: product.brand?.slug === OTHERS_BRAND_SLUG ? '' : (product.brand?.name ?? ''),
         },
+        { label: t('product.material'), value: product.material ?? '' },
+        { label: t('product.dimensions'), value: product.dimensions ?? '' },
         { label: t('product.condition'), value: labels.condition(product.condition) },
+        { label: t('product.conditionNotes'), value: product.conditionNotes ?? '' },
       ])
     : [];
 
@@ -146,6 +149,16 @@ const Product = (): ReactElement => {
                   <h2 className="product__section-title">{t('product.description')}</h2>
                   <p className="product__description">{product.description}</p>
                 </section>
+              )}
+
+              {product.setContents && (
+                <details className="product__section product__details" open>
+                  <summary className="product__section-title product__summary">
+                    {t('product.included')}
+                    <img src="/icons/chevron-down.svg" alt="" className="product__chevron" />
+                  </summary>
+                  <p className="product__description">{product.setContents}</p>
+                </details>
               )}
 
               {details.length > 0 && (
