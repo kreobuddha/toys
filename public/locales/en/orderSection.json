@@ -6,6 +6,7 @@
     "contact": "Contact details",
     "name": "Full name",
     "email": "Email address",
+    "emailHint": "We’ll send your order confirmation here.",
     "phone": "Phone number (optional)",
     "delivery": "Delivery options",
     "free": "Free",
@@ -60,7 +61,6 @@
     "total": "Total",
     "previousTotal": "Previous total",
     "vatNote": "We don’t charge VAT under the Dutch small businesses scheme (KOR).",
-    "backToShop": "Back to shop",
     "notice": {
       "gone": {
         "title": "A toy is no longer available",
@@ -95,9 +95,9 @@
       "updateQuantity": "Update quantity to {{count}}",
       "acceptPrice": "Accept new price"
     },
-    "blocked": "Resolve the highlighted item in your order before proceeding to payment.",
     "pay": "Proceed to payment",
     "paying": "Redirecting to payment…",
-    "submitError": "Could not create the order. Please try again."
+    "submitError": "Could not create the order. Please try again.",
+    "backToCart": "Back to cart"
   }
 }

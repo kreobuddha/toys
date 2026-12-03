@@ -187,6 +187,7 @@ const Checkout = (): ReactElement => {
                     type="email"
                     label={t('checkout.email')}
                     autoComplete="email"
+                    hint={t('checkout.emailHint')}
                     error={errors.email?.message}
                     {...register('email', {
                       required: t('checkout.errors.emailRequired'),
@@ -235,9 +236,6 @@ const Checkout = (): ReactElement => {
                 <Button type="submit" disabled={blocked} loading={isSubmitting}>
                   {isSubmitting ? t('checkout.paying') : t('checkout.pay')}
                 </Button>
-                {problems.length > 0 && (
-                  <p className="checkout__blocked">{t('checkout.blocked')}</p>
-                )}
               </div>
             </form>
           </FormProvider>
