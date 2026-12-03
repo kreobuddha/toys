@@ -33,11 +33,18 @@
   }
 }
 
+// The cards span the content and the arrows stand in the page's side margins.
 .reviews__carousel {
   display: flex;
   align-items: center;
-  gap: 20px;
-  width: 100%;
+  gap: fluid(20px, 8px);
+  width: calc(100% + 2 * #{$container-pad});
+  margin-inline: calc(-1 * #{$container-pad});
+
+  @include tablet {
+    width: 100%;
+    margin-inline: 0;
+  }
 
   @include mobile {
     gap: 8px;
@@ -55,7 +62,7 @@
   }
 
   img {
-    width: 80px;
+    width: fluid(80px, 40px);
     height: auto;
 
     @include tablet {
@@ -75,7 +82,7 @@
 
 // Three cards per page, each page exactly one track wide, snapping into place.
 .reviews__track {
-  --gap: 32px;
+  --gap: #{fluid(32px, 16px)};
 
   display: grid;
   grid-auto-flow: column;
@@ -101,7 +108,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 20px;
-  padding: 40px;
+  padding: fluid(40px, 20px);
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.8);
   scroll-snap-align: start;
