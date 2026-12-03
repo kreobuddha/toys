@@ -38,7 +38,10 @@ const OrderSummary = ({
   const price = (cents: number): string => formatPrice(cents, CURRENCY, locale);
   const previewOf = (id: number): ICartItemPreview | undefined =>
     previews.find((preview) => preview.productId === id);
-  const hasProblems = items.some((item) => problemOf(previewOf(item.productId)));
+  const problems = items.flatMap((item) => problemOf(previewOf(item.productId)) ?? []);
+  const hasProblems = problems.length > 0;
+  // The design leaves the link out when all there is to do is to remove a toy that is gone.
+  const offersShop = problems.some((problem) => problem !== 'gone');
 
   const renderItem = (item: ICartItem, newPrice?: number): ReactElement => (
     <div className="order-summary__item">
@@ -179,7 +182,7 @@ const OrderSummary = ({
         <span className="order-summary__total-value">{price(subtotal + (deliveryCost ?? 0))}</span>
       </p>
       <p className="order-summary__note">{t('checkout.vatNote')}</p>
-      {hasProblems && (
+      {offersShop && (
         <Link to={links.shop} className="order-summary__back">
           {t('checkout.backToShop')}
         </Link>
