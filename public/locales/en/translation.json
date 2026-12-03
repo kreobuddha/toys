@@ -18,12 +18,8 @@
     "prev": "Previous",
     "next": "Next"
   },
-  "combobox": {
-    "loading": "Searching…",
-    "empty": "No matches"
-  },
   "footer": {
-    "tagline": "Thoughtfully chosen toys, carefully checked — and easy to pass on when the time comes.",
+    "tagline": "Thoughtfully chosen\ntoys, carefully checked\n— and easy to pass on\nwhen the time comes.",
     "location": "Amsterdam, Netherlands",
     "email": "thekeepers@gmail.com",
     "emailCaption": "replies in 1–2 business days",
@@ -75,17 +71,19 @@
     "cartTotalTooLarge": "This order is too large to pay for online. Remove a few toys and try again."
   },
   "address": {
-    "city": "City",
-    "addressLine": "Street and house number",
-    "addressLinePlaceholder": "e.g. Herengracht 611",
-    "apartment": "Apartment (optional)",
     "postcode": "Postcode",
-    "country": "Country",
-    "countryNetherlands": "Netherlands",
-    "invalidAddressLine": "Enter the street and house number, like Herengracht 611.",
-    "invalidPostcode": "Enter a Dutch postcode, like 1012 AB.",
-    "nlOnly": "We deliver within the Netherlands only.",
-    "required": "This field is required"
+    "postcodePlaceholder": "1234 AB",
+    "houseNumber": "House number",
+    "street": "Street",
+    "city": "City",
+    "errors": {
+      "postcodeRequired": "Enter your postcode.",
+      "postcodeInvalid": "Enter a Dutch postcode, for example 1012 AB.",
+      "houseNumberRequired": "Enter your house number.",
+      "houseNumberInvalid": "Enter the house number, for example 12 or 12A.",
+      "streetRequired": "Enter your street name.",
+      "cityRequired": "Enter your city."
+    }
   },
   "brand": {
     "name": "The Keepers",

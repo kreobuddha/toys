@@ -18,7 +18,9 @@ import type { IAddress } from '@/types/address';
 import type { ICreateOrderRequest, IPreviewCartRequest } from '@/types/order';
 import { errorReasonOf, fieldViolationsOf } from '@/utils/apiError';
 import { isNlPostcode, normalizePostcode } from '@/utils/nlAddress';
-import { useDebouncedValue } from '@components/AddressFields/useDebouncedValue';
+import AddressForm from '@components/AddressForm/AddressForm';
+import { parseHouseNumber, toAddress } from '@components/AddressForm/addressFormValues';
+import { useDebouncedValue } from '@components/AddressForm/useDebouncedValue';
 import Button from '@components/Button/Button';
 import Input from '@components/Input/Input';
 import {
@@ -28,19 +30,13 @@ import {
 } from '@sections/Order/api/ordersApi';
 import { saveLastOrder } from '@sections/Order/lastOrder';
 import { problemOf } from './cartProblems';
-import {
-  CHECKOUT_DEFAULTS,
-  parseHouseNumber,
-  toCheckoutAddress,
-  type CheckoutFormValues,
-} from './checkoutForm';
+import { CHECKOUT_DEFAULTS, type CheckoutFormValues } from './checkoutForm';
 import {
   REFERENCE_ADDRESS,
   needsAddress,
   toDeliveryChoices,
   toOrderDelivery,
 } from './deliveryOptions';
-import AddressForm from './components/AddressForm/AddressForm';
 import CartNotice from './components/CartNotice/CartNotice';
 import DeliveryOptionList from './components/DeliveryOptionList/DeliveryOptionList';
 import OrderSummary from './components/OrderSummary/OrderSummary';
@@ -123,7 +119,7 @@ const Checkout = (): ReactElement => {
   const onSubmit = async (values: CheckoutFormValues): Promise<void> => {
     setSubmitError(null);
     if (!values.delivery) return;
-    const address = needsAddress(values.delivery) ? toCheckoutAddress(values) : undefined;
+    const address = needsAddress(values.delivery) ? toAddress(values) : undefined;
     if (needsAddress(values.delivery) && !address) return;
     if (values.delivery === 'DELIVERY_OPTION_TYPE_POSTNL_PICKUP_POINT' && !values.pickupPoint) {
       form.setError('pickupPoint', { message: t('checkout.errors.pickupRequired') });
@@ -221,7 +217,15 @@ const Checkout = (): ReactElement => {
               {showDetails && (
                 <div className="checkout__card checkout__card--details">
                   <h2 className="checkout__legend">{t('checkout.details')}</h2>
-                  {needsAddress(delivery) ? <AddressForm /> : <PickupPointPicker />}
+                  {needsAddress(delivery) ? (
+                    <AddressForm
+                      title={t('checkout.address')}
+                      notesLabel={t('checkout.deliveryNotes')}
+                      notesPlaceholder={t('checkout.deliveryNotesPlaceholder')}
+                    />
+                  ) : (
+                    <PickupPointPicker />
+                  )}
                 </div>
               )}
 

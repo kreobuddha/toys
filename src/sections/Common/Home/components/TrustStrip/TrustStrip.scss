@@ -22,10 +22,10 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  max-width: 12em;
   font-size: font-size(28px);
   font-weight: 700;
   line-height: 1.1;
+  @include design-breaks;
 
   img {
     width: fluid(52px, 32px);

@@ -1,36 +1,36 @@
 {
   "home": {
     "heroEyebrow": "Pre-loved + new toys · ages 0–4",
-    "heroTitle": "Good toys deserve another childhood.",
+    "heroTitle": "Good toys deserve\nanother childhood",
     "heroText": "Choose what fits now — pass it on later.",
     "heroShop": "Shop",
     "heroSell": "Sell to us",
     "trust": [
-      "Every toy is here for a reason",
-      "Checked, cleaned & ready to play",
-      "Natural materials first",
-      "Good toys can come back"
+      "Every toy is here\nfor a reason",
+      "Checked, cleaned\n& ready to play",
+      "Natural materials\nfirst",
+      "Good toys can\ncome back"
     ],
     "howTitle": "How it works",
     "how": [
       {
-        "title": "It starts with good toys",
-        "text": "New or pre-loved, every toy is thoughtfully chosen for play.",
+        "title": "It starts with\ngood toys",
+        "text": "New or pre-loved, every\ntoy is thoughtfully chosen\nfor play.",
         "link": "How we choose"
       },
       {
-        "title": "We check and clean them",
+        "title": "We check and\nclean them",
         "text": "So your toy arrives clean, safe and ready to play.",
         "link": "How we care"
       },
       {
-        "title": "Choose a toy that fits now",
+        "title": "Choose a toy\nthat fits now",
         "text": "Discover toys for what your child is learning and loving right now.",
         "link": "Explore toys"
       },
       {
-        "title": "Outgrown it? Pass it on",
-        "text": "Still in good condition? Sell it to us and we’ll get it ready for the next child.",
+        "title": "Outgrown it?\nPass it on",
+        "text": "Still in good condition?\nSell it to us and we’ll get it\nready for the next child.",
         "link": "Sell to us"
       }
     ],
@@ -46,11 +46,11 @@
     "activities": {
       "0-6": [
         {
-          "title": "Sensory discovery",
+          "title": "Sensory\ndiscovery",
           "text": "Exploring textures, patterns and reflections through looking and touching."
         },
         {
-          "title": "Reaching & grasping",
+          "title": "Reaching &\ngrasping",
           "text": "Reaching for toys, holding them and turning them in little hands."
         },
         {
@@ -185,61 +185,101 @@
     "contactText": "Questions about an order or a toy you would like to pass on? Write to us at hello@example.com."
   },
   "sellToUs": {
-    "title": "Sell your toys",
-    "intro": "Has your child outgrown their toys? Pass them on to a new family and get paid for it.",
+    "title": "Sell to us",
     "howTitle": "How it works",
     "how": [
       {
-        "title": "Tell us what you have",
-        "text": "Fill in the form below with a short description of the toys and your contact details."
+        "title": "Toy pickup",
+        "note": ""
       },
       {
-        "title": "We make an offer",
-        "text": "Within two working days we reply with a price or ask for a couple of photos."
+        "title": "Selection, evaluation & care",
+        "note": "(with an option for us to take unsuitable toys to a consignment shop)"
       },
       {
-        "title": "Ship or drop off",
-        "text": "Send the toys to us or bring them to our point in Amsterdam. We pay once they arrive."
+        "title": "We list them on the platform — you get paid",
+        "note": ""
       }
     ],
-    "acceptTitle": "What we accept",
-    "acceptText": "Wooden and plastic educational toys, construction sets, puzzles, musical instruments, role-play sets and children's books. Complete, clean and without safety recalls.",
-    "faqTitle": "Frequently asked",
+    "howDetails": "Click for details",
+    "formTitle": "Form",
+    "name": "Full name",
+    "email": "Email address",
+    "phone": "Phone number (optional)",
+    "delivery": "Delivery options",
+    "deliveryHome": "Home collection",
+    "deliveryHomeHint": "Amsterdam only",
+    "deliveryError": "We couldn’t load the delivery options.",
+    "retry": "Try again",
+    "pickupDetails": "Pickup details",
+    "pickupAddress": "Pickup address",
+    "pickupNotes": "Pickup notes (optional)",
+    "pickupNotesPlaceholder": "Apartment, floor or pickup instructions",
+    "toysTitle": "Toys info",
+    "toysLead": "Want a preliminary estimate? Describe your toys",
+    "toy": "Toy {{number}}",
+    "toyDescription": "Description",
+    "removeToy": "Remove toy",
+    "addToy": "Add more toys",
+    "photos": {
+      "title": "Pictures",
+      "optional": "(optional)",
+      "count": "{{count}} / {{max}}",
+      "hint": "Photos help us give you a more accurate estimate.",
+      "upload": "Upload photos",
+      "drag": "or drag them here",
+      "limits": "JPG, PNG or HEIC · up to 10 MB each · max 20",
+      "remove": "Remove photo {{name}}",
+      "uploading": "Uploading…",
+      "failed": "Upload failed",
+      "retry": "Try again",
+      "wrongType": "Only JPG, PNG and HEIC photos can be added.",
+      "tooLarge": "Photos can be up to 10 MB each.",
+      "tooMany": "You can add up to 20 photos of a toy.",
+      "wait": "Photos are still uploading. Please wait a moment.",
+      "fix": "Some photos couldn’t be uploaded. Try again or remove them to continue."
+    },
+    "submit": "Submit",
+    "sending": "Sending…",
+    "errors": {
+      "name": "Enter your full name.",
+      "email": "Enter your email address.",
+      "emailInvalid": "Enter a valid email address, for example name@example.com.",
+      "delivery": "Choose a delivery option.",
+      "description": "Describe the toy.",
+      "submit": "Could not send the request. Please try again."
+    },
+    "faqTitle": "FAQ",
+    "faqHeading": "Questions about selling",
+    "faqLead": "Everything you need to know before handing over your toys.",
     "faq": [
       {
-        "q": "How much do you pay?",
-        "a": "Typically 30–50% of the resale price, depending on condition and demand. We tell you the amount before you ship."
+        "q": "What kind of toys do you accept?",
+        "a": "We accept wooden toys in good condition: no broken parts, no mold, safe paint. Brands like Grimm’s, PlanToys and Hape are especially welcome."
       },
       {
-        "q": "What if a piece is missing?",
-        "a": "Tell us in the form. Some sets are fine with a piece missing, others are not; we will let you know."
+        "q": "How much will I get for my toys?",
+        "a": "[Answer to be confirmed.]"
       },
       {
-        "q": "Who pays for shipping?",
-        "a": "We do. After accepting the offer you get a prepaid label."
+        "q": "When do I get paid?",
+        "a": "[Answer to be confirmed.]"
       },
       {
-        "q": "Can I donate instead?",
-        "a": "Of course. Just mention it in the message and we will put the toys into circulation for free."
+        "q": "What happens to toys you can’t sell?",
+        "a": "[Answer to be confirmed.]"
+      },
+      {
+        "q": "Do you collect outside Amsterdam?",
+        "a": "Our buyback service is currently available only within the Netherlands. Home visits are available only in Amsterdam."
+      },
+      {
+        "q": "Do I need to clean the toys first?",
+        "a": "[Answer to be confirmed.]"
       }
     ],
-    "formTitle": "Tell us about your toys",
-    "name": "Your name",
-    "email": "Email",
-    "phone": "Phone (optional)",
-    "message": "What toys do you have?",
-    "messagePlaceholder": "E.g. a wooden marble run (complete), 50 magnetic tiles, a few puzzles for ages 3–5",
-    "delivery": "How will the toys reach us?",
-    "deliveryHome": "Collect them from me",
-    "deliveryHomeHint": "We come to you within Amsterdam.",
-    "deliveryNotes": "Anything we should know? (optional)",
-    "deliveryNotesPlaceholder": "E.g. ring the top bell, the boxes are heavy",
-    "submit": "Send request",
-    "sending": "Sending…",
-    "required": "This field is required",
-    "invalidEmail": "Enter a valid email address",
-    "success": "Thank you! We have received your request and will reply within two working days.",
-    "error": "Could not send the request. Please try again."
+    "questions": "Still have questions?",
+    "contact": "Contact us"
   },
   "success": {
     "paidTitle": "Thanks for your order!",
@@ -250,5 +290,11 @@
     "failedTitle": "Payment wasn’t completed",
     "failedText": "Oops, your order hasn’t been placed. You can go back to your cart and try again.",
     "backToCart": "Back to cart"
+  },
+  "sellSuccess": {
+    "title": "Thanks for your sell request!",
+    "text": "Your request {{request}} is confirmed. We’ll email the details to {{email}}.",
+    "textNoRequest": "Your request is confirmed. We’ll email you the details.",
+    "continue": "Continue selling"
   }
 }

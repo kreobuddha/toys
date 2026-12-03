@@ -36,7 +36,7 @@ export interface ISubmitOfferRequest {
   phone?: string;
   deliveryInfo: ISellDeliveryInfo;
   description?: string;
-  /** Identifiers from CreatePhotoUpload; the form does not upload photos yet. */
+  /** Identifiers from CreatePhotoUpload, in display order. */
   photoUploadIds?: string[];
   /** One UUID per submission, reused on a retry, so a repeat creates no second offer. */
   requestId: string;

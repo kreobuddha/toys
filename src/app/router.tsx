@@ -12,6 +12,7 @@ import { LEGAL_PAGES, paths, type IRouteHandle } from './routes';
 const Home = lazy(() => import('@sections/Common/Home/Home'));
 const OurStory = lazy(() => import('@sections/Common/OurStory/OurStory'));
 const SellToUs = lazy(() => import('@sections/Common/SellToUs/SellToUs'));
+const SellSuccess = lazy(() => import('@sections/Common/SellSuccess/SellSuccess'));
 const Success = lazy(() => import('@sections/Common/Success/Success'));
 const PaymentError = lazy(() => import('@sections/Common/PaymentError/PaymentError'));
 const NotFound = lazy(() => import('@sections/Common/NotFound/NotFound'));
@@ -58,6 +59,7 @@ export const router = createBrowserRouter(
             { path: paths.success, element: <Success /> },
             { path: paths.paymentError, element: <PaymentError /> },
             { path: paths.sellToUs, element: <SellToUs /> },
+            { path: paths.sellSuccess, element: <SellSuccess /> },
             { path: paths.ourStory, element: <OurStory /> },
             { path: paths.journal, element: <Journal /> },
             { path: paths.article(), element: <Article /> },

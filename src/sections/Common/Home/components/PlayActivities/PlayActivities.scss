@@ -226,6 +226,7 @@
   font-weight: 600;
   font-size: font-size(40px);
   line-height: normal;
+  @include design-breaks;
 
   &--hover {
     font-size: font-size(32px);
