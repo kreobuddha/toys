@@ -3,53 +3,42 @@ import type { DeliveryOptionType, IDeliveryOption, IOrderDelivery } from '@/type
 
 export type DeliveryType = Exclude<DeliveryOptionType, 'DELIVERY_OPTION_TYPE_UNSPECIFIED'>;
 
-/** The order the checkout lists the methods in, whatever order the backend sends. */
-export const DELIVERY_ORDER: readonly DeliveryType[] = [
+/**
+ * The methods the design offers, in its order. The backend also knows CUSTOMER_PICKUP, which the
+ * design does not have; prices come from GetAvailableDeliveryOptions.
+ */
+const OFFERED_METHODS: readonly DeliveryType[] = [
   'DELIVERY_OPTION_TYPE_LOCAL_DELIVERY',
   'DELIVERY_OPTION_TYPE_POSTNL_PICKUP_POINT',
   'DELIVERY_OPTION_TYPE_POSTNL_HOME',
-  'DELIVERY_OPTION_TYPE_CUSTOMER_PICKUP',
 ];
 
 export interface IDeliveryChoice {
   type: DeliveryType;
-  /** Euro cents. */
-  price: number;
+  /** Euro cents; absent until the backend has priced the method. */
+  price?: number;
 }
 
 /**
- * The three methods and prices the design shows. Temporary: the checkout lists these instead of
- * asking GetAvailableDeliveryOptions until the backend answers it as the design needs.
+ * The shop's own address. The backend prices delivery only for an address, and the checkout shows
+ * prices before the customer has typed theirs.
  */
-export const DESIGN_DELIVERY_CHOICES: readonly IDeliveryChoice[] = [
-  { type: 'DELIVERY_OPTION_TYPE_LOCAL_DELIVERY', price: 500 },
-  { type: 'DELIVERY_OPTION_TYPE_POSTNL_PICKUP_POINT', price: 700 },
-  { type: 'DELIVERY_OPTION_TYPE_POSTNL_HOME', price: 700 },
-];
-
-const isKnownType = (type: DeliveryOptionType): type is DeliveryType =>
-  DELIVERY_ORDER.includes(type as DeliveryType);
+export const REFERENCE_ADDRESS: Partial<IAddress> = { postalCode: '1065GS', houseNumber: '136' };
 
 /** Methods delivering to the customer's own address. */
 export const needsAddress = (type: DeliveryType | ''): boolean =>
   type === 'DELIVERY_OPTION_TYPE_LOCAL_DELIVERY' || type === 'DELIVERY_OPTION_TYPE_POSTNL_HOME';
 
-/**
- * Methods to list: everything the shop offers, priced for the customer's address once the
- * backend has seen it. `forAddress` wins on price, since it is the more specific answer.
- */
+/** The methods with the backend's prices; the customer's own address wins over the reference. */
 export const toDeliveryChoices = (
-  offered: IDeliveryOption[] = [],
+  reference: IDeliveryOption[] = [],
   forAddress: IDeliveryOption[] = []
 ): IDeliveryChoice[] => {
-  const prices = new Map<DeliveryType, number>();
-  for (const option of [...offered, ...forAddress]) {
-    if (isKnownType(option.type)) prices.set(option.type, option.priceEuroCents ?? 0);
-  }
-  return DELIVERY_ORDER.flatMap((type) => {
-    const price = prices.get(type);
-    return price === undefined ? [] : [{ type, price }];
-  });
+  // A missing price is protobuf's zero: free delivery.
+  const prices = new Map(
+    [...reference, ...forAddress].map((option) => [option.type, option.priceEuroCents ?? 0])
+  );
+  return OFFERED_METHODS.map((type) => ({ type, price: prices.get(type) }));
 };
 
 /** The chosen method as the order carries it: the contract uses one member per method. */

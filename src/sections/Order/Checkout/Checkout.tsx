@@ -14,15 +14,32 @@ import {
   setQuantity,
 } from '@/features/cart/cartSlice';
 import { useErrorMessage, useValidationMessage } from '@/i18n/errorLabels';
+import type { IAddress } from '@/types/address';
 import type { ICreateOrderRequest, IPreviewCartRequest } from '@/types/order';
 import { errorReasonOf, fieldViolationsOf } from '@/utils/apiError';
+import { isNlPostcode, normalizePostcode } from '@/utils/nlAddress';
+import { useDebouncedValue } from '@components/AddressFields/useDebouncedValue';
 import Button from '@components/Button/Button';
 import Input from '@components/Input/Input';
-import { useCreateOrderMutation, usePreviewCartQuery } from '@sections/Order/api/ordersApi';
+import {
+  useCreateOrderMutation,
+  useGetDeliveryOptionsQuery,
+  usePreviewCartQuery,
+} from '@sections/Order/api/ordersApi';
 import { saveLastOrder } from '@sections/Order/lastOrder';
 import { problemOf } from './cartProblems';
-import { CHECKOUT_DEFAULTS, toCheckoutAddress, type CheckoutFormValues } from './checkoutForm';
-import { DESIGN_DELIVERY_CHOICES, needsAddress, toOrderDelivery } from './deliveryOptions';
+import {
+  CHECKOUT_DEFAULTS,
+  parseHouseNumber,
+  toCheckoutAddress,
+  type CheckoutFormValues,
+} from './checkoutForm';
+import {
+  REFERENCE_ADDRESS,
+  needsAddress,
+  toDeliveryChoices,
+  toOrderDelivery,
+} from './deliveryOptions';
 import AddressForm from './components/AddressForm/AddressForm';
 import CartNotice from './components/CartNotice/CartNotice';
 import DeliveryOptionList from './components/DeliveryOptionList/DeliveryOptionList';
@@ -30,6 +47,8 @@ import OrderSummary from './components/OrderSummary/OrderSummary';
 import PickupPointPicker from './components/PickupPointPicker/PickupPointPicker';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const ADDRESS_CHECK_DELAY_MS = 400;
 
 /** Rejected fields the form can point at; anything else reads as a general failure. */
 const FORM_FIELDS = ['name', 'email', 'phone'] as const;
@@ -73,11 +92,33 @@ const Checkout = (): ReactElement => {
     control,
     formState: { errors, isSubmitting },
   } = form;
-  const delivery = useWatch({ control, name: 'delivery' }) ?? '';
+  const [delivery = '', postcode = '', houseNumber = ''] = useWatch({
+    control,
+    name: ['delivery', 'postcode', 'houseNumber'],
+  });
 
-  const choices = DESIGN_DELIVERY_CHOICES;
+  // Prices for the shop's own address first, then for the customer's once it is complete.
+  const reference = useGetDeliveryOptionsQuery({ address: REFERENCE_ADDRESS });
+  const house = parseHouseNumber(houseNumber);
+  const addressKey =
+    needsAddress(delivery) && isNlPostcode(postcode) && house
+      ? `${normalizePostcode(postcode)}|${house.number}|${house.addition ?? ''}`
+      : '';
+  const debouncedKey = useDebouncedValue(addressKey, ADDRESS_CHECK_DELAY_MS);
+  const addressRequest = useMemo((): Partial<IAddress> | undefined => {
+    if (!debouncedKey) return undefined;
+    const [postalCode, number, addition] = debouncedKey.split('|');
+    return { postalCode, houseNumber: number, houseNumberAddition: addition || undefined };
+  }, [debouncedKey]);
+  const forAddress = useGetDeliveryOptionsQuery(
+    addressRequest ? { address: addressRequest } : skipToken
+  );
+
+  const choices = toDeliveryChoices(reference.data?.options, forAddress.currentData?.options);
   const chosen = choices.find((choice) => choice.type === delivery);
-  const blocked = problems.length > 0;
+  // Without a delivery price the total is not the amount the customer would pay.
+  const unpriced = chosen !== undefined && chosen.price === undefined;
+  const blocked = problems.length > 0 || unpriced;
 
   const onSubmit = async (values: CheckoutFormValues): Promise<void> => {
     setSubmitError(null);
@@ -167,6 +208,14 @@ const Checkout = (): ReactElement => {
                   />
                 </fieldset>
                 <DeliveryOptionList choices={choices} />
+                {unpriced && !reference.isFetching && (
+                  <div className="checkout__delivery-error" role="alert">
+                    <p className="checkout__error">{t('checkout.deliveryPricesError')}</p>
+                    <Button variant="secondary" size="sm" onClick={() => void reference.refetch()}>
+                      {t('checkout.retry')}
+                    </Button>
+                  </div>
+                )}
               </div>
 
               {showDetails && (
