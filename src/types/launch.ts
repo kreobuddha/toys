@@ -1,4 +1,4 @@
-// Launch announcement signup. The endpoint is proposed to the backend, not built yet.
+// Launch announcement signup (toys.v1.CatalogService.SubscribeToLaunchNotifications).
 
 export interface ISubscribeToLaunchRequest {
   email: string;
