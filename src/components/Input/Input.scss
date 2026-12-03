@@ -61,4 +61,8 @@
   &--reserved {
     min-height: 1.3em;
   }
+
+  &--hint {
+    color: var(--color-text);
+  }
 }

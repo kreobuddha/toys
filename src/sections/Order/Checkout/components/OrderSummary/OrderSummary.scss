@@ -162,6 +162,11 @@
 }
 
 .order-summary__back {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--blue-green);
   font-size: font-size(24px);
+  text-decoration: underline;
 }

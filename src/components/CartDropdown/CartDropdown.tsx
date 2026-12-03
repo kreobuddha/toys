@@ -1,5 +1,5 @@
 import './CartDropdown.scss';
-import { useEffect, useRef, useState, type ReactElement } from 'react';
+import { useEffect, useRef, type ReactElement } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
@@ -13,6 +13,7 @@ import {
   selectCartTotal,
   setQuantity,
 } from '@/features/cart/cartSlice';
+import { selectCartOpen, setCartOpen } from '@/features/cartPanel/cartPanelSlice';
 import { CURRENCY } from '@/constants/productAttributes';
 import { formatPrice, useLocale } from '@/i18n';
 import ButtonLink from '@components/ButtonLink/ButtonLink';
@@ -28,16 +29,16 @@ const CartDropdown = (): ReactElement => {
   const count = useAppSelector(selectCartCount);
   const total = useAppSelector(selectCartTotal);
 
-  const [open, setOpen] = useState(false);
+  const open = useAppSelector(selectCartOpen);
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
     const handlePointerDown = (event: PointerEvent): void => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+      if (!rootRef.current?.contains(event.target as Node)) dispatch(setCartOpen(false));
     };
     const handleKeyDown = (event: KeyboardEvent): void => {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape') dispatch(setCartOpen(false));
     };
     document.addEventListener('pointerdown', handlePointerDown);
     document.addEventListener('keydown', handleKeyDown);
@@ -45,10 +46,14 @@ const CartDropdown = (): ReactElement => {
       document.removeEventListener('pointerdown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [open]);
+  }, [open, dispatch]);
 
-  const handleToggle = (): void => setOpen((v) => !v);
-  const handleClose = (): void => setOpen(false);
+  const handleToggle = (): void => {
+    dispatch(setCartOpen(!open));
+  };
+  const handleClose = (): void => {
+    dispatch(setCartOpen(false));
+  };
 
   return (
     <div className="cart-dropdown" ref={rootRef}>
