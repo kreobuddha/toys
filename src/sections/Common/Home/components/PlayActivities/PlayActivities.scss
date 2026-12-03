@@ -201,14 +201,9 @@
   max-width: 320px;
   height: auto;
   aspect-ratio: 1;
-  // The illustrations are cropped to the drawing; the padding restores the design's 320px frame.
-  padding: min(40px, 11%);
-  object-fit: contain;
-
-  // The hover drawings keep their own 320px frame and show at the design's 269px.
+  // Both drawings come in the design's 320px frame; on hover it shows at 269px.
   &--hover {
     max-width: 269px;
-    padding: 0;
   }
 
   @include tablet {

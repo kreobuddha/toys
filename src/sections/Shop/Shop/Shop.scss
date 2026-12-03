@@ -1,3 +1,4 @@
+@use 'sass:math';
 @use '@/styles/variables' as *;
 @use '@/styles/mixins' as *;
 
@@ -86,8 +87,8 @@
 .shop__empty-image {
   width: fluid(320px, 180px);
   height: fluid(320px, 180px);
-  padding: fluid(20px, 12px) fluid(50px, 28px);
-  object-fit: contain;
+  // The design draws this toy larger than in its 320px frame: 280px high instead of 240px.
+  transform: scale(math.div(280, 240));
 }
 
 .shop__empty-title {
