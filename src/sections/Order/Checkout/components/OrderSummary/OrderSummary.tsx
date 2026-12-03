@@ -1,11 +1,11 @@
 import './OrderSummary.scss';
 import type { ReactElement } from 'react';
-import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
-import { useLinks } from '@/app/useLinks';
+import { useAppDispatch } from '@/app/hooks';
 import { CURRENCY } from '@/constants/productAttributes';
 import type { ICartItem } from '@/features/cart/cartSlice';
+import { setCartOpen } from '@/features/cartPanel/cartPanelSlice';
 import { formatPrice, useLocale } from '@/i18n';
 import type { ICartItemPreview } from '@/types/order';
 import Button from '@components/Button/Button';
@@ -34,14 +34,14 @@ const OrderSummary = ({
 }: OrderSummaryProps): ReactElement => {
   const { t } = useTranslation('orderSection');
   const locale = useLocale();
-  const links = useLinks();
+  const dispatch = useAppDispatch();
   const price = (cents: number): string => formatPrice(cents, CURRENCY, locale);
   const previewOf = (id: number): ICartItemPreview | undefined =>
     previews.find((preview) => preview.productId === id);
   const problems = items.flatMap((item) => problemOf(previewOf(item.productId)) ?? []);
   const hasProblems = problems.length > 0;
   // The design leaves the link out when all there is to do is to remove a toy that is gone.
-  const offersShop = problems.some((problem) => problem !== 'gone');
+  const offersCart = problems.some((problem) => problem !== 'gone');
 
   const renderItem = (item: ICartItem, newPrice?: number): ReactElement => (
     <div className="order-summary__item">
@@ -182,10 +182,14 @@ const OrderSummary = ({
         <span className="order-summary__total-value">{price(subtotal + (deliveryCost ?? 0))}</span>
       </p>
       <p className="order-summary__note">{t('checkout.vatNote')}</p>
-      {offersShop && (
-        <Link to={links.shop} className="order-summary__back">
-          {t('checkout.backToShop')}
-        </Link>
+      {offersCart && (
+        <button
+          type="button"
+          className="order-summary__back"
+          onClick={() => dispatch(setCartOpen(true))}
+        >
+          {t('checkout.backToCart')}
+        </button>
       )}
     </aside>
   );
