@@ -1,3 +1,4 @@
+@use 'sass:math';
 @use '@/styles/variables' as *;
 @use '@/styles/mixins' as *;
 
@@ -6,13 +7,17 @@
   overflow: hidden;
 }
 
-// A card taped to the page: tilted, with a strip of tape on its corner.
+// Contact icon and the space to its label; the captions start under the labels.
+$contact-icon: fluid(32px, 24px);
+$contact-gap: 20px;
+
+// A card taped to the page: tilted, with a level strip of tape on its corner.
 .footer__card {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: fluid(40px, 24px);
-  padding: fluid(60px, 24px) fluid(50px, 20px);
+  padding: fluid(60px, 24px) fluid(50px, 20px) fluid(40px, 24px);
   border-radius: 20px;
   background: color-mix(in srgb, var(--yellow) 80%, transparent);
   transform: rotate(-2deg);
@@ -20,25 +25,31 @@
   &::before {
     content: '';
     position: absolute;
-    top: fluid(-26px, -14px);
-    left: fluid(80px, 32px);
+    top: fluid(-31px, -14px);
+    left: fluid(86px, 32px);
     width: fluid(150px, 80px);
     height: fluid(70px, 36px);
     background: rgba(255, 255, 255, 0.7);
+    transform: rotate(2deg);
+    transform-origin: top left;
   }
 
   @include tablet {
     transform: rotate(-1deg);
+
+    &::before {
+      transform: rotate(1deg);
+    }
   }
 }
 
 .footer__main {
-  display: flex;
-  justify-content: space-between;
-  gap: fluid(54px, 24px);
+  display: grid;
+  grid-template-columns: minmax(0, 1050fr) minmax(0, 570fr);
 
   @include tablet {
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
   }
 }
 
@@ -110,7 +121,7 @@
   font-family: var(--font-display);
   font-weight: 700;
   font-size: font-size(28px);
-  line-height: 50px;
+  line-height: math.div(50, 28);
   color: var(--brown);
   text-decoration: none;
   text-underline-offset: 6px;
@@ -123,22 +134,27 @@
     text-decoration: underline;
   }
 
-  img:first-child {
-    width: fluid(32px, 24px);
+  img {
+    width: fluid(24px, 18px);
     height: auto;
-    margin-right: 12px;
+  }
+
+  img:first-child {
+    width: $contact-icon;
+    margin-right: $contact-gap - 8px;
   }
 }
 
 .footer__contact-caption {
-  padding-left: fluid(52px, 44px);
+  padding-left: calc(#{$contact-icon} + #{$contact-gap});
   font-size: font-size(20px);
+  line-height: 1.2;
 }
 
 .footer__legal {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 12px;
+  gap: 4px 8px;
   margin: 0;
   padding: fluid(40px, 20px) 0 0;
   border-top: 1px solid var(--brown);
@@ -147,7 +163,7 @@
 
   li:not(:last-child)::after {
     content: '·';
-    margin-left: 12px;
+    margin-left: 8px;
   }
 }
 
