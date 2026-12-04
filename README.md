@@ -109,6 +109,10 @@ language: add the code to `SUPPORTED_LOCALES` in `src/i18n/locales.ts` and creat
 `public/locales/<lng>/` with the namespace files it should serve — a section can be translated on
 its own, the rest falls back to English.
 
+The translation files keep their names, so the app asks for them with a fingerprint of their
+content (`?v=…`, computed in `vite.config.ts`): a release that changes the copy is fetched anew,
+one that does not stays cached. Scripts and styles carry a content hash in their names already.
+
 ## Docker
 
 The shop ships as one container: nginx serves the built files and proxies the API, so the browser
