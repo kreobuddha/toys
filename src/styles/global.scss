@@ -101,6 +101,8 @@ img {
 
 a {
   color: inherit;
+  // The font's own underline, as the design draws it; the browser's default is heavier.
+  text-decoration-thickness: from-font;
 }
 
 button {
