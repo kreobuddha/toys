@@ -23,5 +23,7 @@ ENV API_URL=http://api:8080
 ENV PORT=80
 # true shows the "shop opens soon" announcement instead of the catalog.
 ENV PRELAUNCH=false
+# true shows the home page's placeholder reviews: for a test server only, never in production.
+ENV REVIEWS=false
 
 EXPOSE 80

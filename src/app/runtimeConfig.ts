@@ -5,9 +5,11 @@
 export interface IRuntimeConfig {
   /** The shop is not open yet: the catalog shows the launch announcement instead. */
   prelaunch: boolean;
+  /** Shows the home page reviews, which are placeholders: only for a test or preview server. */
+  reviews: boolean;
 }
 
-let config: IRuntimeConfig = { prelaunch: false };
+let config: IRuntimeConfig = { prelaunch: false, reviews: false };
 
 /** Loads the config once before the first render; a missing file keeps the defaults. */
 export const loadRuntimeConfig = async (): Promise<void> => {
@@ -15,7 +17,7 @@ export const loadRuntimeConfig = async (): Promise<void> => {
     const response = await fetch(`${import.meta.env.BASE_URL}config.json`, { cache: 'no-store' });
     if (!response.ok) return;
     const body = (await response.json()) as Partial<IRuntimeConfig>;
-    config = { prelaunch: body.prelaunch === true };
+    config = { prelaunch: body.prelaunch === true, reviews: body.reviews === true };
   } catch {
     // Unreachable or malformed: the shop runs with the defaults.
   }
