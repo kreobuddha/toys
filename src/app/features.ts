@@ -1,9 +1,8 @@
+import { getRuntimeConfig } from './runtimeConfig';
+
 /**
- * Blocks switched on in code rather than by the runtime config: they wait on content, not on
- * an environment. `import.meta.env.DEV` is true under `npm run dev` and false in the build the
- * Docker image serves, so these stay visible while we work and hidden in production.
+ * Blocks that wait on content rather than on code. They show under `npm run dev` and on a server
+ * that asks for them; the production image leaves them out.
  */
-export const FEATURES = {
-  /** Home page reviews: hidden until there are enough of them to show. */
-  reviews: import.meta.env.DEV,
-} as const;
+export const isFeatureOn = (feature: 'reviews'): boolean =>
+  import.meta.env.DEV || getRuntimeConfig()[feature];

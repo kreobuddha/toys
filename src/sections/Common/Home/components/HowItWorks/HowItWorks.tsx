@@ -5,14 +5,22 @@ import { useTranslation } from 'react-i18next';
 import { useLinks } from '@/app/useLinks';
 import ButtonLink from '@components/ButtonLink/ButtonLink';
 
+/** Journal articles behind How we choose and How we care. */
+const ARTICLES = { choose: 'choosing-open-ended-toys', care: 'caring-for-wooden-toys' } as const;
+
 /** The loop of the shop: good toys in, checked, chosen, outgrown and passed on again. */
 const HowItWorks = (): ReactElement => {
   const { t } = useTranslation('commonSection');
   const links = useLinks();
   const steps = t('home.how', { returnObjects: true });
 
-  // The first two steps explain, the last two act.
-  const targets = [links.ourStory, links.ourStory, links.shop, links.sellToUs];
+  // The first two steps explain in the journal, the last two act.
+  const targets = [
+    links.article(ARTICLES.choose),
+    links.article(ARTICLES.care),
+    links.shop,
+    links.sellToUs,
+  ];
 
   return (
     <section className="container how-it-works">

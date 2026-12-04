@@ -1,6 +1,6 @@
 import './Layout.scss';
-import { Suspense, type ReactElement } from 'react';
-import { Outlet, useMatches } from 'react-router-dom';
+import { Suspense, useEffect, type ReactElement } from 'react';
+import { Outlet, useLocation, useMatches, useNavigationType } from 'react-router-dom';
 import Header from '@components/Header/Header';
 import Footer from '@components/Footer/Footer';
 import { useTranslation } from 'react-i18next';
@@ -13,6 +13,13 @@ import type { IRouteHandle } from '@/app/routes';
 const Layout = (): ReactElement => {
   const { t } = useTranslation();
   const unavailable = useAppSelector(selectApiUnavailable);
+  const { pathname } = useLocation();
+  const navigationType = useNavigationType();
+  // A new page opens at its top; back and forward keep the browser's own position, and a change
+  // of the query alone (the shop's filters) does not move the page.
+  useEffect(() => {
+    if (navigationType !== 'POP') window.scrollTo(0, 0);
+  }, [pathname, navigationType]);
   const backgroundSeed = useMatches()
     .map((match) => (match.handle as IRouteHandle | undefined)?.backgroundSeed)
     .findLast((seed) => seed !== undefined);

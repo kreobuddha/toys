@@ -44,7 +44,7 @@ export interface IProduct {
   material?: string;
   /** Customer-facing measurements, units included. */
   dimensions?: string;
-  /** More about a pre-loved toy's physical condition, when there is something to say. */
+  /** More about a preloved toy's physical condition, when there is something to say. */
   conditionNotes?: string;
   /** What a set includes, when the toy is a set. */
   setContents?: string;

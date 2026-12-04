@@ -47,7 +47,7 @@
   },
   "condition": {
     "new": "New",
-    "preloved": "Pre-loved"
+    "preloved": "Preloved"
   },
   "age": {
     "groupMonths": "{{from}}–{{to}}m",

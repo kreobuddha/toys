@@ -21,7 +21,10 @@ void i18n
     ns: ['translation'],
     // Namespaces are loaded on demand by the components that ask for them.
     defaultNS: 'translation',
-    backend: { loadPath: `${import.meta.env.BASE_URL}locales/{{lng}}/{{ns}}.json` },
+    // The fingerprint changes with the copy, so a release never serves a browser's stale texts.
+    backend: {
+      loadPath: `${import.meta.env.BASE_URL}locales/{{lng}}/{{ns}}.json?v=${__LOCALES_HASH__}`,
+    },
     interpolation: { escapeValue: false }, // React escapes already
     react: { useSuspense: true },
   });

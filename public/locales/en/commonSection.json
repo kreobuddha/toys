@@ -1,6 +1,6 @@
 {
   "home": {
-    "heroEyebrow": "Pre-loved & new toys · ages 0–4",
+    "heroEyebrow": "Preloved & new toys · ages 0–4",
     "heroTitle": "Good toys deserve\nanother childhood",
     "heroText": "Choose what fits now — pass it on later.",
     "heroShop": "Shop",
@@ -15,12 +15,12 @@
     "how": [
       {
         "title": "It starts with\ngood toys",
-        "text": "New or pre-loved, every\ntoy is thoughtfully chosen\nfor play.",
+        "text": "New or preloved, every\ntoy is thoughtfully chosen\nfor play.",
         "link": "How we choose"
       },
       {
         "title": "We check and\nclean them",
-        "text": "So every pre-loved toy\narrives ready to play.",
+        "text": "So every preloved toy\narrives ready to play.",
         "link": "How we care"
       },
       {
@@ -54,75 +54,75 @@
           "text": "Reaching for toys, holding them and turning them in little hands."
         },
         {
-          "title": "Sound & movement",
+          "title": "Sound &\nmovement",
           "text": "Shaking and moving toys to discover the sounds they make."
         }
       ],
       "6-12": [
         {
-          "title": "Put in & take out",
+          "title": "Put in &\ntake out",
           "text": "Putting objects in, taking them out and discovering where they go."
         },
         {
-          "title": "Stacking & nesting",
+          "title": "Stacking &\nnesting",
           "text": "Putting things on top of each other or inside one another."
         },
         {
-          "title": "Rolling & movement",
+          "title": "Rolling &\nmovement",
           "text": "Rolling, pushing and following objects as they move."
         }
       ],
       "12-24": [
         {
-          "title": "Puzzles, sorting & matching",
+          "title": "Puzzles, sorting &\nmatching",
           "text": "Matching shapes, sorting pieces and finding where they fit."
         },
         {
-          "title": "Stacking & building",
+          "title": "Stacking &\nbuilding",
           "text": "Stacking rings, building towers and putting pieces together."
         },
         {
-          "title": "Push, pull & slide",
+          "title": "Push, pull &\nslide",
           "text": "Pushing and pulling toys, or sliding pieces along a track."
         },
         {
-          "title": "Sound & music",
+          "title": "Sound &\nmusic",
           "text": "Tapping and shaking simple instruments to explore sounds and rhythms."
         }
       ],
       "24-36": [
         {
-          "title": "Building & open-ended play",
+          "title": "Building &\nopen-ended play",
           "text": "Building, taking apart and creating something new with the same pieces."
         },
         {
-          "title": "Puzzles & challenges",
+          "title": "Puzzles &\nchallenges",
           "text": "Exploring shapes and patterns, trying things out and solving little puzzles."
         },
         {
-          "title": "Threading & lacing",
+          "title": "Threading &\nlacing",
           "text": "Threading beads onto a cord and passing laces through holes."
         },
         {
-          "title": "Pretend play",
+          "title": "Pretend\nplay",
           "text": "Acting out everyday moments, from cooking dinner to caring for a doll."
         }
       ],
       "36-plus": [
         {
-          "title": "Balancing & coordination",
+          "title": "Balancing &\ncoordination",
           "text": "Placing pieces carefully, finding balance and keeping a steady hand."
         },
         {
-          "title": "First games & matching",
+          "title": "First games &\nmatching",
           "text": "Following simple rules, finding matches and beginning to take turns."
         },
         {
-          "title": "Stories & pretend play",
+          "title": "Stories &\npretend play",
           "text": "Making up stories and adventures with characters and imaginary worlds."
         },
         {
-          "title": "Letters & numbers",
+          "title": "Letters &\nnumbers",
           "text": "Exploring letters and numbers, counting objects and matching them to numerals."
         }
       ]
@@ -134,7 +134,7 @@
     "reviewsPage": "Reviews {{index}}",
     "reviews": [
       {
-        "text": "“Perfect for our small living room” We don’t have much space, so this is ideal. My daughter always gets toys that match her age and I don’t have to store anything. Everything arrives clean and neatly packed.",
+        "text": "“Perfect for our small living room”\nWe don’t have much space, so this is ideal. My daughter always gets toys that match her age and I don’t have to store anything. Everything arrives clean and neatly packed.",
         "author": "Maartje, Haarlem"
       },
       {
@@ -142,20 +142,8 @@
         "author": "Sophie, Amsterdam"
       },
       {
-        "text": "When our son outgrew his toys we simply passed them on. It feels good knowing another child will play with them.",
+        "text": "We don’t have much space at home, so this works perfectly for us. My daughter always gets toys that suit her age and what she’s interested in right now, without us having to keep buying more and more. When she outgrows something, we can simply pass it on instead of finding another place to store it.",
         "author": "Noor, Leiden"
-      },
-      {
-        "text": "The wooden blocks looked brand new. My son has played with them every day since they arrived.",
-        "author": "Lotte, Utrecht"
-      },
-      {
-        "text": "Clear descriptions, honest about every mark, and quick to answer questions. Exactly what you want when buying second-hand.",
-        "author": "Daan, Amsterdam"
-      },
-      {
-        "text": "We sold a box of toys our twins had outgrown and bought a balance board for the next stage. Easy both ways.",
-        "author": "Eva, Rotterdam"
       }
     ]
   },

@@ -109,6 +109,10 @@ language: add the code to `SUPPORTED_LOCALES` in `src/i18n/locales.ts` and creat
 `public/locales/<lng>/` with the namespace files it should serve — a section can be translated on
 its own, the rest falls back to English.
 
+The translation files keep their names, so the app asks for them with a fingerprint of their
+content (`?v=…`, computed in `vite.config.ts`): a release that changes the copy is fetched anew,
+one that does not stays cached. Scripts and styles carry a content hash in their names already.
+
 ## Docker
 
 The shop ships as one container: nginx serves the built files and proxies the API, so the browser
@@ -135,13 +139,14 @@ services:
       API_URL: http://api:8080
 ```
 
-| Variable    | Default           | What it does                                                           |
-| ----------- | ----------------- | ---------------------------------------------------------------------- |
-| `API_URL`   | `http://api:8080` | Backend the container proxies `/api/` to                               |
-| `PORT`      | `80`              | Port nginx listens on inside the container                             |
-| `PRELAUNCH` | `false`           | `true` shows the "shop opens soon" announcement instead of the catalog |
+| Variable    | Default           | What it does                                                                  |
+| ----------- | ----------------- | ----------------------------------------------------------------------------- |
+| `API_URL`   | `http://api:8080` | Backend the container proxies `/api/` to                                      |
+| `PORT`      | `80`              | Port nginx listens on inside the container                                    |
+| `PRELAUNCH` | `false`           | `true` shows the "shop opens soon" announcement instead of the catalog        |
+| `REVIEWS`   | `false`           | `true` shows the home page reviews, which are placeholders: test servers only |
 
-All three are read when the container starts, not when the image is built: nginx renders
+All of them are read when the container starts, not when the image is built: nginx renders
 `docker/nginx.conf.template` with `envsubst`, so the same image runs against any backend. The
 bundle itself calls `/api/v1`, a relative path, and `/assets/products/` and `/assets/articles/`
 are proxied through so the backend's images load from the same origin.

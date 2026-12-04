@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
 import { useLinks } from '@/app/useLinks';
 import { toyColorUrl, toySilhouetteUrl, type ToyName } from '@/constants/toys';
-import { useGetProductFacetsQuery } from '@sections/Shop/api/productsApi';
 
 /** Age stages; each is also the shop URL's alias for that age range. */
 type Stage = '0-6' | '6-12' | '12-24' | '24-36' | '36-plus';
@@ -22,37 +21,8 @@ const ILLUSTRATIONS: Record<Stage, readonly ToyName[]> = {
 };
 
 /**
- * The shop category behind each play type, by its name in the design's filter list. Names, not
- * slugs: the catalog owns the slugs, and one it lacks leaves the card filtering by age alone.
- */
-const CATEGORIES: Record<Stage, readonly string[]> = {
-  '0-6': ['Sensory exploration', 'Reaching & grasping', 'Sound & music'],
-  '6-12': ['Put in & take out', 'Stacking & building', 'Push, pull & rolling toys'],
-  '12-24': [
-    'Puzzles, sorting & matching',
-    'Stacking & building',
-    'Push, pull & rolling toys',
-    'Sound & music',
-  ],
-  '24-36': [
-    'Stacking & building',
-    'Puzzles, sorting & matching',
-    'Threading & lacing',
-    'Stories & pretend play',
-  ],
-  '36-plus': [
-    'Balance & coordination',
-    'First games',
-    'Stories & pretend play',
-    'Letters & numbers',
-  ],
-};
-
-const normalize = (name: string): string => name.trim().toLowerCase();
-
-/**
- * Play types per age. Hovering a card shows what the play means; the card opens the shop on the
- * stage's age and, when the catalog has it, the matching category.
+ * Play types per age. The cards only inform: hovering or focusing one shows what the play means.
+ * The link under them opens the shop on the stage's age.
  */
 const PlayActivities = (): ReactElement => {
   const { t } = useTranslation('commonSection');
@@ -60,17 +30,6 @@ const PlayActivities = (): ReactElement => {
   const [stage, setStage] = useState<Stage>('0-6');
   const ages = t('home.ages', { returnObjects: true });
   const activities = t('home.activities', { returnObjects: true })[stage];
-
-  const { data: facets } = useGetProductFacetsQuery();
-  const slugByName = new Map(
-    (facets?.categories ?? []).map(({ category }) => [normalize(category.name), category.slug])
-  );
-
-  const shopUrl = (index: number): string => {
-    const slug = slugByName.get(normalize(CATEGORIES[stage][index] ?? ''));
-    const category = slug ? `category=${encodeURIComponent(slug)}&` : '';
-    return `${links.shop}?${category}age=${stage}`;
-  };
 
   return (
     <section className="container play-activities">
@@ -106,7 +65,7 @@ const PlayActivities = (): ReactElement => {
             <li key={activity.title}>
               {/* Both faces share one grid cell and stay laid out, so showing the explanation
                   never changes the card's size. */}
-              <Link to={shopUrl(index)} className="play-activities__item">
+              <div className="play-activities__item" tabIndex={0}>
                 <span className="play-activities__face play-activities__face--rest">
                   <img
                     src={toyColorUrl(ILLUSTRATIONS[stage][index])}
@@ -129,7 +88,7 @@ const PlayActivities = (): ReactElement => {
                   </span>
                   <span className="play-activities__item-text">{activity.text}</span>
                 </span>
-              </Link>
+              </div>
             </li>
           ))}
         </ul>
