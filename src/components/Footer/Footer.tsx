@@ -6,8 +6,8 @@ import { LEGAL_PAGES } from '@/app/routes';
 import { useLinks } from '@/app/useLinks';
 
 const EMAIL = 'thekeepers@gmail.com';
-// Placeholders until the shop's Instagram account and review page are known.
-const INSTAGRAM_URL = '#';
+const INSTAGRAM_URL = 'https://www.instagram.com/thekeepers_stories/';
+// A placeholder until the review page is known.
 const REVIEW_URL = '#';
 
 /** The shop's card at the bottom of every page: who we are and how to reach us. */
@@ -46,7 +46,12 @@ const Footer = (): ReactElement => {
                 <span className="footer__contact-caption">{t('footer.emailCaption')}</span>
               </li>
               <li className="footer__contact">
-                <a href={INSTAGRAM_URL} className="footer__contact-link">
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="footer__contact-link"
+                >
                   <img src="/icons/instagram.svg" alt="" width={32} height={32} />
                   {t('footer.instagram')}
                   <img src="/icons/arrow-right-brown.svg" alt="" width={24} height={24} />
