@@ -22,10 +22,11 @@ $contact-gap: 20px;
   background: color-mix(in srgb, var(--yellow) 80%, transparent);
   transform: rotate(-2deg);
 
+  // Raised like the tape on the Play activities card: most of it above the card's edge.
   &::before {
     content: '';
     position: absolute;
-    top: fluid(-31px, -14px);
+    top: calc(-1 * #{fluid(44px, 23px)});
     left: fluid(86px, 32px);
     width: fluid(150px, 80px);
     height: fluid(70px, 36px);
