@@ -41,8 +41,11 @@ const toSearch = (params: Record<string, QueryParamValue>): string => {
 // backend itself returns (validation, not found) are the page's business.
 const OUTAGE_STATUSES = new Set<FetchBaseQueryError['status']>([502, 503, 504]);
 
+// A gateway answers with its own HTML page, which arrives as a parsing error with the status kept.
 const isOutage = (error: FetchBaseQueryError): boolean =>
-  error.status === 'FETCH_ERROR' || OUTAGE_STATUSES.has(error.status);
+  error.status === 'FETCH_ERROR' ||
+  OUTAGE_STATUSES.has(error.status) ||
+  (error.status === 'PARSING_ERROR' && OUTAGE_STATUSES.has(error.originalStatus));
 
 export const baseQuery: BaseQueryFn<
   IRequest,

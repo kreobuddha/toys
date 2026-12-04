@@ -2,6 +2,10 @@ import './SiteUnavailable.scss';
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import Button from '@components/Button/Button';
+// In the bundle rather than fetched: the screen is shown when the server may be out of reach.
+import girlBalloon from '@/assets/girl-balloon.svg?raw';
+
+const ILLUSTRATION = `data:image/svg+xml,${encodeURIComponent(girlBalloon)}`;
 
 /** Shown instead of the whole site when the backend cannot be reached. */
 const SiteUnavailable = (): ReactElement => {
@@ -22,7 +26,7 @@ const SiteUnavailable = (): ReactElement => {
           </div>
         </div>
         <img
-          src="/illustrations/girl-balloon.svg"
+          src={ILLUSTRATION}
           alt=""
           width={480}
           height={480}

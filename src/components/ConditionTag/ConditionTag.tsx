@@ -13,7 +13,7 @@ interface ConditionTagProps {
   className?: string;
 }
 
-/** The pill over a product photo: New, Pre-loved or Sold out. */
+/** The pill over a product photo: New, Preloved or Sold out. */
 const ConditionTag = ({
   condition,
   soldOut = false,
