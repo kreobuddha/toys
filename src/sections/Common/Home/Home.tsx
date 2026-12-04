@@ -1,6 +1,6 @@
 import './Home.scss';
 import type { ReactElement } from 'react';
-import { FEATURES } from '@/app/features';
+import { isFeatureOn } from '@/app/features';
 import HomeHero from './components/HomeHero/HomeHero';
 import HowItWorks from './components/HowItWorks/HowItWorks';
 import PlayActivities from './components/PlayActivities/PlayActivities';
@@ -14,7 +14,8 @@ const Home = (): ReactElement => {
       <TrustStrip />
       <HowItWorks />
       <PlayActivities />
-      {FEATURES.reviews && <Reviews />}
+      {/* Placeholder reviews from the design: never on the public site. */}
+      {isFeatureOn('reviews') && <Reviews />}
     </div>
   );
 };

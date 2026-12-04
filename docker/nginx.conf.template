@@ -19,16 +19,19 @@ server {
         add_header Cache-Control "no-cache";
     }
 
-    # Runtime settings for the app, from the container's environment: flipping PRELAUNCH needs
+    # Runtime settings for the app, from the container's environment: flipping PRELAUNCH or REVIEWS needs
     # a restart, not a rebuild.
     location = /config.json {
         default_type application/json;
         add_header Cache-Control "no-cache";
-        return 200 '{ "prelaunch": ${PRELAUNCH} }';
+        return 200 '{ "prelaunch": ${PRELAUNCH}, "reviews": ${REVIEWS} }';
     }
 
-    # Every route is served by the same shell; the router takes over in the browser.
+    # Every route is served by the same shell; the router takes over in the browser. Files from
+    # public/ (translations, icons, drawings) keep their names across releases, so the browser
+    # must check them with the server instead of reusing a stale copy.
     location / {
+        add_header Cache-Control "no-cache";
         try_files $uri $uri/ /index.html;
     }
 

@@ -120,6 +120,7 @@
 
 .reviews__text {
   margin: 0;
+  white-space: pre-line;
   font-family: var(--font-quote);
   font-size: font-size(28px);
 }
