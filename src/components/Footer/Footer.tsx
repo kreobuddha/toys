@@ -7,8 +7,7 @@ import { useLinks } from '@/app/useLinks';
 
 const EMAIL = 'thekeepers@gmail.com';
 const INSTAGRAM_URL = 'https://www.instagram.com/thekeepers_stories/';
-// A placeholder until the review page is known.
-const REVIEW_URL = '#';
+const REVIEW_URL = 'https://tally.so/r/5X1P9d';
 
 /** The shop's card at the bottom of every page: who we are and how to reach us. */
 const Footer = (): ReactElement => {
@@ -59,7 +58,12 @@ const Footer = (): ReactElement => {
                 <span className="footer__contact-caption">{t('footer.instagramCaption')}</span>
               </li>
               <li className="footer__contact">
-                <a href={REVIEW_URL} className="footer__contact-link">
+                <a
+                  href={REVIEW_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="footer__contact-link"
+                >
                   <img src="/icons/star.svg" alt="" width={32} height={32} />
                   {t('footer.review')}
                   <img src="/icons/arrow-right-brown.svg" alt="" width={24} height={24} />
