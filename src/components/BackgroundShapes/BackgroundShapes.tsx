@@ -1,6 +1,6 @@
 import './BackgroundShapes.scss';
 import { useCallback, useMemo, useState, type CSSProperties, type ReactElement } from 'react';
-import { TOYS, toySilhouetteUrl, type ToyName } from '@/constants/toys';
+import { BACKGROUND_TOYS, backgroundToyUrl, type BackgroundToyName } from '@/constants/toys';
 import { DESIGN_WIDTH, TILE_HEIGHT, placeToys } from './placeToys';
 
 interface BackgroundShapesProps {
@@ -11,7 +11,7 @@ interface BackgroundShapesProps {
   /** Arrangement seed: pages pass different ones so they do not look alike. */
   seed?: number;
   /** Toys to draw from; all of them by default. */
-  toys?: readonly ToyName[];
+  toys?: readonly BackgroundToyName[];
 }
 
 const percent = (value: number, of: number): string => `${(value / of) * 100}%`;
@@ -25,7 +25,7 @@ const BackgroundShapes = ({
   speed = 50,
   density = 1,
   seed = 1,
-  toys = TOYS,
+  toys = BACKGROUND_TOYS,
 }: BackgroundShapesProps): ReactElement => {
   const [box, setBox] = useState({ width: 0, height: 0 });
 
@@ -76,7 +76,7 @@ const BackgroundShapes = ({
                       left: percent(x - size / 2, DESIGN_WIDTH),
                       top: percent(y - size / 2, TILE_HEIGHT),
                       width: percent(size, DESIGN_WIDTH),
-                      maskImage: `url(${toySilhouetteUrl(toy)})`,
+                      maskImage: `url(${backgroundToyUrl(toy)})`,
                       '--angle': `${angle}deg`,
                       '--turn': `${spin < 0 ? -360 : 360}deg`,
                       animationDuration: `${Math.abs(spin)}s`,
