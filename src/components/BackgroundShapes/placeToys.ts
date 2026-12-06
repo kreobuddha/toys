@@ -1,4 +1,4 @@
-import type { ToyName } from '@/constants/toys';
+import type { BackgroundToyName } from '@/constants/toys';
 
 /** Width of the design the background is laid out in; everything scales with the page width. */
 export const DESIGN_WIDTH = 1920;
@@ -10,7 +10,7 @@ export const TILE_HEIGHT = 3000;
 const SIZE = { min: 480, max: 960 } as const;
 
 export interface IToyPlacement {
-  toy: ToyName;
+  toy: BackgroundToyName;
   /** Centre in design px, within the tile. */
   x: number;
   y: number;
@@ -25,7 +25,7 @@ interface IPlaceToysOptions {
   /** Toys per 1000×1000 design px. */
   density: number;
   seed: number;
-  toys: readonly ToyName[];
+  toys: readonly BackgroundToyName[];
 }
 
 /** Mulberry32: a tiny seeded generator, so a page gets the same arrangement on every render. */
@@ -59,8 +59,8 @@ export const placeToys = ({ density, seed, toys }: IPlaceToysOptions): IToyPlace
   const cellWidth = DESIGN_WIDTH / columns;
   const cellHeight = TILE_HEIGHT / rows;
 
-  let deck: ToyName[] = [];
-  const deal = (): ToyName => {
+  let deck: BackgroundToyName[] = [];
+  const deal = (): BackgroundToyName => {
     if (deck.length === 0) {
       deck = [...toys];
       for (let i = deck.length - 1; i > 0; i -= 1) {
@@ -68,7 +68,7 @@ export const placeToys = ({ density, seed, toys }: IPlaceToysOptions): IToyPlace
         [deck[i], deck[j]] = [deck[j], deck[i]];
       }
     }
-    return deck.pop() as ToyName;
+    return deck.pop() as BackgroundToyName;
   };
 
   const placements: IToyPlacement[] = [];
