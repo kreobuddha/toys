@@ -41,9 +41,9 @@
 }
 
 .lightbox__counter {
-  font-size: font-size(28px);
   color: var(--brown);
-  font-variant-numeric: tabular-nums;
+  font-size: font-size(28px);
+  line-height: 1.2;
 }
 
 .lightbox__control {
@@ -54,9 +54,6 @@
   border: 0;
   border-radius: 50%;
   background: var(--blue-green);
-  color: var(--white);
-  font-size: font-size(32px);
-  line-height: 1;
 
   &:hover {
     background: color-mix(in srgb, var(--blue-green) 88%, var(--black));
@@ -72,6 +69,16 @@
   }
 }
 
+// The design's glyphs (Instrument Sans × ← →, drawn as outlines: the web font lacks them).
+.lightbox__icon {
+  width: fluid(24px, 20px);
+  height: auto;
+
+  &--close {
+    width: fluid(13px, 12px);
+  }
+}
+
 // Auto margins centre a fitted image and fall back to the top-left corner once the zoomed one
 // overflows, so all of it stays reachable by scrolling.
 .lightbox__stage {
@@ -83,7 +90,9 @@
 }
 
 .lightbox__zoom {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   height: 100%;
   margin: auto;
@@ -99,15 +108,17 @@
   }
 }
 
+// Sized to the photo itself rather than filling the stage, so the rounded corners sit on it.
 .lightbox__image {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  border-radius: fluid(20px, 12px);
 
   &--zoomed {
-    width: auto;
     max-width: none;
-    height: auto;
+    max-height: none;
   }
 }
 

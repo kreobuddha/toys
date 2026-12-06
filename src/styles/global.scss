@@ -101,8 +101,10 @@ img {
 
 a {
   color: inherit;
-  // The font's own underline, as the design draws it; the browser's default is heavier.
+  // The font's own underline, set a fifth of the text size below the baseline as Figma draws it;
+  // the browser's default is heavier and hugs the letters.
   text-decoration-thickness: from-font;
+  text-underline-offset: 0.2em;
 }
 
 button {
