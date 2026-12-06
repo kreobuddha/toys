@@ -1,5 +1,6 @@
 import './SortSelect.scss';
-import type { ChangeEvent, ReactElement } from 'react';
+import { useState, type ChangeEvent, type ReactElement } from 'react';
+import clsx from 'clsx';
 import { useTranslation } from 'react-i18next';
 import { SORT_OPTIONS } from '@/constants/productAttributes';
 import type { ProductSort } from '@/types/product';
@@ -27,13 +28,20 @@ const isSort = (value: string): value is ProductSort => SORT_OPTIONS.includes(va
  */
 const SortSelect = ({ value, defaultValue, onChange }: SortSelectProps): ReactElement => {
   const { t } = useTranslation('shopSection');
+  // Chrome treats a select clicked with the mouse as keyboard-focused, so `:focus-visible` alone
+  // would leave the ring on after a click. Remember how the focus came instead.
+  const [byPointer, setByPointer] = useState(false);
 
   const handleChange = (event: ChangeEvent<HTMLSelectElement>): void => {
     if (isSort(event.target.value)) onChange(event.target.value);
   };
 
   return (
-    <div className="sort-select">
+    <div
+      className={clsx('sort-select', byPointer && 'sort-select--pointer')}
+      onPointerDown={() => setByPointer(true)}
+      onKeyDown={() => setByPointer(false)}
+    >
       <Select
         id="sort"
         aria-label={t('shop.sort')}

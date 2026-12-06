@@ -52,9 +52,13 @@ const ShopFilters = ({
   // Below 1024px the panel folds behind the toggle; wider screens always show it.
   const [open, setOpen] = useState(false);
 
-  const categoryOptions = (facets?.categories ?? []).map((facet) =>
-    toOption(facet.category.slug, facet.category.name, facet.productCount, params.categories)
-  );
+  // Ages always show the whole range, greyed out where empty; categories without toys are left
+  // out, as a long list of dead options only gets in the way.
+  const categoryOptions = (facets?.categories ?? [])
+    .map((facet) =>
+      toOption(facet.category.slug, facet.category.name, facet.productCount, params.categories)
+    )
+    .filter((option) => !option.disabled);
   const brandOptions = (facets?.brands ?? []).map((facet) =>
     toOption(facet.brand.slug, facet.brand.name, facet.productCount, params.brands)
   );

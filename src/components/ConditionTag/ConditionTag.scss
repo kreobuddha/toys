@@ -13,6 +13,11 @@
   line-height: 1.2;
   white-space: nowrap;
 
+  // Lowercase on the product cards (new, preloved); the product page keeps the capital.
+  &--md {
+    text-transform: lowercase;
+  }
+
   &--new {
     background: var(--cornflower);
     color: var(--white);

@@ -48,27 +48,29 @@ const ProductCard = ({ product }: ProductCardProps): ReactElement => {
         <span className="product-card__price">
           {formatPrice(product.priceEuroCents ?? 0, CURRENCY, locale)}
         </span>
-        {cartItem ? (
-          <QuantityStepper
-            value={cartItem.quantity}
-            max={product.availableQuantity}
-            size="sm"
-            onChange={(quantity) => dispatch(setQuantity({ productId: product.id, quantity }))}
-          />
-        ) : (
-          <button
-            type="button"
-            className="product-card__add"
-            aria-label={t('translation:common.addToCart')}
-            disabled={!inStock}
-            onClick={() => dispatch(addItem(product))}
-          >
-            <span className="product-card__add-icon" aria-hidden />
-            <span className="product-card__add-label" aria-hidden>
-              {t('shop.addShort')}
-            </span>
-          </button>
-        )}
+        <div className="product-card__cart">
+          {cartItem ? (
+            <QuantityStepper
+              value={cartItem.quantity}
+              max={product.availableQuantity}
+              size="sm"
+              onChange={(quantity) => dispatch(setQuantity({ productId: product.id, quantity }))}
+            />
+          ) : (
+            <button
+              type="button"
+              className="product-card__add"
+              aria-label={t('translation:common.addToCart')}
+              disabled={!inStock}
+              onClick={() => dispatch(addItem(product))}
+            >
+              <span className="product-card__add-icon" aria-hidden />
+              <span className="product-card__add-label" aria-hidden>
+                {t('shop.addShort')}
+              </span>
+            </button>
+          )}
+        </div>
       </div>
     </article>
   );

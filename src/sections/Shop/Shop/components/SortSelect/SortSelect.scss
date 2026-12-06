@@ -13,8 +13,17 @@
   appearance: none;
   cursor: pointer;
 
+  // The shared select's thicker focus border is replaced by a ring for keyboard users only.
+  &:focus {
+    border: 1px solid var(--light-grey);
+  }
+
   &:focus-visible {
     outline: 2px solid var(--blue-green);
     outline-offset: 2px;
   }
+}
+
+.sort-select--pointer .select__control:focus-visible {
+  outline: none;
 }
