@@ -1,4 +1,5 @@
 {
+  "cookiePreferencesButton": "Change cookie preferences",
   "pages": {
     "shipping": {
       "title": "Shipping & payment",
