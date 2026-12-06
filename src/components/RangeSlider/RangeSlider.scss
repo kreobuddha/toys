@@ -40,10 +40,12 @@
     background: none;
   }
 
+  // 16px handles with a 2px white ring, as in the design.
   &::-webkit-slider-thumb {
-    width: 18px;
-    height: 18px;
-    margin-top: 3px;
+    box-sizing: border-box;
+    width: 16px;
+    height: 16px;
+    margin-top: 4px;
     border: 2px solid var(--white);
     border-radius: 50%;
     background: var(--blue-green);
@@ -58,8 +60,8 @@
 
   &::-moz-range-thumb {
     box-sizing: border-box;
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     border: 2px solid var(--white);
     border-radius: 50%;
     background: var(--blue-green);
