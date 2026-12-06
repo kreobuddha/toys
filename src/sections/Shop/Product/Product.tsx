@@ -152,7 +152,7 @@ const Product = (): ReactElement => {
               )}
 
               {product.setContents && (
-                <details className="product__section product__details" open>
+                <details className="product__section product__details">
                   <summary className="product__section-title product__summary">
                     {t('product.included')}
                     <img src="/icons/chevron-down.svg" alt="" className="product__chevron" />
@@ -162,7 +162,7 @@ const Product = (): ReactElement => {
               )}
 
               {details.length > 0 && (
-                <details className="product__section product__details" open>
+                <details className="product__section product__details">
                   <summary className="product__section-title product__summary">
                     {t('product.details')}
                     <img src="/icons/chevron-down.svg" alt="" className="product__chevron" />
