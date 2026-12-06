@@ -1,0 +1,55 @@
+@use '@/styles/variables' as *;
+
+.legal-template {
+  border: 1px solid color-mix(in srgb, var(--brown) 30%, transparent);
+  border-radius: fluid(20px, 14px);
+}
+
+.legal-template__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: fluid(20px, 14px) fluid(28px, 16px);
+  color: var(--brown);
+  font-weight: 600;
+  font-size: font-size(24px);
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+.legal-template__chevron {
+  flex-shrink: 0;
+  width: fluid(24px, 18px);
+  transform: rotate(-90deg);
+  transition: transform 0.15s;
+}
+
+.legal-template[open] .legal-template__chevron {
+  transform: none;
+}
+
+.legal-template__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: fluid(24px, 16px);
+  padding: 0 fluid(28px, 16px) fluid(28px, 16px);
+}
+
+.legal-template__text {
+  margin: 0;
+  font-size: font-size(24px);
+  line-height: 1.4;
+}
+
+// Empty lines keep their height, so the template keeps its paragraphs when copied and shown.
+.legal-template__line {
+  display: block;
+  min-height: 1.4em;
+}
