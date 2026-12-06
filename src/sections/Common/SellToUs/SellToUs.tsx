@@ -1,6 +1,7 @@
 import './SellToUs.scss';
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
+import { CONTACT_EMAIL } from '@/constants/contacts';
 import Faq from '@components/Faq/Faq';
 import SellForm from './components/SellForm/SellForm';
 import SellSteps from './components/SellSteps/SellSteps';
@@ -25,7 +26,7 @@ const SellToUs = (): ReactElement => {
         <Faq items={faq} />
         <p className="sell-to-us__contact">
           {t('sellToUs.questions')}{' '}
-          <a href={`mailto:${t('translation:footer.email')}`} className="sell-to-us__contact-link">
+          <a href={`mailto:${CONTACT_EMAIL}`} className="sell-to-us__contact-link">
             {t('sellToUs.contact')}
           </a>
           <img src="/icons/arrow-right.svg" alt="" className="sell-to-us__contact-icon" />
