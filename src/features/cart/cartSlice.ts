@@ -12,6 +12,11 @@ export interface ICartItem {
   /** Euro cents, as the catalog prices it. */
   price: number;
   image?: string;
+  /**
+   * Units the catalog had when the toy was last seen; the cart's plus button stops there. Absent
+   * in carts stored before the limit, which stay unlimited until the toy is seen again.
+   */
+  available?: number;
 }
 
 export interface ICartState {
@@ -37,6 +42,10 @@ export const persistCart = (state: ICartState): void => {
   }
 };
 
+/** The quantity capped at what the catalog has, when that is known. */
+const capped = (quantity: number, available?: number): number =>
+  available === undefined ? quantity : Math.min(quantity, available);
+
 const cartSlice = createSlice({
   name: 'cart',
   initialState: loadCart,
@@ -45,7 +54,8 @@ const cartSlice = createSlice({
       const p = action.payload;
       const existing = state.items.find((i) => i.productId === p.id);
       if (existing) {
-        existing.quantity += 1;
+        existing.available = p.availableQuantity;
+        existing.quantity = capped(existing.quantity + 1, p.availableQuantity);
         return;
       }
       state.items.push({
@@ -55,6 +65,7 @@ const cartSlice = createSlice({
         slug: p.slug,
         price: p.priceEuroCents ?? 0,
         image: p.imageUrls?.[0],
+        available: p.availableQuantity,
       });
     },
     setQuantity(state, action: PayloadAction<{ productId: number; quantity: number }>) {
@@ -64,8 +75,17 @@ const cartSlice = createSlice({
       if (quantity <= 0) {
         state.items = state.items.filter((i) => i.productId !== productId);
       } else {
-        item.quantity = quantity;
+        // A raise stops at the stock; lowering always works, even in a cart left over it.
+        item.quantity =
+          quantity > item.quantity
+            ? Math.max(item.quantity, capped(quantity, item.available))
+            : quantity;
       }
+    },
+    /** The catalog's current stock for a toy in the cart, so every stepper stops at the same unit. */
+    setAvailable(state, action: PayloadAction<{ productId: number; available?: number }>) {
+      const item = state.items.find((i) => i.productId === action.payload.productId);
+      if (item) item.available = action.payload.available;
     },
     removeItem(state, action: PayloadAction<number>) {
       state.items = state.items.filter((i) => i.productId !== action.payload);
@@ -81,7 +101,8 @@ const cartSlice = createSlice({
   },
 });
 
-export const { addItem, setQuantity, setPrice, removeItem, clearCart } = cartSlice.actions;
+export const { addItem, setQuantity, setAvailable, setPrice, removeItem, clearCart } =
+  cartSlice.actions;
 export const cartReducer = cartSlice.reducer;
 
 export const selectCartItems = (s: RootState): ICartItem[] => s.cart.items;
