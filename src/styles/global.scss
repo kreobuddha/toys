@@ -37,17 +37,13 @@
   // The design sets the reviews, and only them, in Inter.
   --font-quote: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  // The compact scale: desktops show the design smaller than drawn, a 16" MacBook (1728px) at 90%,
-  // a 14" one at 82%, a 13" one (1440-1470px) and narrower desktops at 75%. Tablets and phones keep
-  // their own sizes. fluid() and font-size() apply it.
+  // The compact scale: desktops show the design smaller than drawn, a 16" MacBook (1728px) and
+  // wider screens at 90%, smaller laptops at 85%. Tablets and phones keep their own sizes. fluid()
+  // and font-size() apply it.
   --ui-scale: 1;
 
   @media (min-width: $bp-desktop) {
-    --ui-scale: 0.75;
-  }
-
-  @media (min-width: 1500px) {
-    --ui-scale: 0.82;
+    --ui-scale: 0.85;
   }
 
   @media (min-width: 1680px) {
