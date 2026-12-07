@@ -3,9 +3,13 @@
 
 const STORAGE_KEY = 'toys.lastOrder';
 
+import type { ITrackedItem } from '@/analytics/analytics';
+
 export interface ILastOrder {
   orderId: string;
   email: string;
+  /** What was ordered, for the purchase event; dropped once the event is sent. */
+  items?: ITrackedItem[];
 }
 
 export const saveLastOrder = (order: ILastOrder): void => {

@@ -9,6 +9,7 @@ import { selectApiUnavailable } from '@/features/apiStatus/apiStatusSlice';
 import SiteUnavailable from '@components/SiteUnavailable/SiteUnavailable';
 import BackgroundShapes from '@components/BackgroundShapes/BackgroundShapes';
 import type { IRouteHandle } from '@/app/routes';
+import { trackPageView } from '@/analytics/analytics';
 
 const Layout = (): ReactElement => {
   const { t } = useTranslation();
@@ -25,6 +26,13 @@ const Layout = (): ReactElement => {
     if (navigationType === 'POP') return;
     if (pathname !== before.pathname || search === before.search) window.scrollTo(0, 0);
   }, [key, pathname, search, navigationType]);
+  // The pixel counts the first page itself; later ones are new paths. Filters only change the query.
+  const firstPath = useRef(pathname);
+  useEffect(() => {
+    if (pathname === firstPath.current) return;
+    firstPath.current = '';
+    trackPageView();
+  }, [pathname]);
   const backgroundSeed = useMatches()
     .map((match) => (match.handle as IRouteHandle | undefined)?.backgroundSeed)
     .findLast((seed) => seed !== undefined);
