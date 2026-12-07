@@ -24,7 +24,7 @@ const Journal = (): ReactElement => {
       {articles.length > 0 && (
         <div className="journal__grid">
           {articles.map((article) => (
-            <ArticleCard key={article.id} article={article} />
+            <ArticleCard key={article.id} article={article} placement="journal" />
           ))}
         </div>
       )}

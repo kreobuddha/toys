@@ -6,6 +6,7 @@ import { useLinks } from '@/app/useLinks';
 import { clearCart } from '@/features/cart/cartSlice';
 import PaymentResult from '@components/PaymentResult/PaymentResult';
 import { loadLastOrder } from '@sections/Order/lastOrder';
+import { usePaymentTracking } from '@sections/Order/usePaymentTracking';
 
 /**
  * Where the payment provider sends the customer after a successful payment. The cart lives only
@@ -25,6 +26,8 @@ const Success = (): ReactElement => {
   useEffect(() => {
     dispatch(clearCart());
   }, [dispatch]);
+
+  usePaymentTracking('success');
 
   const text = !orderId
     ? t('success.paidTextNoOrder')

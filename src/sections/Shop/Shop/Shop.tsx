@@ -10,6 +10,7 @@ import { useGetProductFacetsQuery, useGetProductsQuery } from '@sections/Shop/ap
 import LaunchSignup from './components/LaunchSignup/LaunchSignup';
 import ShopFilters from './components/ShopFilters/ShopFilters';
 import SortSelect from './components/SortSelect/SortSelect';
+import { useCatalogTracking } from './useCatalogTracking';
 import { DEFAULT_SORT, PER_PAGE, useShopParams } from './useShopParams';
 
 /** The catalog with its filters, as it runs once the shop is open. */
@@ -22,6 +23,7 @@ const Catalog = (): ReactElement => {
   );
   const { params, requestParams, update, reset, activeCount } = useShopParams(priceBounds);
   const { data, isLoading, isFetching, isError } = useGetProductsQuery(requestParams);
+  const tracking = useCatalogTracking({ params, data, isFetching, isError });
 
   const products = data?.products ?? [];
   const total = data?.total ?? 0;
@@ -43,7 +45,10 @@ const Catalog = (): ReactElement => {
           <SortSelect
             value={params.sort}
             defaultValue={DEFAULT_SORT}
-            onChange={(sort) => update({ sort })}
+            onChange={(sort) => {
+              tracking.sort(sort);
+              update({ sort });
+            }}
           />
         </div>
       </div>
@@ -55,7 +60,10 @@ const Catalog = (): ReactElement => {
           activeCount={activeCount}
           canReset={activeCount > 0 || params.sort !== null}
           onChange={update}
-          onReset={reset}
+          onReset={() => {
+            tracking.reset('filters');
+            reset();
+          }}
         />
         <div className="shop__content">
           {isError && <p className="shop__state">{t('translation:common.error')}</p>}
@@ -66,14 +74,28 @@ const Catalog = (): ReactElement => {
               <img src="/toys/color/puzzle-piece.svg" alt="" className="shop__empty-image" />
               <h2 className="shop__empty-title">{t('shop.emptyTitle')}</h2>
               <p className="shop__empty-text">{t('shop.emptyText')}</p>
-              {activeCount > 0 && <Button onClick={reset}>{t('shop.emptyAction')}</Button>}
+              {activeCount > 0 && (
+                <Button
+                  onClick={() => {
+                    tracking.reset('empty_state');
+                    reset();
+                  }}
+                >
+                  {t('shop.emptyAction')}
+                </Button>
+              )}
             </div>
           )}
 
           {products.length > 0 && (
             <div className="shop__grid" aria-busy={isFetching}>
-              {products.map((product) => (
-                <ProductCard key={product.id} product={product} />
+              {products.map((product, index) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  list="shop"
+                  index={(params.page - 1) * PER_PAGE + index}
+                />
               ))}
             </div>
           )}

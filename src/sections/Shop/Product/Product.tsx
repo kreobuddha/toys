@@ -1,11 +1,11 @@
 import './Product.scss';
-import type { ReactElement } from 'react';
+import { useEffect, useRef, type MouseEvent, type ReactElement } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useAppDispatch } from '@/app/hooks';
+import { productItem, trackEcommerce, trackEvent, trackSiteError } from '@/analytics/analytics';
 import { useLinks } from '@/app/useLinks';
 import { CURRENCY, OTHERS_BRAND_SLUG } from '@/constants/productAttributes';
-import { addItem, setQuantity } from '@/features/cart/cartSlice';
+import { useCartActions } from '@/features/cart/useCartActions';
 import { useCartItem } from '@/features/cart/useCartItem';
 import { formatPrice, useLocale } from '@/i18n';
 import { useProductLabels } from '@/i18n/productLabels';
@@ -27,7 +27,7 @@ const Product = (): ReactElement => {
   const locale = useLocale();
   const links = useLinks();
   const labels = useProductLabels();
-  const dispatch = useAppDispatch();
+  const cart = useCartActions('product');
   const { data, isLoading, isError, error } = useGetProductQuery(slug);
   const product = data?.product;
   const cartItem = useCartItem(product);
@@ -35,13 +35,36 @@ const Product = (): ReactElement => {
 
   const isNotFound = errorReasonOf(error)?.endsWith('_NOT_FOUND') || httpStatusOf(error) === 404;
 
+  // Once per toy opened, not on every refetch of the same one.
+  const viewedId = useRef<number>(undefined);
+  useEffect(() => {
+    if (!product || viewedId.current === product.id) return;
+    viewedId.current = product.id;
+    trackEcommerce('view_item', [productItem(product)]);
+  }, [product]);
+
+  const shownError = isNotFound ? 'not_found' : isError ? 'request_failed' : undefined;
+  useEffect(() => {
+    if (shownError) trackSiteError('get_product', shownError);
+  }, [shownError]);
+
   const handleAdd = (): void => {
-    if (product) dispatch(addItem(product));
+    if (product) cart.add(product);
   };
 
   const handleQuantity = (quantity: number): void => {
-    if (product) dispatch(setQuantity({ productId: product.id, quantity }));
+    if (cartItem) cart.change(cartItem, quantity);
   };
+
+  // A <details> section opened by the visitor: the click lands on its summary while still closed.
+  const handleSectionClick =
+    (section: 'included' | 'details') =>
+    (event: MouseEvent<HTMLElement>): void => {
+      const details = event.currentTarget.parentElement;
+      if (product && details instanceof HTMLDetailsElement && !details.open) {
+        trackEvent('product_section_expand', { item_id: String(product.id), section });
+      }
+    };
 
   const renderState = (): ReactElement | null => {
     if (isLoading) return <p className="product__state">{t('translation:common.loading')}</p>;
@@ -106,6 +129,7 @@ const Product = (): ReactElement => {
           <div className="product__layout">
             <ProductGallery
               key={product.id}
+              productId={product.id}
               images={product.imageUrls ?? []}
               alt={product.title}
               condition={product.condition}
@@ -137,7 +161,17 @@ const Product = (): ReactElement => {
                   )}
                   <div className="product__buyback">
                     <p className="product__buyback-text">{t('product.buyback')}</p>
-                    <Link to={links.sellToUs} className="product__buyback-link">
+                    <Link
+                      to={links.sellToUs}
+                      className="product__buyback-link"
+                      onClick={() =>
+                        trackEvent('buyback_policy_click', {
+                          source_page: 'product',
+                          item_id: String(product.id),
+                          placement: 'product_buyback',
+                        })
+                      }
+                    >
                       {t('product.buybackLink')}
                       <img src="/icons/arrow-up-right.svg" alt="" width={24} height={24} />
                     </Link>
@@ -154,7 +188,10 @@ const Product = (): ReactElement => {
 
               {product.setContents && (
                 <details className="product__section product__details">
-                  <summary className="product__section-title product__summary">
+                  <summary
+                    className="product__section-title product__summary"
+                    onClick={handleSectionClick('included')}
+                  >
                     {t('product.included')}
                     <img src="/icons/chevron-down.svg" alt="" className="product__chevron" />
                   </summary>
@@ -164,7 +201,10 @@ const Product = (): ReactElement => {
 
               {details.length > 0 && (
                 <details className="product__section product__details">
-                  <summary className="product__section-title product__summary">
+                  <summary
+                    className="product__section-title product__summary"
+                    onClick={handleSectionClick('details')}
+                  >
                     {t('product.details')}
                     <img src="/icons/chevron-down.svg" alt="" className="product__chevron" />
                   </summary>
@@ -176,7 +216,9 @@ const Product = (): ReactElement => {
         )}
       </section>
 
-      {product && <RelatedArticles articleSlug={product.relatedArticleSlug} />}
+      {product && (
+        <RelatedArticles articleSlug={product.relatedArticleSlug} productId={product.id} />
+      )}
     </div>
   );
 };

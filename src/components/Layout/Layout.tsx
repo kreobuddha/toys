@@ -1,5 +1,5 @@
 import './Layout.scss';
-import { Suspense, useEffect, useRef, type ReactElement } from 'react';
+import { Suspense, useEffect, useLayoutEffect, useRef, type ReactElement } from 'react';
 import { Outlet, useLocation, useMatches, useNavigationType } from 'react-router-dom';
 import Header from '@components/Header/Header';
 import Footer from '@components/Footer/Footer';
@@ -9,6 +9,7 @@ import { selectApiUnavailable } from '@/features/apiStatus/apiStatusSlice';
 import SiteUnavailable from '@components/SiteUnavailable/SiteUnavailable';
 import BackgroundShapes from '@components/BackgroundShapes/BackgroundShapes';
 import type { IRouteHandle } from '@/app/routes';
+import { trackPageView } from '@/analytics/analytics';
 
 const Layout = (): ReactElement => {
   const { t } = useTranslation();
@@ -25,6 +26,11 @@ const Layout = (): ReactElement => {
     if (navigationType === 'POP') return;
     if (pathname !== before.pathname || search === before.search) window.scrollTo(0, 0);
   }, [key, pathname, search, navigationType]);
+  // Every new path is a page, the first one too; filters only change the query. A layout effect,
+  // so the page view goes out before the events the page's own effects send.
+  useLayoutEffect(() => {
+    trackPageView();
+  }, [pathname]);
   const backgroundSeed = useMatches()
     .map((match) => (match.handle as IRouteHandle | undefined)?.backgroundSeed)
     .findLast((seed) => seed !== undefined);

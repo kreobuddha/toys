@@ -2,6 +2,7 @@ import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLinks } from '@/app/useLinks';
 import PaymentResult from '@components/PaymentResult/PaymentResult';
+import { usePaymentTracking } from '@sections/Order/usePaymentTracking';
 
 /**
  * Where the payment provider sends the customer when the payment did not go through. The cart
@@ -10,6 +11,7 @@ import PaymentResult from '@components/PaymentResult/PaymentResult';
 const PaymentError = (): ReactElement => {
   const { t } = useTranslation('commonSection');
   const links = useLinks();
+  usePaymentTracking('cancel');
 
   return (
     <PaymentResult

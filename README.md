@@ -140,12 +140,15 @@ services:
       API_URL: http://api:8080
 ```
 
-| Variable    | Default           | What it does                                                                  |
-| ----------- | ----------------- | ----------------------------------------------------------------------------- |
-| `API_URL`   | `http://api:8080` | Backend the container proxies `/api/` to                                      |
-| `PORT`      | `80`              | Port nginx listens on inside the container                                    |
-| `PRELAUNCH` | `false`           | `true` shows the "shop opens soon" announcement instead of the catalog        |
-| `REVIEWS`   | `false`           | `true` shows the home page reviews, which are placeholders: test servers only |
+| Variable        | Default            | What it does                                                                  |
+| --------------- | ------------------ | ----------------------------------------------------------------------------- |
+| `API_URL`       | `http://api:8080`  | Backend the container proxies `/api/` to                                      |
+| `PORT`          | `80`               | Port nginx listens on inside the container                                    |
+| `PRELAUNCH`     | `false`            | `true` shows the "shop opens soon" announcement instead of the catalog        |
+| `REVIEWS`       | `false`            | `true` shows the home page reviews, which are placeholders: test servers only |
+| `GOOGLE_TAG_ID` | `G-ZRK3DBMT11`     | Google Analytics of the production shop; empty on a test server               |
+| `GOOGLE_ADS_ID` | `AW-18620872636`   | Google Ads of the production shop; empty on a test server                     |
+| `META_PIXEL_ID` | `2557506061441857` | Meta pixel of the production shop; empty on a test server                     |
 
 All of them are read when the container starts, not when the image is built: nginx renders
 `docker/nginx.conf.template` with `envsubst`, so the same image runs against any backend. The

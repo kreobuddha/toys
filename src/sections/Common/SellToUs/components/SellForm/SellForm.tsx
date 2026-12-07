@@ -1,8 +1,10 @@
 import './SellForm.scss';
-import { useEffect, useState, type ReactElement } from 'react';
+import { useEffect, useRef, useState, type ReactElement } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FormProvider, useFieldArray, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import { trackEvent } from '@/analytics/analytics';
+import { useFormTracking } from '@/analytics/useFormTracking';
 import { useLinks } from '@/app/useLinks';
 import { useErrorMessage, useValidationMessage } from '@/i18n/errorLabels';
 import type { ISubmitOfferRequest } from '@/types/sellToys';
@@ -44,6 +46,10 @@ const FORM_FIELDS = {
 type FieldPath = keyof typeof FORM_FIELDS;
 type FormField = (typeof FORM_FIELDS)[FieldPath] | 'delivery';
 
+/** How the seller hands the toys over, for analytics: at a pickup point or collected at home. */
+const handoverOf = (delivery: string): string =>
+  delivery === HOME_COLLECTION ? 'home_collection' : 'pickup_point';
+
 const fieldOf = (path: string): FormField | undefined => {
   if (path in FORM_FIELDS) return FORM_FIELDS[path as FieldPath];
   return path.startsWith('deliveryInfo') ? 'delivery' : undefined;
@@ -75,6 +81,29 @@ const SellForm = (): ReactElement => {
   const toys = useFieldArray({ control, name: 'toys' });
   const delivery = useWatch({ control, name: 'delivery' }) ?? '';
   const collectsAtHome = delivery === HOME_COLLECTION;
+  const formTracking = useFormTracking(form, 'sell_to_us');
+  const { error: reportError } = formTracking;
+
+  // The form preselects the first method; only the seller's own changes count.
+  const handover = useRef('');
+  useEffect(() => {
+    const before = handover.current;
+    handover.current = delivery;
+    if (before && delivery && delivery !== before) {
+      trackEvent('handover_select', { handover_method: handoverOf(delivery) });
+    }
+  }, [delivery]);
+
+  // Each photo that reaches storage, with how many the form holds now; each one that fails.
+  const doneCount = uploads.photos.filter((photo) => photo.status === 'done').length;
+  const failedCount = uploads.photos.filter((photo) => photo.status === 'failed').length;
+  const photoCounts = useRef({ done: 0, failed: 0 });
+  useEffect(() => {
+    const before = photoCounts.current;
+    photoCounts.current = { done: doneCount, failed: failedCount };
+    if (doneCount > before.done) trackEvent('toy_photo_add', { photo_count: doneCount });
+    if (failedCount > before.failed) reportError('photos', 'upload_failed');
+  }, [doneCount, failedCount, reportError]);
 
   // In the backend's order; the seller's home has no identifier of its own.
   const choices = (options?.deliveryOptions ?? []).flatMap(({ pickupPoint, homeCollection }) => {
@@ -115,10 +144,12 @@ const SellForm = (): ReactElement => {
     setSubmitError(null);
     if (uploads.photos.some((photo) => photo.status === 'uploading')) {
       setSubmitError(t('sellToUs.photos.wait'));
+      reportError('photos', 'still_uploading');
       return;
     }
     if (uploads.photos.some((photo) => photo.status === 'failed')) {
       setSubmitError(t('sellToUs.photos.fix'));
+      reportError('photos', 'upload_failed');
       return;
     }
     const address = collectsAtHome ? toAddress(values) : undefined;
@@ -144,6 +175,10 @@ const SellForm = (): ReactElement => {
 
     try {
       const { offerId } = await submitOffer(offer).unwrap();
+      trackEvent('generate_lead', {
+        form_type: 'sell_to_us',
+        handover_method: handoverOf(values.delivery),
+      });
       const state: ISellSuccessState = { offerId, email: offer.email };
       window.scrollTo({ top: 0 });
       void navigate(links.sellSuccess, { state });
@@ -158,6 +193,7 @@ const SellForm = (): ReactElement => {
       const reason = errorReasonOf(error);
       const failure = reason ? errorMessage(reason) : t('sellToUs.errors.submit');
       setSubmitError(named.length > 0 ? null : failure);
+      if (named.length === 0) reportError('form', reason ?? 'submit_failed');
     }
   };
 
@@ -167,6 +203,7 @@ const SellForm = (): ReactElement => {
         className="sell-form"
         id="sell-form"
         onSubmit={(event) => void handleSubmit(onSubmit, () => setSubmitError(null))(event)}
+        onFocus={formTracking.onFocus}
         noValidate
       >
         <div className="sell-form__card">

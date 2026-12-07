@@ -3,6 +3,7 @@ import { useState, type CSSProperties, type ReactElement } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
+import { trackEvent } from '@/analytics/analytics';
 import { useLinks } from '@/app/useLinks';
 import { toyColorUrl, toySilhouetteUrl, type ToyName } from '@/constants/toys';
 
@@ -93,7 +94,11 @@ const PlayActivities = (): ReactElement => {
           ))}
         </ul>
 
-        <Link to={`${links.shop}?age=${stage}`} className="play-activities__explore">
+        <Link
+          to={`${links.shop}?age=${stage}`}
+          className="play-activities__explore"
+          onClick={() => trackEvent('play_activity_click', { age_group: stage })}
+        >
           {t('home.activitiesExplore', { age: ages[stage] })}
           <img src="/icons/arrow-right.svg" alt="" width={24} height={24} />
         </Link>
