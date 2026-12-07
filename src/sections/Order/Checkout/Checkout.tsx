@@ -1,9 +1,10 @@
 import './Checkout.scss';
-import { useMemo, useState, type ReactElement } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import { Link } from 'react-router-dom';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { skipToken } from '@reduxjs/toolkit/query/react';
+import { cartItems, trackBeginCheckout } from '@/analytics/analytics';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { useLinks } from '@/app/useLinks';
 import {
@@ -59,6 +60,14 @@ const Checkout = (): ReactElement => {
   const subtotal = useAppSelector(selectCartTotal);
   const [createOrder] = useCreateOrderMutation();
   const [submitError, setSubmitError] = useState<string | null>(null);
+
+  // Counted once per visit to the page, with the cart it was opened with.
+  const checkoutTracked = useRef(false);
+  useEffect(() => {
+    if (checkoutTracked.current || items.length === 0) return;
+    checkoutTracked.current = true;
+    trackBeginCheckout(cartItems(items));
+  }, [items]);
 
   const previewRequest = useMemo(
     (): IPreviewCartRequest => ({
@@ -134,7 +143,7 @@ const Checkout = (): ReactElement => {
     };
     try {
       const { orderId, checkoutUrl } = await createOrder(order).unwrap();
-      saveLastOrder({ orderId, email: values.email });
+      saveLastOrder({ orderId, email: values.email, items: cartItems(items) });
       // Stripe Checkout is hosted off-site, so a full navigation is intended.
       window.location.assign(checkoutUrl);
     } catch (error) {

@@ -1,7 +1,8 @@
 import './Product.scss';
-import type { ReactElement } from 'react';
+import { useEffect, useRef, type ReactElement } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { productItem, trackAddToCart, trackViewItem } from '@/analytics/analytics';
 import { useAppDispatch } from '@/app/hooks';
 import { useLinks } from '@/app/useLinks';
 import { CURRENCY, OTHERS_BRAND_SLUG } from '@/constants/productAttributes';
@@ -35,8 +36,18 @@ const Product = (): ReactElement => {
 
   const isNotFound = errorReasonOf(error)?.endsWith('_NOT_FOUND') || httpStatusOf(error) === 404;
 
+  // Once per toy opened, not on every refetch of the same one.
+  const viewedId = useRef<number>(undefined);
+  useEffect(() => {
+    if (!product || viewedId.current === product.id) return;
+    viewedId.current = product.id;
+    trackViewItem(productItem(product));
+  }, [product]);
+
   const handleAdd = (): void => {
-    if (product) dispatch(addItem(product));
+    if (!product) return;
+    dispatch(addItem(product));
+    trackAddToCart(productItem(product));
   };
 
   const handleQuantity = (quantity: number): void => {
