@@ -44,8 +44,8 @@
 
 .quantity-stepper--sm .quantity-stepper__button,
 .quantity-stepper--sm .quantity-stepper__value {
-  width: fluid(44px, 34px);
-  height: fluid(44px, 34px);
+  width: max($control-floor, fluid(44px, 34px));
+  height: max($control-floor, fluid(44px, 34px));
   font-size: font-size(24px);
 }
 
@@ -54,9 +54,21 @@
   font-size: font-size(28px);
 }
 
+// The cart dropdown's: smaller than the catalog's.
+.quantity-stepper--xs .quantity-stepper__button,
+.quantity-stepper--xs .quantity-stepper__value {
+  width: max(28px, fluid(36px, 32px));
+  height: max(28px, fluid(36px, 32px));
+  font-size: font-size(20px);
+}
+
+.quantity-stepper--xs .quantity-stepper__button {
+  font-size: font-size(24px);
+}
+
 .quantity-stepper--md .quantity-stepper__button,
 .quantity-stepper--md .quantity-stepper__value {
-  width: fluid(76px, 48px);
-  height: fluid(76px, 48px);
-  font-size: font-size(32px);
+  width: max(40px, fluid(64px, 48px));
+  height: max(40px, fluid(64px, 48px));
+  font-size: font-size(26px);
 }

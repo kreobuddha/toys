@@ -153,7 +153,7 @@ const CartDropdown = (): ReactElement => {
                     <QuantityStepper
                       value={item.quantity}
                       max={item.available}
-                      size="sm"
+                      size="xs"
                       onChange={(quantity) =>
                         dispatch(setQuantity({ productId: item.productId, quantity }))
                       }

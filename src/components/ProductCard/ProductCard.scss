@@ -50,7 +50,7 @@
 .product-card__title {
   margin: 0;
   font-family: var(--font-body);
-  font-size: font-size(32px);
+  font-size: font-size(28px);
   font-weight: 700;
   line-height: 1.1;
 }
@@ -106,7 +106,7 @@
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  height: fluid(53px, 40px);
+  height: max($control-floor, fluid(53px, 40px));
   padding: 0 fluid(12.5px, 8px);
   border: 0;
   border-radius: 100px;

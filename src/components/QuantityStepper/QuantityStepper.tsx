@@ -9,7 +9,7 @@ interface QuantityStepperProps {
   max?: number;
   /** The new quantity; zero removes the toy from the cart. */
   onChange: (quantity: number) => void;
-  size?: 'sm' | 'md';
+  size?: 'xs' | 'sm' | 'md';
   className?: string;
 }
 
