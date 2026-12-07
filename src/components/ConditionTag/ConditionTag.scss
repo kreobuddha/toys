@@ -1,6 +1,6 @@
 @use '@/styles/variables' as *;
 
-// Preloved by default; New and Sold out recolour it.
+// Preloved by default; New and Sold out recolour it. Always lowercase: new, preloved.
 .condition-tag {
   display: inline-flex;
   align-items: center;
@@ -11,6 +11,7 @@
   font-size: font-size(20px);
   font-weight: 600;
   line-height: 1.2;
+  text-transform: lowercase;
   white-space: nowrap;
 
   &--new {

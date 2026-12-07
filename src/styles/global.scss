@@ -37,6 +37,19 @@
   // The design sets the reviews, and only them, in Inter.
   --font-quote: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
+  // The compact scale: desktops show the design smaller than drawn, a 16" MacBook (1728px) and
+  // wider screens at 90%, smaller laptops at 85%. Tablets and phones keep their own sizes. fluid()
+  // and font-size() apply it.
+  --ui-scale: 1;
+
+  @media (min-width: $bp-desktop) {
+    --ui-scale: 0.85;
+  }
+
+  @media (min-width: 1680px) {
+    --ui-scale: 0.9;
+  }
+
   @each $size, $steps in $font-sizes {
     --font-size-#{math.div($size, 1px)}: #{$size};
   }
@@ -101,8 +114,10 @@ img {
 
 a {
   color: inherit;
-  // The font's own underline, as the design draws it; the browser's default is heavier.
+  // The font's own underline, set a fifth of the text size below the baseline as Figma draws it;
+  // the browser's default is heavier and hugs the letters.
   text-decoration-thickness: from-font;
+  text-underline-offset: 0.2em;
 }
 
 button {

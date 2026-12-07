@@ -1,46 +1,63 @@
 {
+  "cookiePreferencesButton": "Change cookie preferences",
   "pages": {
     "shipping": {
       "title": "Shipping & payment",
-      "intro": "We currently deliver only within the Netherlands.",
       "sections": [
         {
           "title": "Delivery options",
-          "paragraphs": [],
-          "items": [
-            "Pickup: collect your order from our pickup point. [Address, opening hours and cost to be confirmed.]",
-            "Our delivery in Amsterdam — €3 per order. Available during our first few months.",
-            "PostNL home delivery. [Rate to be confirmed.]",
-            "PostNL pickup point: collect your parcel from a PostNL pickup point. [Rate to be confirmed.]"
+          "blocks": [
+            "We currently deliver within the Netherlands.",
+            {
+              "subtitle": "The Keepers delivery"
+            },
+            "Local delivery to your door in Amsterdam. We’ll get in touch to arrange a convenient delivery day and time.",
+            {
+              "items": ["Delivery cost: €3", "Estimated delivery time: 1–2 working days"]
+            },
+            {
+              "subtitle": "PostNL: Pickup point"
+            },
+            "Collect your order from a PostNL pickup point of your choice.",
+            {
+              "items": [
+                "Delivery cost: approximately €6–7",
+                "Estimated delivery time: 3–5 working days"
+              ]
+            },
+            {
+              "subtitle": "PostNL: Home delivery"
+            },
+            "Have your order delivered directly to your door anywhere in the Netherlands.",
+            {
+              "items": [
+                "Delivery cost: approximately €6–7",
+                "Estimated delivery time: 3–5 working days"
+              ]
+            },
+            "For orders shipped with PostNL, you’ll receive tracking information by email once your parcel is on its way.",
+            "PostNL delivery times are estimates and may vary depending on the carrier. The exact delivery cost is shown at checkout before payment."
           ]
         },
         {
-          "title": "Delivery cost",
-          "paragraphs": ["The delivery cost is shown at checkout before payment."]
-        },
-        {
-          "title": "Timing",
-          "paragraphs": [
-            "[To be confirmed: we dispatch orders within 2–3 working days.]",
-            "[To be confirmed: delivery usually takes 1–3 working days after dispatch.]",
-            "If delivery is delayed, we will let you know and help resolve the issue. If your parcel is lost or a toy is damaged in transit, email skplaystudio@gmail.com — we will arrange a solution with the carrier."
+          "title": "Delivery issues",
+          "blocks": [
+            "If your order is delayed, hasn’t arrived or has been damaged in transit, please email us at thekeepers.toys@gmail.com. We’ll help sort it out."
           ]
         },
         {
           "title": "Payment",
-          "paragraphs": [
-            "Choose from the payment methods available at checkout. [Payment methods to be confirmed.] Before confirming your order, you will see the cost of the toys, shipping and the total amount in euros.",
-            "After you place your order, we will email you a confirmation with your order details, order number, total amount and terms."
+          "blocks": [
+            "Payments are securely processed through Stripe. You can choose from the payment methods available at checkout.",
+            "You’ll see the full cost of your order, including delivery, before you pay. Once your order is confirmed, we’ll email you the order details.",
+            "We don’t charge VAT under the Dutch small businesses scheme (KOR)."
           ]
         },
         {
-          "title": "VAT",
-          "paragraphs": ["We do not charge VAT under the Dutch small businesses scheme (KOR)."]
-        },
-        {
-          "title": "Questions",
-          "paragraphs": [
-            "Email skplaystudio@gmail.com. For information about returns, see our Refund policy."
+          "title": "Questions?",
+          "blocks": [
+            "Email us at thekeepers.toys@gmail.com. We’ll be happy to help.",
+            "For information about returns, see our [Refund policy](page:refunds)."
           ]
         }
       ]
@@ -50,243 +67,513 @@
       "sections": [
         {
           "title": "Changed your mind?",
-          "paragraphs": [
-            "You can cancel your online purchase without giving a reason within 14 days of receiving your toys. This applies to both new and second-hand toys. If an order arrives in separate parcels, this period starts when you receive the last item.",
-            "Let us know by email at skplaystudio@gmail.com. You may use the form below, but you do not have to: a clear statement that you wish to cancel, identifying the relevant order, is enough."
+          "blocks": [
+            "You can cancel your online purchase without giving a reason within 14 days of receiving your toys. This applies to both new and preloved toys.",
+            "If your order arrives in separate parcels, the 14-day period starts when you receive the last item.",
+            "You can cancel your purchase by filling in our cancellation form or by emailing us at thekeepers.toys@gmail.com.",
+            {
+              "action": {
+                "label": "Cancel your purchase",
+                "href": "https://tally.so/r/2jN09L"
+              }
+            }
           ]
         },
         {
           "title": "How to return your toys",
-          "paragraphs": [
-            "Send the toys back within 14 days of telling us that you wish to cancel.",
-            "Return address: SK Play Studio, Esther de Boer-van Rijkstraat 136, 1065 GS Amsterdam, Netherlands.",
-            "Pack the toys securely to prevent damage in transit and keep proof of postage. You do not need the original packaging to make a return.",
-            "You may inspect a toy as you would in a shop. If handling beyond what is necessary to inspect it reduces its value, we may deduct that loss in value and explain how we calculated it.",
-            "[To be confirmed: if you have simply changed your mind, you pay the return shipping costs charged by your chosen carrier. For a valid claim involving a defect or an error on our part, we cover the necessary costs.]"
+          "blocks": [
+            "Once you’ve notified us of your cancellation, we’ll email you a confirmation with return instructions.",
+            "Send your toys back within 14 days of letting us know that you wish to cancel your purchase.",
+            {
+              "subtitle": "Return address"
+            },
+            {
+              "lines": [
+                "SK Play Studio (trading as The Keepers: toys)",
+                "Esther de Boer-van Rijkstraat 136",
+                "1065 GS Amsterdam",
+                "Netherlands"
+              ]
+            },
+            "Please pack your toys securely and keep your shipping receipt. You don’t need the original packaging to make a return.",
+            "You’re welcome to unpack and inspect your toys. If a toy loses value because it has been used beyond what is necessary to check it, we may reduce your refund accordingly.",
+            "If you’ve changed your mind, you cover the cost of return shipping. If a toy is faulty or we’ve made a mistake with your order, we cover the necessary return costs."
           ]
         },
         {
           "title": "When you will receive your refund",
-          "paragraphs": [
-            "We will refund you within 14 days of being notified of your cancellation. We may withhold the refund until we receive the toys or evidence that you have sent them back, whichever happens first.",
-            "If you return the entire order, we also refund the original standard delivery cost. Any extra cost for a more expensive delivery option you selected is not refundable. For a partial return, we will recalculate the delivery cost based on the items you keep.",
-            "We will use your original payment method unless you agree to another method, and we will not charge a refund fee."
+          "blocks": [
+            "We’ll refund you within 14 days of receiving your cancellation notice. We may wait until we receive the returned toys or proof that you’ve sent them back, whichever comes first.",
+            "If you return your entire order, we’ll also refund the cost of standard delivery. Any additional cost for a more expensive delivery option is not refundable.",
+            "For partial returns, we’ll recalculate delivery costs based on the items you keep.",
+            "Your refund will be issued using your original payment method, unless we agree otherwise. We don’t charge any refund fees."
           ]
         },
         {
           "title": "Faulty items and incorrect orders",
-          "paragraphs": [
-            "If a toy is faulty, does not match its description or is not the item you ordered, email skplaystudio@gmail.com with your order details and a description of the problem. Photos will help us understand what happened.",
-            "The 14-day cancellation limit does not apply to these claims. A second-hand toy must also match its description and meet reasonable expectations, taking its age, condition and price into account.",
-            "Depending on the circumstances, we will arrange a repair or replacement free of charge. If this is not possible or does not resolve the problem within a reasonable time and without significant inconvenience, you may be entitled to a price reduction or cancellation of the purchase under applicable law. A minor defect does not always entitle you to cancel the contract. We cover the necessary costs of a valid claim."
+          "blocks": [
+            "If a toy is faulty, doesn’t match its description or isn’t the one you ordered, please email us at thekeepers.toys@gmail.com with your order details and a description of the problem. Photos are helpful, if available.",
+            "Your statutory rights apply to both new and preloved toys. The 14-day cancellation period does not limit these rights.",
+            "Depending on the circumstances, we’ll arrange a repair or replacement free of charge. If this isn’t possible or doesn’t resolve the issue within a reasonable time and without significant inconvenience, you may be entitled to a price reduction or refund.",
+            "We cover the necessary costs of resolving a valid claim."
           ]
         },
         {
           "title": "Complaints",
-          "paragraphs": [
-            "Email skplaystudio@gmail.com. We will respond within 3 working days [to be confirmed]. If we need more time, we will explain why and tell you when to expect a resolution."
+          "blocks": [
+            "If something hasn’t gone quite right, please get in touch at thekeepers.toys@gmail.com.",
+            "We aim to reply within 1–2 business days and will keep you informed if we need more time to resolve the issue."
           ]
         },
         {
           "title": "Cancellation form",
-          "paragraphs": [
-            "Complete this form only if you wish to cancel your purchase.",
-            "To: SK Play Studio, Esther de Boer-van Rijkstraat 136, 1065 GS Amsterdam, Netherlands, skplaystudio@gmail.com.",
-            "I/We hereby give notice that I/we withdraw from the contract of sale for the following goods:"
-          ],
-          "items": [
-            "Goods:",
-            "Date ordered / date received:",
-            "Customer name:",
-            "Customer address:",
-            "Date:",
-            "Signature — only if submitting this form on paper."
+          "blocks": [
+            {
+              "subtitle": "Cancel online"
+            },
+            "The easiest way to cancel your purchase is to fill in our online cancellation form.",
+            {
+              "action": {
+                "label": "Cancel your purchase",
+                "href": "https://tally.so/r/2jN09L"
+              }
+            },
+            {
+              "subtitle": "Cancel by email"
+            },
+            "Email us at thekeepers.toys@gmail.com with your order number and the toys you’d like to return. You can use the template below or write in your own words.",
+            {
+              "template": {
+                "title": "Email template",
+                "copy": true,
+                "lines": [
+                  "Subject: Order cancellation",
+                  "",
+                  "Hi The Keepers,",
+                  "",
+                  "I’d like to cancel my purchase.",
+                  "",
+                  "Order number:",
+                  "Toys to return (all or selected items):",
+                  "Full name:",
+                  "",
+                  "Thank you!"
+                ]
+              }
+            },
+            {
+              "subtitle": "Cancel by post"
+            },
+            "You can also send us a written cancellation notice by post using the standard cancellation form below.",
+            {
+              "template": {
+                "title": "Model cancellation form",
+                "lines": [
+                  "To:",
+                  "SK Play Studio (trading as The Keepers: toys)",
+                  "Esther de Boer-van Rijkstraat 136",
+                  "1065 GS Amsterdam",
+                  "Netherlands",
+                  "thekeepers.toys@gmail.com",
+                  "",
+                  "I/We hereby give notice that I/we withdraw from the contract of sale for the following goods:",
+                  "",
+                  "Goods:",
+                  "Date ordered / date received:",
+                  "Customer name:",
+                  "Customer address:",
+                  "Date:",
+                  "Signature (only if submitted on paper)."
+                ]
+              }
+            },
+            "Both templates are optional. You can also use the model cancellation form to cancel by email."
           ]
         }
       ]
     },
     "terms": {
       "title": "Terms of service",
-      "intro": "Last updated: [to be confirmed before publication].",
+      "updated": "Last updated: 5 December 2026",
       "sections": [
         {
           "title": "Who we are",
-          "paragraphs": [
-            "The SK Play Studio shop is operated by SK Play Studio, VOF. Address: Esther de Boer-van Rijkstraat 136, 1065 GS Amsterdam, Netherlands. Phone: +31 6 15079494. KVK number: 42124623. Email: skplaystudio@gmail.com. Full business details: Company details.",
-            "These terms cover buying toys from us and selling your toys to us through our buyback service. “Buying from us” applies to consumer orders delivered within the Netherlands; “Selling toys to us” applies to our purchases of toys from private individuals."
+          "blocks": [
+            "The Keepers is operated by SK Play Studio, VOF, trading as The Keepers: toys, and registered in the Netherlands under KVK number 42124623.",
+            "These terms apply to purchases from our online shop and to toys sold to us through our buyback service.",
+            "You can find our full business and contact details on the [Company details](page:company) page."
           ]
         },
         {
           "title": "Buying from us",
-          "paragraphs": []
+          "blocks": []
         },
         {
           "title": "Toys and their condition",
-          "paragraphs": [
-            "We sell both new and second-hand toys. Each product listing states whether the toy is new or second-hand and describes its condition, what is included and any known signs of use or imperfections. Please read the description, view the photos and check the age guidance and warnings before buying.",
-            "Follow the age restrictions, instructions and safety warnings provided with the toy, and ensure appropriate adult supervision. If the toy becomes damaged or any parts become loose in a way that could create a safety risk, stop using it and keep it out of children’s reach. Contact us if you have concerns about a toy purchased from us.",
-            "These precautions do not limit our legal obligations or your statutory consumer rights. Your statutory rights apply to both new and second-hand toys, including if a toy is faulty or does not match its description."
-          ],
-          "level": 3
-        },
-        {
-          "title": "Orders and payment",
-          "paragraphs": [
-            "Before confirming your order, you can check the items, contact details, delivery information and total amount. The order button clearly indicates an obligation to pay.",
-            "[To be confirmed: when the contract is concluded.]",
-            "We will email you your order details and terms. If you notice an error in your details, please contact us.",
-            "Prices are in euros. Shipping costs and any other applicable charges are shown before you confirm your order. For payment methods, payment deadlines and delivery terms, see Shipping & payment."
-          ],
-          "level": 3
-        },
-        {
-          "title": "Delivery",
-          "paragraphs": [
-            "We deliver within the agreed timeframe. If no specific timeframe has been agreed, the statutory deadline of no more than 30 days applies.",
-            "If delivery is delayed, you retain your statutory rights, including the right to set an additional reasonable deadline and, where the law allows, cancel the contract for a refund.",
-            "When delivery is carried out by a carrier we offer, we remain responsible for the goods until you or your designated recipient receives them."
-          ],
-          "level": 3
-        },
-        {
-          "title": "Returns and quality",
-          "paragraphs": [
-            "You may cancel your online purchase within 14 days of receiving the goods. The procedure, cancellation form, refund arrangements and information about faulty items are set out in our Refund policy.",
-            "These terms do not limit your legal guarantee or other mandatory consumer rights."
-          ],
-          "level": 3
-        },
-        {
-          "title": "Selling toys to us",
-          "paragraphs": [
-            "Our buyback service is currently available only within the Netherlands. Home visits are available only in Amsterdam.",
-            "You can offer us your toys through Sell to Us. Submitting a request does not oblige you to sell your toys or guarantee that we will buy them.",
-            "We assess the toys’ condition and completeness and agree a price with you before buying them. Details of handover, assessment, payment and what happens if the buyback does not proceed are set out in the Buyback terms in Sell to Us."
+          "level": 3,
+          "blocks": [
+            "We offer both new and preloved toys. Each product listing includes information about the toy, its condition, what’s included and any known signs of wear or imperfections.",
+            "Please check the product description, photos, age guidance and any applicable safety warnings before purchasing.",
+            "Follow any applicable age restrictions, safety warnings and instructions for use, and provide appropriate adult supervision. If a toy becomes damaged or unsafe to use, stop using it and keep it out of children’s reach.",
+            "If you have any concerns about a toy purchased from us, please get in touch."
           ]
         },
         {
-          "title": "General provisions",
-          "paragraphs": []
+          "title": "Orders and payment",
+          "level": 3,
+          "blocks": [
+            "Before placing your order, you can review your selected toys, contact details, delivery information and the total cost.",
+            "Your purchase agreement is concluded when we send you an order confirmation by email. This email includes your order details and the applicable terms.",
+            "If you notice an error in your order or contact details, please contact us as soon as possible.",
+            "All prices are in euros. Delivery costs and the total amount are shown at checkout.",
+            "For more information about payment and delivery options, see our [Shipping & payment](page:shipping) page."
+          ]
+        },
+        {
+          "title": "Delivery",
+          "level": 3,
+          "blocks": [
+            "We aim to deliver your order within the estimated timeframe shown at checkout.",
+            "If no specific delivery timeframe has been agreed, your order will be delivered within 30 days.",
+            "If your order is delayed, your statutory rights remain unaffected.",
+            "We remain responsible for your toys until you or your designated recipient receives them."
+          ]
+        },
+        {
+          "title": "Returns and quality",
+          "level": 3,
+          "blocks": [
+            "You can cancel your online purchase within 14 days of receiving your toys.",
+            "Your statutory consumer rights apply to both new and preloved toys, including if a toy is faulty or doesn’t match its description.",
+            "For information about cancellations, returns, refunds and faulty items, see our [Refund policy](page:refunds)."
+          ]
+        },
+        {
+          "title": "Selling toys to us",
+          "blocks": [
+            "You can offer us toys your child has outgrown through our [Sell to Us](page:sellToUs) page.",
+            "Submitting a request does not oblige you to sell your toys or guarantee that we will buy them.",
+            "We assess your toys and make you an offer based on their type, brand and condition. You can choose whether to accept or decline our offer.",
+            "The buyback agreement is concluded when you accept our offer.",
+            "For information about the toys we accept, our pricing, handover options and payment, see our Buyback Policy."
+          ]
         },
         {
           "title": "How we collect reviews",
-          "paragraphs": ["[To be described before reviews are published.]"],
-          "level": 3
+          "blocks": [
+            "We collect feedback through our [online feedback form](https://tally.so/r/5X1P9d), which is open to people who have bought toys from us, sold toys to us or explored our website.",
+            "We may publish selected reviews with the author’s permission, either with their first name or anonymously, according to their preference.",
+            "We welcome both positive and critical feedback. We do not select reviews solely on the basis of positive feedback or change their meaning.",
+            "Where possible, we check customer reviews against our order and buyback records. Not all reviews can be independently verified.",
+            "We do not offer payment, discounts or other rewards in exchange for reviews."
+          ]
         },
         {
           "title": "Personal data",
-          "paragraphs": ["For information about how we process your data, see our Privacy policy."],
-          "level": 3
+          "blocks": [
+            "For information about how we collect, use and protect your personal data, see our [Privacy policy](page:privacy)."
+          ]
         },
         {
-          "title": "Questions and applicable law",
-          "paragraphs": [
-            "For questions about purchases, buyback or complaints, email skplaystudio@gmail.com.",
-            "Dutch law applies. This does not deprive you of mandatory protection under applicable consumer law or your right to bring a claim before a competent court.",
-            "The version of these terms in effect when a purchase or buyback contract is concluded applies to that contract. Later changes do not alter an existing contract."
-          ],
-          "level": 3
+          "title": "Questions and complaints",
+          "blocks": [
+            "If you have any questions or concerns about your experience with The Keepers, email us at thekeepers.toys@gmail.com.",
+            "We aim to reply within 1–2 business days."
+          ]
+        },
+        {
+          "title": "Applicable law",
+          "blocks": [
+            "These terms are governed by Dutch law. Nothing in these terms limits your statutory consumer rights or your right to bring a claim before a competent court.",
+            "The version of these terms in effect when your purchase or buyback agreement is concluded applies to that agreement. Any subsequent changes do not affect existing agreements."
+          ]
         }
       ]
     },
     "company": {
       "title": "Company details",
+      "intro": "The Keepers is operated by SK Play Studio, VOF, trading as The Keepers: toys.",
       "sections": [
         {
-          "title": "",
-          "paragraphs": [],
-          "items": [
-            "Store name: SK Play Studio.",
-            "Registered business name: SK Play Studio.",
-            "Legal structure: general partnership — vennootschap onder firma (VOF).",
-            "Business address: Esther de Boer-van Rijkstraat 136, 1065 GS Amsterdam, Netherlands.",
-            "KVK number: 42124623.",
-            "VAT identification number (btw-id): NL869837151B01.",
-            "Email: skplaystudio@gmail.com.",
-            "Phone / WhatsApp: +31 6 15079494."
+          "title": "Business information",
+          "blocks": [
+            {
+              "lines": [
+                "Registered business name: SK Play Studio",
+                "Registered trade name: The Keepers: toys",
+                "Legal structure: General partnership (vennootschap onder firma, VOF)",
+                "KVK number: 42124623",
+                "VAT identification number (btw-id): NL869837151B01"
+              ]
+            },
+            {
+              "lines": [
+                "Business address:",
+                "Esther de Boer-van Rijkstraat 136",
+                "1065 GS Amsterdam",
+                "Netherlands"
+              ]
+            }
           ]
         },
         {
-          "title": "",
-          "paragraphs": [
-            "For questions about orders, returns or complaints, email skplaystudio@gmail.com.",
-            "Return address: SK Play Studio, Esther de Boer-van Rijkstraat 136, 1065 GS Amsterdam, Netherlands."
+          "title": "Contact details",
+          "blocks": [
+            {
+              "lines": [
+                "Email: thekeepers.toys@gmail.com",
+                "Phone: [+31 6 15079494](tel:+31615079494)"
+              ]
+            },
+            "We aim to reply within 1–2 business days.",
+            "For information about returns and cancellations, see our [Refund policy](page:refunds)."
+          ]
+        }
+      ],
+      "translations": [
+        {
+          "lang": "nl",
+          "title": "Bedrijfsgegevens",
+          "intro": "The Keepers wordt geëxploiteerd door SK Play Studio, VOF, handelend onder de naam The Keepers: toys.",
+          "sections": [
+            {
+              "title": "Bedrijfsinformatie",
+              "blocks": [
+                {
+                  "lines": [
+                    "Geregistreerde bedrijfsnaam: SK Play Studio",
+                    "Handelsnaam: The Keepers: toys",
+                    "Rechtsvorm: Vennootschap onder firma (VOF)",
+                    "KVK-nummer: 42124623",
+                    "Btw-identificatienummer (btw-id): NL869837151B01"
+                  ]
+                },
+                {
+                  "lines": [
+                    "Vestigingsadres:",
+                    "Esther de Boer-van Rijkstraat 136",
+                    "1065 GS Amsterdam",
+                    "Nederland"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Contactgegevens",
+              "blocks": [
+                {
+                  "lines": [
+                    "E-mail: thekeepers.toys@gmail.com",
+                    "Telefoon: [+31 6 15079494](tel:+31615079494)"
+                  ]
+                },
+                "Wij streven ernaar binnen 1–2 werkdagen te reageren.",
+                "Raadpleeg ons [retourbeleid](page:refunds) voor informatie over retourneren en herroeping."
+              ]
+            }
           ]
         }
       ]
     },
     "privacy": {
       "title": "Privacy policy",
-      "intro": "Last updated: [to be confirmed before publication].",
+      "updated": "Last updated: 5 December 2026",
       "sections": [
         {
           "title": "Who is responsible for your data",
-          "paragraphs": [
-            "The data controller is SK Play Studio, VOF, Esther de Boer-van Rijkstraat 136, 1065 GS Amsterdam, Netherlands. KVK number: 42124623. For privacy questions, email skplaystudio@gmail.com or call +31 6 15079494."
+          "blocks": [
+            "The Keepers is operated by SK Play Studio, VOF, trading as The Keepers: toys.",
+            "SK Play Studio is the data controller responsible for processing your personal data.",
+            {
+              "lines": [
+                "Business address:",
+                "Esther de Boer-van Rijkstraat 136",
+                "1065 GS Amsterdam",
+                "Netherlands"
+              ]
+            },
+            {
+              "lines": [
+                "KVK number: 42124623",
+                "Email: thekeepers.toys@gmail.com",
+                "Phone: [+31 6 15079494](tel:+31615079494)"
+              ]
+            },
+            "For further business information, see our [Company details](page:company) page."
           ]
         },
         {
           "title": "What we collect and why",
-          "paragraphs": [],
-          "items": [
-            "Purchases: your name, contact details, delivery address, order details and payment information — to fulfil our contract and handle returns.",
-            "Toy buyback: contact details, toy descriptions and photos, your preferred handover method, the agreed price and payment details — to assess your request, enter into and fulfil a buyback agreement. Please do not include children or other people in your photos.",
-            "Correspondence: messages and relevant order details — to answer questions, resolve complaints and protect legal rights. Our basis is the contract or our legitimate interest in handling enquiries and disputes.",
-            "Accounting: records of sales and purchases — to meet our tax obligations.",
-            "Website operation: necessary technical data — for security and preventing misuse, based on our legitimate interest. [Data collected to be confirmed.]"
+          "blocks": []
+        },
+        {
+          "title": "Buying toys",
+          "level": 3,
+          "blocks": [
+            "We collect your name, email address, phone number (if provided), delivery information, order details and payment information to process your order, arrange delivery and handle returns.",
+            "We process this information to fulfil our contract with you."
           ]
         },
         {
-          "title": "",
-          "paragraphs": [
-            "Required fields are marked in our forms. Without the necessary information, we cannot fulfil your order or assess your request. Additional information is optional."
+          "title": "Selling toys to us",
+          "level": 3,
+          "blocks": [
+            "We collect your name, email address, phone number (if provided), collection address (where applicable), toy descriptions, photos and information about offers and payments.",
+            "We use this information to assess your toys, prepare an offer and enter into and fulfil a buyback agreement.",
+            "Please avoid including children or other people in the photos you submit."
+          ]
+        },
+        {
+          "title": "Cancellations and returns",
+          "level": 3,
+          "blocks": [
+            "We collect your contact details, order number, information about the toys you wish to return and the date of your cancellation request.",
+            "We use this information to process cancellations and refunds, fulfil our contractual obligations and comply with applicable law."
+          ]
+        },
+        {
+          "title": "Customer feedback",
+          "level": 3,
+          "blocks": [
+            "We collect feedback about your experience with The Keepers, including how you have interacted with us, your location, and your name and email address if provided.",
+            "We process feedback based on our legitimate interest in understanding customer experiences and improving our service.",
+            "We only publish your feedback with your permission, either with your first name or anonymously, according to your preference."
+          ]
+        },
+        {
+          "title": "Communication and customer support",
+          "level": 3,
+          "blocks": [
+            "When you contact us, we process your contact details, messages and any relevant order or buyback information.",
+            "We use this information to answer questions, resolve complaints and provide customer support, based on our contractual obligations or legitimate interests."
+          ]
+        },
+        {
+          "title": "Accounting",
+          "level": 3,
+          "blocks": [
+            "We retain relevant information about purchases, sales and payments to comply with our accounting and tax obligations."
+          ]
+        },
+        {
+          "title": "Website operation and security",
+          "level": 3,
+          "blocks": [
+            "We may process technical information, such as IP addresses and server logs, based on our legitimate interest in maintaining a secure and reliable website and preventing misuse.",
+            "Required fields are marked in our forms. Without the necessary information, we may be unable to process your order or request. Providing additional information is optional."
+          ]
+        },
+        {
+          "title": "Email communications",
+          "blocks": [
+            "If you sign up to receive a notification about our shop opening, we use your email address to send you that notification.",
+            "We may email existing customers about our own similar products, new arrivals and related offers, based on our legitimate interest in keeping customers informed, where permitted by law. You can opt out when providing your email address.",
+            "In other cases, we only send marketing emails if you have agreed to receive them.",
+            "You can unsubscribe from marketing emails at any time, free of charge, using the unsubscribe link in our emails or by contacting us at thekeepers.toys@gmail.com."
           ]
         },
         {
           "title": "Who receives your data",
-          "paragraphs": [
-            "We use payment, delivery, hosting, email and accounting service providers. We share the information needed for their respective tasks and provide information to public authorities when required by law.",
-            "[Providers, processing countries and transfer safeguards to be confirmed.]"
+          "blocks": [
+            "We use trusted service providers to operate The Keepers:",
+            {
+              "items": [
+                "Stripe — payment processing.",
+                "PostNL — order delivery.",
+                "Tally — online feedback and cancellation forms.",
+                "Notion — managing form responses and customer requests.",
+                "Google (Gmail and Google Sheets) — email communications and accounting records.",
+                "Resend — automated email communications, including order and cancellation confirmations.",
+                "CookieYes — managing cookie preferences.",
+                "Hetzner — website hosting and infrastructure."
+              ]
+            },
+            "We share only the information necessary for each provider to perform its services.",
+            "We may also disclose personal data to public authorities where required by law."
+          ]
+        },
+        {
+          "title": "Hosting and data storage",
+          "blocks": [
+            "We use Hetzner Online GmbH, Germany, as our hosting and infrastructure provider.",
+            "Our website, application and database are hosted on a server located in Nuremberg, Germany. Backups provided by Hetzner are stored within the European Union.",
+            "In connection with the hosting service, Hetzner may process personal data on our behalf, including IP addresses, server log data and personal data stored through our service, such as contact, delivery and order information.",
+            "Hetzner acts as a data processor and processes personal data on our instructions. We have entered into a data processing agreement with Hetzner in accordance with Article 28 of the GDPR.",
+            "The legal basis for using the hosting service is our legitimate interest in providing a secure, reliable and efficiently operated website and online service.",
+            "More information is available in [Hetzner’s Privacy Policy](https://www.hetzner.com/legal/privacy-policy/)."
+          ]
+        },
+        {
+          "title": "International data transfers",
+          "blocks": [
+            "Our website and database are hosted within the European Union.",
+            "Some of our service providers, including Stripe and Resend, may process personal data outside the European Economic Area (EEA), including in the United States.",
+            "For international data transfers, we rely on applicable legal safeguards, including the EU–US Data Privacy Framework and the European Commission’s Standard Contractual Clauses, where applicable.",
+            "You can contact us for further information about these safeguards or to request a copy of them."
           ]
         },
         {
           "title": "How long we keep your data",
-          "paragraphs": [
-            "Mandatory accounting records are generally kept for 7 years. We keep other data only for as long as needed for its stated purpose:"
-          ],
-          "items": [
-            "[To be confirmed: incomplete buyback requests and photos — 3 months after the last contact if no agreement is concluded.]",
-            "[To be confirmed: routine correspondence — 12 months after an enquiry is closed; documents needed for guarantees, disputes or accounting are retained for the applicable period.]",
-            "[To be confirmed: technical logs — 30 days, except incident records needed for an investigation.]",
-            "[To be confirmed: evidence of consent.]"
-          ]
-        },
-        {
-          "title": "",
-          "paragraphs": [
-            "Where there is a dispute, we may retain relevant information until it is resolved and the applicable limitation period has expired."
+          "blocks": [
+            "We keep personal data only for as long as necessary for the purposes described in this policy.",
+            {
+              "items": [
+                "Accounting records: 7 years.",
+                "Orders, returns and completed buyback agreements: 2 years after completion, unless longer retention is required for accounting, legal obligations or legal claims.",
+                "Buyback requests that do not result in an agreement, including photos: 3 months after our last contact.",
+                "Routine correspondence: 12 months after the enquiry is closed.",
+                "Unpublished feedback: 12 months.",
+                "Published feedback: for as long as it remains published, subject to your consent.",
+                "Shop opening notifications: until the notification has been sent, plus 30 days.",
+                "Marketing subscriptions: until you unsubscribe or we no longer use your data for this purpose.",
+                "Technical logs: 30 days, unless required for a security investigation.",
+                "Consent records: for as long as we rely on your consent and for a justified period afterwards to demonstrate compliance."
+              ]
+            },
+            "We may retain relevant information for longer where necessary to comply with legal obligations, resolve disputes or establish, exercise or defend legal claims.",
+            "We may retain limited information about marketing opt-outs to ensure that we respect your preferences."
           ]
         },
         {
           "title": "Cookies",
-          "paragraphs": [
-            "Necessary cookies support the operation of our website. Optional cookies are enabled according to your choices. You can change these through Cookie preferences in the footer. Rejecting optional cookies does not prevent you from making a purchase.",
-            "[List of cookies to be added.]"
+          "blocks": [
+            "We use cookies and similar technologies to support essential website functions, such as keeping items in your cart and remembering your cookie preferences.",
+            "We use CookieYes to manage your cookie preferences.",
+            "Necessary cookies are always active. Where we use optional cookies that require consent, they are only enabled with your permission.",
+            "You can review and change your cookie preferences or withdraw your consent at any time through Cookie preferences in the footer.",
+            "Rejecting optional cookies does not prevent you from using our shop or placing an order.",
+            "Information about the cookies we use, their purposes and duration is available in Cookie preferences."
           ]
         },
         {
           "title": "Your rights",
-          "paragraphs": [
-            "You can request access to, correction or deletion of your data, restriction of processing and, where applicable, data portability. You can also object to processing based on legitimate interests.",
-            "Where processing relies on consent, you can withdraw it. This does not affect the lawfulness of processing before withdrawal. We cannot delete information we are legally required to retain.",
-            "Email skplaystudio@gmail.com. We normally respond within one month. If a legally permitted extension is needed, we will tell you and explain why.",
-            "You may also lodge a complaint with the Autoriteit Persoonsgegevens, the Dutch data protection authority."
+          "blocks": [
+            "Under the General Data Protection Regulation (GDPR), you have the right to:",
+            {
+              "items": [
+                "Access your personal data.",
+                "Request correction of inaccurate or incomplete data.",
+                "Request deletion of your personal data.",
+                "Request restriction of processing.",
+                "Receive your personal data in a portable format, where applicable.",
+                "Object to processing based on legitimate interests.",
+                "Object to the use of your personal data for direct marketing.",
+                "Withdraw your consent at any time where processing is based on consent."
+              ]
+            },
+            "Withdrawing consent does not affect the lawfulness of processing before withdrawal.",
+            "If you would like to exercise any of these rights, please email us at thekeepers.toys@gmail.com.",
+            "We aim to acknowledge your request within 1–2 business days and complete eligible data deletion requests within 14 calendar days.",
+            "Where we are legally required to retain certain information, we will explain this to you.",
+            "We respond to requests without undue delay and within the time limits required by the GDPR.",
+            "You also have the right to lodge a complaint with the [Autoriteit Persoonsgegevens](https://www.autoriteitpersoonsgegevens.nl/), the Dutch data protection authority."
           ]
         },
         {
-          "title": "Updates",
-          "paragraphs": [
-            "We publish a revised policy with an updated date when changes are made. We provide additional notice of significant changes where necessary."
+          "title": "Updates to this policy",
+          "blocks": [
+            "We may update this Privacy policy as our services and data processing practices change.",
+            "The latest version will always be available on our website, together with the date it was last updated. Where necessary, we will inform you of significant changes."
           ]
         }
       ]
@@ -297,18 +584,24 @@
       "sections": [
         {
           "title": "Categories",
-          "paragraphs": [],
-          "items": [
-            "Necessary — always active. Enable essential website functions, such as the shopping cart and remembering your cookie choices.",
-            "Analytics. Help us understand how visitors use our website and improve it.",
-            "Marketing. Used to show personalised advertising and measure its effectiveness."
+          "blocks": [
+            {
+              "items": [
+                "Necessary — always active. Enable essential website functions, such as the shopping cart and remembering your cookie choices.",
+                "Analytics. Help us understand how visitors use our website and improve it.",
+                "Marketing. Used to show personalised advertising and measure its effectiveness."
+              ]
+            }
           ]
         },
         {
-          "title": "",
-          "paragraphs": ["For more about how we handle your data, see our Privacy policy."]
+          "blocks": [
+            "For more about how we handle your data, see our [Privacy policy](page:privacy)."
+          ]
         }
       ]
     }
-  }
+  },
+  "copyTemplate": "Copy template",
+  "templateCopied": "Copied"
 }

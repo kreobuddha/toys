@@ -132,7 +132,11 @@ const Lightbox = ({
             aria-label={t('lightbox.close')}
             onClick={onClose}
           >
-            ✕
+            <img
+              src="/icons/close-white.svg"
+              alt=""
+              className="lightbox__icon lightbox__icon--close"
+            />
           </button>
         </div>
         <div className="lightbox__stage">
@@ -146,7 +150,7 @@ const Lightbox = ({
               aria-label={t('lightbox.previous')}
               onClick={onPrevious}
             >
-              ←
+              <img src="/icons/arrow-left-white.svg" alt="" className="lightbox__icon" />
             </button>
             <button
               type="button"
@@ -154,7 +158,7 @@ const Lightbox = ({
               aria-label={t('lightbox.next')}
               onClick={onNext}
             >
-              →
+              <img src="/icons/arrow-right-white.svg" alt="" className="lightbox__icon" />
             </button>
           </div>
         )}

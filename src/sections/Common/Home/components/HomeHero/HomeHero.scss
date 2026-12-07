@@ -5,7 +5,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  min-height: fluid(916px, 520px);
+  min-height: fluid(916px, 520px, $scaled: false); // The hero keeps its full height.
   background: var(--yellow);
   overflow: hidden;
 

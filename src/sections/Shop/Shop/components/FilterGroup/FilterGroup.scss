@@ -6,6 +6,11 @@
   padding: 24px 0;
   border: 0;
   border-top: 1px solid var(--light-grey);
+
+  // Closed, the heading sits in the middle: the panel's own gap below stands for the padding.
+  &--closed {
+    padding-bottom: 0;
+  }
 }
 
 // A legend cannot be a flex row reliably, so the button inside it carries the layout.
@@ -51,16 +56,18 @@
   clear: both;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  // In em of the 20px option text, so the rows tighten with the text on narrower screens.
+  gap: 0.6em;
   margin: 0;
-  padding: 12px 0 0;
+  padding: 0.6em 0 0;
+  font-size: font-size(20px);
   list-style: none;
 
-  // Rows are 32px tall with the 24px box centred, as in the design.
+  // Rows are 32px tall at 1920 with the box centred, as in the design.
   li {
     display: flex;
     align-items: center;
-    min-height: 32px;
+    min-height: 1.6em;
   }
 
   &[hidden] {

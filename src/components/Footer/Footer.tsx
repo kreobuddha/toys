@@ -4,8 +4,8 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LEGAL_PAGES } from '@/app/routes';
 import { useLinks } from '@/app/useLinks';
+import { CONTACT_EMAIL } from '@/constants/contacts';
 
-const EMAIL = 'thekeepers@gmail.com';
 const INSTAGRAM_URL = 'https://www.instagram.com/thekeepers_stories/';
 const REVIEW_URL = 'https://tally.so/r/5X1P9d';
 
@@ -38,9 +38,9 @@ const Footer = (): ReactElement => {
 
             <ul className="footer__contacts">
               <li className="footer__contact">
-                <a href={`mailto:${EMAIL}`} className="footer__contact-link">
+                <a href={`mailto:${CONTACT_EMAIL}`} className="footer__contact-link">
                   <img src="/icons/mail.svg" alt="" width={32} height={32} />
-                  {t('footer.email')}
+                  {CONTACT_EMAIL}
                 </a>
                 <span className="footer__contact-caption">{t('footer.emailCaption')}</span>
               </li>

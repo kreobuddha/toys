@@ -2,8 +2,10 @@
 @use '@/styles/variables' as *;
 @use '@/styles/mixins' as *;
 
+// The design puts the tilted card's corner right where the page above ends; the top padding only
+// makes room for that corner, which rises about 30px above the card at 1920.
 .footer {
-  padding-block: fluid(120px, 48px) fluid(80px, 32px);
+  padding-block: fluid(30px, 24px) fluid(80px, 32px);
   overflow: hidden;
 }
 
@@ -125,7 +127,6 @@ $contact-gap: 20px;
   line-height: math.div(50, 28);
   color: var(--brown);
   text-decoration: none;
-  text-underline-offset: 6px;
 
   @include mobile {
     line-height: normal;
@@ -171,7 +172,6 @@ $contact-gap: 20px;
 .footer__legal-link {
   color: inherit;
   text-decoration: none;
-  text-underline-offset: 4px;
 
   &:hover {
     text-decoration: underline;

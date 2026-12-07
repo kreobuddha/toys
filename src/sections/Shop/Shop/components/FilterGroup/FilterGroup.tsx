@@ -1,5 +1,6 @@
 import './FilterGroup.scss';
 import { useId, useState, type ReactElement } from 'react';
+import clsx from 'clsx';
 import Checkbox from '@components/Checkbox/Checkbox';
 
 export interface IFilterOption<T extends string> {
@@ -35,7 +36,7 @@ const FilterGroup = <T extends string>({
   };
 
   return (
-    <fieldset className="filter-group">
+    <fieldset className={clsx('filter-group', !open && 'filter-group--closed')}>
       <legend className="filter-group__legend">
         <button
           type="button"

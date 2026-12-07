@@ -10,10 +10,16 @@ $container-max: 1720px;
 
 /**
  * A size that equals the design value on the 1920px frame and shrinks with the viewport below
- * it, never under `$min` (half the design value by default).
+ * it, never under `$min` (half the design value by default). On desktops the result is reduced by
+ * the compact scale (`--ui-scale`, see global.scss); `$scaled: false` keeps the design's size, for
+ * the few heights that must not shrink (the home hero).
  */
-@function fluid($max, $min: math.div($max, 2)) {
-  @return clamp(#{$min}, #{math.div($max, $design-width) * 100vw}, #{$max});
+@function fluid($max, $min: math.div($max, 2), $scaled: true) {
+  $size: clamp(#{$min}, #{math.div($max, $design-width) * 100vw}, #{$max});
+  @if $scaled {
+    @return calc(var(--ui-scale) * #{$size});
+  }
+  @return $size;
 }
 
 $container-pad: fluid(100px, 16px);
@@ -136,9 +142,23 @@ $font-step-floor: 16px;
   @return math.max(math.round($size * $share), math.min($size, $font-step-floor));
 }
 
+/** A fixed size reduced by the compact scale on desktops, like fluid() sizes. */
+@function scaled($size) {
+  @return calc(var(--ui-scale) * #{$size});
+}
+
+/** The smallest control the compact scale may leave on a desktop, so it stays easy to hit. */
+$control-floor: 32px;
+
+/** The compact scale never brings text below this, so small print stays readable. */
+$font-scale-floor: 14px;
+
 @function font-size($size) {
   @if not map.has-key($font-sizes, $size) {
     @error 'No #{$size} in $font-sizes: add it with its tablet and phone sizes.';
   }
-  @return var(--font-size-#{math.div($size, 1px)});
+  @return max(
+    #{math.min($size, $font-scale-floor)},
+    calc(var(--font-size-#{math.div($size, 1px)}) * var(--ui-scale))
+  );
 }

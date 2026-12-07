@@ -50,7 +50,7 @@
 .product-card__title {
   margin: 0;
   font-family: var(--font-body);
-  font-size: font-size(32px);
+  font-size: font-size(28px);
   font-weight: 700;
   line-height: 1.1;
 }
@@ -58,9 +58,27 @@
 .product-card__title-link {
   text-decoration: none;
 
-  &:hover {
-    text-decoration: underline;
+  // Stretched over the whole card, so a click anywhere opens the product; the cart controls in
+  // the footer sit above it and keep their own clicks.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
   }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::after {
+    outline: 2px solid var(--blue-green);
+    outline-offset: 2px;
+  }
+}
+
+.product-card:hover .product-card__title-link {
+  text-decoration: underline;
 }
 
 .product-card__footer {
@@ -78,11 +96,17 @@
   line-height: 1.2;
 }
 
+.product-card__cart {
+  position: relative;
+  z-index: 1;
+  display: flex;
+}
+
 .product-card__add {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  height: fluid(53px, 40px);
+  height: max($control-floor, fluid(53px, 40px));
   padding: 0 fluid(12.5px, 8px);
   border: 0;
   border-radius: 100px;

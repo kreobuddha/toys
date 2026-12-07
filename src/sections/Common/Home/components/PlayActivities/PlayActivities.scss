@@ -1,6 +1,9 @@
 @use '@/styles/variables' as *;
 @use '@/styles/mixins' as *;
 
+// The 16" MacBook and wider screens keep the drawn sizes.
+$smaller-laptops: '(min-width: #{$bp-desktop}) and (max-width: 1679px)';
+
 .play-activities {
   padding-block: 20px;
 
@@ -33,6 +36,21 @@
     background: color-mix(in srgb, var(--yellow) 70%, transparent);
     transform: rotate(-2deg);
     transform-origin: top right;
+  }
+
+  // Laptops below the 16" size shrink the sheet with the viewport and the compact scale, as they do
+  // its text.
+  @media #{$smaller-laptops} {
+    gap: fluid(40px);
+    padding: fluid(60px) fluid(50px);
+    border-radius: fluid(40px);
+
+    &::after {
+      top: calc(-1 * #{fluid(44px)});
+      right: fluid(83px);
+      width: fluid(150px);
+      height: fluid(70px);
+    }
   }
 
   @include tablet {
@@ -100,6 +118,11 @@
     color: var(--white);
   }
 
+  @media #{$smaller-laptops} {
+    min-width: fluid(122px);
+    height: fluid(55px);
+  }
+
   @include tablet {
     min-width: 96px;
     height: 46px;
@@ -124,6 +147,13 @@
 
   li {
     display: flex;
+  }
+
+  @media #{$smaller-laptops} {
+    // Four slots across the sheet, as the design's 1920 frame fits them; an age with three play
+    // types leaves the last one empty there too.
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: fluid(40px);
   }
 
   @include tablet {
@@ -164,6 +194,12 @@
     outline-offset: 4px;
   }
 
+  @media #{$smaller-laptops} {
+    min-height: fluid(553px);
+    padding: fluid(20px) fluid(20px) fluid(32px);
+    border-radius: fluid(40px);
+  }
+
   @include tablet {
     min-height: 0;
     border-radius: 24px;
@@ -185,6 +221,16 @@
     gap: 20px;
     opacity: 0;
   }
+
+  @media #{$smaller-laptops} {
+    &--rest {
+      gap: fluid(32px);
+    }
+
+    &--hover {
+      gap: fluid(20px);
+    }
+  }
 }
 
 .play-activities__item:hover .play-activities__face--rest,
@@ -205,6 +251,14 @@
   // Both drawings come in the design's 320px frame; on hover it shows at 269px.
   &--hover {
     max-width: 269px;
+  }
+
+  @media #{$smaller-laptops} {
+    max-width: fluid(320px);
+
+    &--hover {
+      max-width: fluid(269px);
+    }
   }
 
   @include tablet {
@@ -261,7 +315,10 @@
   min-height: 80px;
   font-size: font-size(32px);
   color: var(--blue-green);
-  text-underline-offset: 4px;
+
+  @media #{$smaller-laptops} {
+    min-height: fluid(80px);
+  }
 
   img {
     width: 24px;
