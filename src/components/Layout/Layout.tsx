@@ -1,5 +1,5 @@
 import './Layout.scss';
-import { Suspense, useEffect, useRef, type ReactElement } from 'react';
+import { Suspense, useEffect, useLayoutEffect, useRef, type ReactElement } from 'react';
 import { Outlet, useLocation, useMatches, useNavigationType } from 'react-router-dom';
 import Header from '@components/Header/Header';
 import Footer from '@components/Footer/Footer';
@@ -26,11 +26,9 @@ const Layout = (): ReactElement => {
     if (navigationType === 'POP') return;
     if (pathname !== before.pathname || search === before.search) window.scrollTo(0, 0);
   }, [key, pathname, search, navigationType]);
-  // The pixel counts the first page itself; later ones are new paths. Filters only change the query.
-  const firstPath = useRef(pathname);
-  useEffect(() => {
-    if (pathname === firstPath.current) return;
-    firstPath.current = '';
+  // Every new path is a page, the first one too; filters only change the query. A layout effect,
+  // so the page view goes out before the events the page's own effects send.
+  useLayoutEffect(() => {
     trackPageView();
   }, [pathname]);
   const backgroundSeed = useMatches()

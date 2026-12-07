@@ -1,6 +1,7 @@
 import './SellToUs.scss';
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
+import { trackEvent } from '@/analytics/analytics';
 import { CONTACT_EMAIL } from '@/constants/contacts';
 import Faq from '@components/Faq/Faq';
 import SellForm from './components/SellForm/SellForm';
@@ -23,7 +24,10 @@ const SellToUs = (): ReactElement => {
           <h3 className="sell-to-us__faq-heading">{t('sellToUs.faqHeading')}</h3>
           <p className="sell-to-us__faq-lead">{t('sellToUs.faqLead')}</p>
         </div>
-        <Faq items={faq} />
+        <Faq
+          items={faq}
+          onExpand={(index) => trackEvent('faq_expand', { faq_id: `sell_${index + 1}` })}
+        />
         <p className="sell-to-us__contact">
           {t('sellToUs.questions')}{' '}
           <a href={`mailto:${CONTACT_EMAIL}`} className="sell-to-us__contact-link">

@@ -4,16 +4,19 @@ import { Link } from 'react-router-dom';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { skipToken } from '@reduxjs/toolkit/query/react';
-import { cartItems, trackBeginCheckout } from '@/analytics/analytics';
-import { useAppDispatch, useAppSelector } from '@/app/hooks';
-import { useLinks } from '@/app/useLinks';
 import {
-  removeItem,
-  selectCartItems,
-  selectCartTotal,
-  setPrice,
-  setQuantity,
-} from '@/features/cart/cartSlice';
+  cartItems,
+  trackEcommerce,
+  trackEvent,
+  trackEventBeforeLeaving,
+  type ITrackedItem,
+} from '@/analytics/analytics';
+import { useFormTracking } from '@/analytics/useFormTracking';
+import { useAppDispatch, useAppSelector } from '@/app/hooks';
+import { CURRENCY } from '@/constants/productAttributes';
+import { useLinks } from '@/app/useLinks';
+import { selectCartItems, selectCartTotal, setPrice } from '@/features/cart/cartSlice';
+import { useCartActions } from '@/features/cart/useCartActions';
 import { useErrorMessage, useValidationMessage } from '@/i18n/errorLabels';
 import type { IAddress } from '@/types/address';
 import type { ICreateOrderRequest, IPreviewCartRequest } from '@/types/order';
@@ -43,6 +46,10 @@ import DeliveryOptionList from './components/DeliveryOptionList/DeliveryOptionLi
 import OrderSummary from './components/OrderSummary/OrderSummary';
 import PickupPointPicker from './components/PickupPointPicker/PickupPointPicker';
 
+/** The delivery method as analytics names it: `postnl_pickup_point`, `customer_pickup`... */
+const shippingTier = (type: string): string =>
+  type.replace('DELIVERY_OPTION_TYPE_', '').toLowerCase();
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const ADDRESS_CHECK_DELAY_MS = 400;
@@ -61,12 +68,14 @@ const Checkout = (): ReactElement => {
   const [createOrder] = useCreateOrderMutation();
   const [submitError, setSubmitError] = useState<string | null>(null);
 
+  const cart = useCartActions('checkout');
+
   // Counted once per visit to the page, with the cart it was opened with.
   const checkoutTracked = useRef(false);
   useEffect(() => {
     if (checkoutTracked.current || items.length === 0) return;
     checkoutTracked.current = true;
-    trackBeginCheckout(cartItems(items));
+    trackEcommerce('begin_checkout', cartItems(items));
   }, [items]);
 
   const previewRequest = useMemo(
@@ -101,6 +110,17 @@ const Checkout = (): ReactElement => {
     control,
     name: ['delivery', 'postcode', 'houseNumber'],
   });
+  const formTracking = useFormTracking(form, 'checkout');
+
+  // Only the customer's changes count, not the method the form starts with.
+  const shownDelivery = useRef<string>(undefined);
+  useEffect(() => {
+    const before = shownDelivery.current;
+    shownDelivery.current = delivery;
+    if (before !== undefined && delivery && delivery !== before) {
+      trackEvent('delivery_select', { shipping_tier: shippingTier(delivery) });
+    }
+  }, [delivery]);
 
   // Prices for the shop's own address first, then for the customer's once it is complete.
   const reference = useGetDeliveryOptionsQuery({ address: REFERENCE_ADDRESS });
@@ -125,6 +145,17 @@ const Checkout = (): ReactElement => {
   const unpriced = chosen !== undefined && chosen.price === undefined;
   const blocked = problems.length > 0 || unpriced;
 
+  // What blocks payment without being a field: the cart's changes and missing delivery prices.
+  const problemsKey = [...new Set(problems)].sort().join(',');
+  const pricesMissing = unpriced && !reference.isFetching;
+  const { error: reportError } = formTracking;
+  useEffect(() => {
+    if (problemsKey) reportError('cart', problemsKey);
+  }, [problemsKey, reportError]);
+  useEffect(() => {
+    if (pricesMissing) reportError('delivery', 'prices_unavailable');
+  }, [pricesMissing, reportError]);
+
   const onSubmit = async (values: CheckoutFormValues): Promise<void> => {
     setSubmitError(null);
     if (!values.delivery) return;
@@ -134,6 +165,9 @@ const Checkout = (): ReactElement => {
       form.setError('pickupPoint', { message: t('checkout.errors.pickupRequired') });
       return;
     }
+    const ordered: ITrackedItem[] = cartItems(items);
+    const tier = shippingTier(values.delivery);
+    trackEcommerce('add_shipping_info', ordered, { shipping_tier: tier });
     const order: ICreateOrderRequest = {
       items: items.map((item) => ({ productId: item.productId, quantity: item.quantity })),
       name: values.name,
@@ -143,7 +177,11 @@ const Checkout = (): ReactElement => {
     };
     try {
       const { orderId, checkoutUrl } = await createOrder(order).unwrap();
-      saveLastOrder({ orderId, email: values.email, items: cartItems(items) });
+      saveLastOrder({ orderId, email: values.email, items: ordered, shipping: chosen?.price });
+      await trackEventBeforeLeaving('payment_start', {
+        currency: CURRENCY,
+        value: (subtotal + (chosen?.price ?? 0)) / 100,
+      });
       // Stripe Checkout is hosted off-site, so a full navigation is intended.
       window.location.assign(checkoutUrl);
     } catch (error) {
@@ -155,6 +193,7 @@ const Checkout = (): ReactElement => {
       const reason = errorReasonOf(error);
       const failure = reason ? errorMessage(reason) : t('checkout.submitError');
       setSubmitError(named.length > 0 ? null : failure);
+      if (named.length === 0) reportError('form', reason ?? 'submit_failed');
     }
   };
 
@@ -178,7 +217,12 @@ const Checkout = (): ReactElement => {
         <CartNotice problems={problems} />
         <div className="checkout__layout">
           <FormProvider {...form}>
-            <form className="checkout__form" onSubmit={handleSubmit(onSubmit)} noValidate>
+            <form
+              className="checkout__form"
+              onSubmit={handleSubmit(onSubmit)}
+              onFocus={formTracking.onFocus}
+              noValidate
+            >
               <div className="checkout__card">
                 <fieldset className="checkout__fieldset">
                   <legend className="checkout__legend">{t('checkout.contact')}</legend>
@@ -254,8 +298,14 @@ const Checkout = (): ReactElement => {
             previews={previews}
             subtotal={subtotal}
             deliveryCost={chosen?.price}
-            onRemove={(productId) => dispatch(removeItem(productId))}
-            onSetQuantity={(productId, quantity) => dispatch(setQuantity({ productId, quantity }))}
+            onRemove={(productId) => {
+              const item = items.find((line) => line.productId === productId);
+              if (item) cart.remove(item);
+            }}
+            onSetQuantity={(productId, quantity) => {
+              const item = items.find((line) => line.productId === productId);
+              if (item) cart.change(item, quantity);
+            }}
             onAcceptPrice={(productId, price) => dispatch(setPrice({ productId, price }))}
           />
         </div>

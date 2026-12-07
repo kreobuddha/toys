@@ -28,7 +28,7 @@ See [README.md](README.md) for setup and scripts.
   is `ulya-sidorina/sk-play-studio`, run locally on `http://localhost:8080/api/v1`.
 - `src/features/` — redux slices (cart).
 - `src/analytics/` — Google Analytics and the Meta pixel: loaded only after the visitor allows
-  them in the CookieYes banner; shop events (`trackAddToCart`, ...) are called from the pages.
+  them in the CookieYes banner; the events and where they fire: `docs/analytics.md`.
 - `src/components/` — shared UI, one folder per component. The cart is a header dropdown
   (`CartDropdown`), not a page.
 - `src/sections/` — pages grouped by section: `Shop/` (Shop, Product), `Order/` (Checkout), `Journal/` (Journal, Article), `Legal/` (Legal: the footer's text pages), `Common/` (Home, OurStory, SellToUs, Success, PaymentError, NotFound). One

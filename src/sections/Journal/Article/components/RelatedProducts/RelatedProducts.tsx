@@ -2,6 +2,7 @@ import './RelatedProducts.scss';
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { skipToken } from '@reduxjs/toolkit/query/react';
+import { useItemListView } from '@/analytics/useItemListView';
 import ProductCard from '@components/ProductCard/ProductCard';
 import { useGetProductsQuery } from '@sections/Shop/api/productsApi';
 
@@ -20,6 +21,8 @@ const RelatedProducts = ({ productIds, title }: RelatedProductsProps): ReactElem
       : skipToken
   );
 
+  useItemListView('article', data?.products);
+
   const products = data?.products ?? [];
   if (products.length === 0) return null;
 
@@ -27,8 +30,8 @@ const RelatedProducts = ({ productIds, title }: RelatedProductsProps): ReactElem
     <section className="related-products">
       <h2 className="related-products__title">{title || t('journal.relatedProducts')}</h2>
       <div className="related-products__grid">
-        {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
+        {products.map((product, index) => (
+          <ProductCard key={product.id} product={product} list="article" index={index} />
         ))}
       </div>
     </section>

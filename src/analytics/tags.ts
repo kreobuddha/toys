@@ -43,8 +43,8 @@ export const googleConsent = (
 };
 
 /**
- * Starts the Google tag. Calls queue in `dataLayer` until gtag.js arrives. The single-page app's
- * route changes reach Analytics through its enhanced measurement of browser history.
+ * Starts the Google tag. Calls queue in `dataLayer` until gtag.js arrives. Page views are sent by
+ * the app (trackPageView), so the tag sends none of its own.
  */
 export const loadGoogleTag = (id: string, consent: Record<string, string>): Gtag => {
   window.dataLayer = window.dataLayer ?? [];
@@ -57,12 +57,12 @@ export const loadGoogleTag = (id: string, consent: Record<string, string>): Gtag
   window.gtag('consent', 'default', googleConsent(false, false));
   window.gtag('consent', 'update', consent);
   window.gtag('js', new Date());
-  window.gtag('config', id);
+  window.gtag('config', id, { send_page_view: false });
   addScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`);
   return window.gtag;
 };
 
-/** Starts the Meta pixel: Meta's own loader, written out. It counts the first page view. */
+/** Starts the Meta pixel: Meta's own loader, written out. Page views come from trackPageView. */
 export const loadMetaPixel = (id: string): IFbq => {
   const fbq = function (...args: unknown[]) {
     if (fbq.callMethod) fbq.callMethod(...args);
@@ -76,6 +76,5 @@ export const loadMetaPixel = (id: string): IFbq => {
   window._fbq = fbq;
   addScript('https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', id);
-  fbq('track', 'PageView');
   return fbq;
 };

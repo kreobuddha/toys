@@ -2,6 +2,7 @@ import './Article.scss';
 import type { ReactElement } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { trackCta } from '@/analytics/analytics';
 import { useLinks } from '@/app/useLinks';
 import { formatDate, useLocale } from '@/i18n';
 import { errorReasonOf, httpStatusOf } from '@/utils/apiError';
@@ -62,7 +63,11 @@ const Article = (): ReactElement => {
           <ArticleBlocks blocks={article.blocks ?? []} />
           <RelatedProducts productIds={article.relatedProductIds ?? []} />
           <footer className="article__footer">
-            <Link to={links.shop} className="article__shop">
+            <Link
+              to={links.shop}
+              className="article__shop"
+              onClick={() => trackCta('article_footer', 'shop')}
+            >
               {t('journal.relatedToys')} →
             </Link>
           </footer>

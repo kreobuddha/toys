@@ -1,6 +1,7 @@
 import './SiteUnavailable.scss';
-import type { ReactElement } from 'react';
+import { useEffect, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
+import { trackSiteError } from '@/analytics/analytics';
 import Button from '@components/Button/Button';
 // In the bundle rather than fetched: the screen is shown when the server may be out of reach.
 import girlBalloon from '@/assets/girl-balloon.svg?raw';
@@ -10,6 +11,10 @@ const ILLUSTRATION = `data:image/svg+xml,${encodeURIComponent(girlBalloon)}`;
 /** Shown instead of the whole site when the backend cannot be reached. */
 const SiteUnavailable = (): ReactElement => {
   const { t } = useTranslation();
+
+  useEffect(() => {
+    trackSiteError('api', 'unavailable');
+  }, []);
 
   return (
     <main className="container site-unavailable">
