@@ -1,4 +1,4 @@
-// The Google tag (Analytics, later Ads) and the Meta pixel, loaded on demand: neither script is on
+// The Google tag (Analytics and Ads) and the Meta pixel, loaded on demand: neither script is on
 // the page until the visitor allows its cookies.
 
 type Gtag = (...args: unknown[]) => void;
@@ -43,8 +43,8 @@ export const googleConsent = (
 };
 
 /**
- * Starts the Google tag. Calls queue in `dataLayer` until gtag.js arrives. Page views are sent by
- * the app (trackPageView), so the tag sends none of its own.
+ * Starts the Google tag. Calls queue in `dataLayer` until gtag.js arrives; `id` is the tag the
+ * script is fetched for, the products to send to are added with `configureGoogle`.
  */
 export const loadGoogleTag = (id: string, consent: Record<string, string>): Gtag => {
   window.dataLayer = window.dataLayer ?? [];
@@ -57,9 +57,16 @@ export const loadGoogleTag = (id: string, consent: Record<string, string>): Gtag
   window.gtag('consent', 'default', googleConsent(false, false));
   window.gtag('consent', 'update', consent);
   window.gtag('js', new Date());
-  window.gtag('config', id, { send_page_view: false });
   addScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`);
   return window.gtag;
+};
+
+/**
+ * Adds a Google product to the tag: Analytics (`G-…`) or Ads (`AW-…`). Events sent after it go to
+ * every product added. Page views are sent by the app (trackPageView), so none of its own.
+ */
+export const configureGoogle = (gtag: Gtag, id: string): void => {
+  gtag('config', id, { send_page_view: false });
 };
 
 /** Starts the Meta pixel: Meta's own loader, written out. Page views come from trackPageView. */

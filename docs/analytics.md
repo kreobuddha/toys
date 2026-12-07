@@ -1,8 +1,13 @@
 # Analytics
 
-Google Analytics 4 (`GOOGLE_TAG_ID`) and the Meta pixel (`META_PIXEL_ID`) load only after the
-visitor allows them in the CookieYes banner: Analytics for Google, Advertisement for Meta. Code in
-`src/analytics/`; events follow the team's analytics brief and GA4's recommended e-commerce events.
+Google Analytics 4 (`GOOGLE_TAG_ID`), Google Ads (`GOOGLE_ADS_ID`) and the Meta pixel
+(`META_PIXEL_ID`) load only after the visitor allows them in the CookieYes banner: Analytics for
+Google Analytics, Advertisement for Google Ads and Meta. Both Google products share one Google tag
+and receive the same events. Code in `src/analytics/`; events follow the team's analytics brief and
+GA4's recommended e-commerce events.
+
+Google Ads is linked to the GA4 property; its conversions are GA4 key events (`purchase`,
+`generate_lead`) imported in Google Ads, so the site sends no Ads conversion labels of its own.
 
 The data stream's enhanced measurement keeps scrolls, outbound clicks, site search, video and
 file downloads. Two of its options are off, because the app sends them itself: page views on

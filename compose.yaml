@@ -15,6 +15,7 @@ services:
       REVIEWS: '${REVIEWS:-false}'
       # Analytics and the pixel stay off locally unless asked for.
       GOOGLE_TAG_ID: '${GOOGLE_TAG_ID:-}'
+      GOOGLE_ADS_ID: '${GOOGLE_ADS_ID:-}'
       META_PIXEL_ID: '${META_PIXEL_ID:-}'
     extra_hosts:
       - 'host.docker.internal:host-gateway'

@@ -28,6 +28,7 @@ ENV REVIEWS=false
 # Google Analytics and the Meta pixel of the production shop. They load only for visitors who allow
 # them in the cookie banner. A test server sets them empty to keep its visits out of the reports.
 ENV GOOGLE_TAG_ID=G-ZRK3DBMT11
+ENV GOOGLE_ADS_ID=AW-18620872636
 ENV META_PIXEL_ID=2557506061441857
 
 EXPOSE 80
