@@ -2,10 +2,11 @@ import './Product.scss';
 import type { ReactElement } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useAppDispatch, useAppSelector } from '@/app/hooks';
+import { useAppDispatch } from '@/app/hooks';
 import { useLinks } from '@/app/useLinks';
 import { CURRENCY, OTHERS_BRAND_SLUG } from '@/constants/productAttributes';
-import { addItem, selectCartItems, setQuantity } from '@/features/cart/cartSlice';
+import { addItem, setQuantity } from '@/features/cart/cartSlice';
+import { useCartItem } from '@/features/cart/useCartItem';
 import { formatPrice, useLocale } from '@/i18n';
 import { useProductLabels } from '@/i18n/productLabels';
 import { errorReasonOf, httpStatusOf } from '@/utils/apiError';
@@ -29,7 +30,7 @@ const Product = (): ReactElement => {
   const dispatch = useAppDispatch();
   const { data, isLoading, isError, error } = useGetProductQuery(slug);
   const product = data?.product;
-  const cartItem = useAppSelector(selectCartItems).find((item) => item.productId === product?.id);
+  const cartItem = useCartItem(product);
   const inStock = (product?.availableQuantity ?? 0) > 0;
 
   const isNotFound = errorReasonOf(error)?.endsWith('_NOT_FOUND') || httpStatusOf(error) === 404;

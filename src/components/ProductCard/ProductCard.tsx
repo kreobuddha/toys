@@ -2,10 +2,11 @@ import './ProductCard.scss';
 import type { ReactElement } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useAppDispatch, useAppSelector } from '@/app/hooks';
+import { useAppDispatch } from '@/app/hooks';
 import { useLinks } from '@/app/useLinks';
 import { CURRENCY } from '@/constants/productAttributes';
-import { addItem, selectCartItems, setQuantity } from '@/features/cart/cartSlice';
+import { addItem, setQuantity } from '@/features/cart/cartSlice';
+import { useCartItem } from '@/features/cart/useCartItem';
 import { formatPrice, useLocale } from '@/i18n';
 import { useProductLabels } from '@/i18n/productLabels';
 import type { IProduct } from '@/types/product';
@@ -22,7 +23,7 @@ const ProductCard = ({ product }: ProductCardProps): ReactElement => {
   const links = useLinks();
   const labels = useProductLabels();
   const dispatch = useAppDispatch();
-  const cartItem = useAppSelector(selectCartItems).find((item) => item.productId === product.id);
+  const cartItem = useCartItem(product);
 
   const href = links.product(product.slug);
   const inStock = (product.availableQuantity ?? 0) > 0;

@@ -1,5 +1,5 @@
 import './CartDropdown.scss';
-import { useEffect, useRef, type ReactElement } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactElement } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
@@ -19,6 +19,9 @@ import { formatPrice, useLocale } from '@/i18n';
 import ButtonLink from '@components/ButtonLink/ButtonLink';
 import QuantityStepper from '@components/QuantityStepper/QuantityStepper';
 
+/** Toys the list shows at once; more scroll under the fixed header and footer. */
+const VISIBLE_ITEMS = 3;
+
 /** Header cart: a toggle with a badge and a dropdown panel listing the items. */
 const CartDropdown = (): ReactElement => {
   const { t } = useTranslation();
@@ -31,6 +34,28 @@ const CartDropdown = (): ReactElement => {
 
   const open = useAppSelector(selectCartOpen);
   const rootRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const [listHeight, setListHeight] = useState<number>();
+
+  // The list ends under the third toy. Rows differ in height (a title may wrap), so it is measured,
+  // and again whenever a row changes size.
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!open || !list) return;
+    const measure = (): void => {
+      const last = list.children[VISIBLE_ITEMS - 1];
+      const overflows = list.children.length > VISIBLE_ITEMS;
+      setListHeight(
+        last && overflows
+          ? last.getBoundingClientRect().bottom - list.getBoundingClientRect().top + list.scrollTop
+          : undefined
+      );
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    Array.from(list.children).forEach((row) => observer.observe(row));
+    return () => observer.disconnect();
+  }, [open, items.length]);
 
   useEffect(() => {
     if (!open) return;
@@ -94,7 +119,7 @@ const CartDropdown = (): ReactElement => {
           <p className="cart-dropdown__empty">{t('cart.empty')}</p>
         ) : (
           <>
-            <ul className="cart-dropdown__list">
+            <ul ref={listRef} className="cart-dropdown__list" style={{ maxHeight: listHeight }}>
               {items.map((item) => (
                 <li key={item.productId} className="cart-dropdown__item">
                   {item.image && (
@@ -127,6 +152,7 @@ const CartDropdown = (): ReactElement => {
                     </button>
                     <QuantityStepper
                       value={item.quantity}
+                      max={item.available}
                       size="sm"
                       onChange={(quantity) =>
                         dispatch(setQuantity({ productId: item.productId, quantity }))
