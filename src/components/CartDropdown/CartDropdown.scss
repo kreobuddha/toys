@@ -40,7 +40,7 @@
   right: 0;
   display: flex;
   flex-direction: column;
-  width: fluid(520px, 360px);
+  width: max(380px, fluid(520px, 360px));
   max-width: calc(100vw - 2 * 16px);
   max-height: calc(100dvh - 120px);
   border-radius: fluid(24px, 18px);
@@ -159,7 +159,7 @@
 }
 
 .cart-dropdown__name {
-  font-size: font-size(26px);
+  font-size: font-size(22px);
   font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
@@ -170,7 +170,7 @@
 }
 
 .cart-dropdown__price {
-  font-size: font-size(24px);
+  font-size: font-size(20px);
   line-height: 1.2;
 }
 

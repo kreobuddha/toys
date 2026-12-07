@@ -11,8 +11,8 @@
 .header__inner {
   display: flex;
   align-items: center;
-  gap: 80px;
-  padding-block: 20px;
+  gap: scaled(80px);
+  padding-block: scaled(20px);
 
   @include tablet {
     gap: 32px;
@@ -33,7 +33,7 @@
   }
 
   img {
-    width: 46px;
+    width: scaled(46px);
 
     @include mobile {
       width: 32px;
