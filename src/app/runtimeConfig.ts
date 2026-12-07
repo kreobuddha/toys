@@ -9,6 +9,8 @@ export interface IRuntimeConfig {
   reviews: boolean;
   /** Google tag id (`G-…`) for Analytics; empty sends nothing to Google. */
   googleTagId: string;
+  /** Google Ads tag id (`AW-…`) for conversions and remarketing; empty sends nothing to Ads. */
+  googleAdsId: string;
   /** Meta pixel id; empty sends nothing to Meta. */
   metaPixelId: string;
 }
@@ -17,6 +19,7 @@ const DEFAULTS: IRuntimeConfig = {
   prelaunch: false,
   reviews: false,
   googleTagId: '',
+  googleAdsId: '',
   metaPixelId: '',
 };
 
@@ -34,6 +37,7 @@ export const loadRuntimeConfig = async (): Promise<void> => {
       prelaunch: body.prelaunch === true,
       reviews: body.reviews === true,
       googleTagId: text(body.googleTagId),
+      googleAdsId: text(body.googleAdsId),
       metaPixelId: text(body.metaPixelId),
     };
   } catch {

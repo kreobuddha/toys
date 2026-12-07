@@ -3,13 +3,13 @@ import { CURRENCY } from '@/constants/productAttributes';
 import type { ICartItem } from '@/features/cart/cartSlice';
 import type { IProduct } from '@/types/product';
 import { onConsentChange, type IConsent } from './consent';
-import { googleConsent, loadGoogleTag, loadMetaPixel } from './tags';
+import { configureGoogle, googleConsent, loadGoogleTag, loadMetaPixel } from './tags';
 
-// Site events for Google Analytics and the Meta pixel, named as the analytics brief names them
-// (GA4's recommended e-commerce events where one fits). A tag runs only once the visitor allows its
-// category in the cookie banner: Analytics for Google, Advertisement for Meta. Events from before
-// the answer wait for it and are dropped if the answer is no. Meta gets only the events it has a
-// standard name for.
+// Site events for Google Analytics, Google Ads and the Meta pixel, named as the analytics brief
+// names them (GA4's recommended e-commerce events where one fits). A tag runs only once the visitor
+// allows its category in the cookie banner: Analytics for Google Analytics, Advertisement for
+// Google Ads and Meta. Events from before the answer wait for it and are dropped if the answer is
+// no. Meta gets only the events it has a standard name for.
 
 /** A toy as the events describe it; prices in euro cents, as the catalog sends them. */
 export interface ITrackedItem {
@@ -54,6 +54,8 @@ const MAX_WAITING = 30;
 const tags: ITags = {};
 let consent: IConsent | undefined;
 const waiting: Send[] = [];
+/** Google Analytics and Ads ids the Google tag already sends to. */
+const googleProducts = new Set<string>();
 
 export const productItem = (product: IProduct, index?: number): ITrackedItem => ({
   id: product.id,
@@ -101,11 +103,19 @@ const send = (event: Send): void => {
 
 const applyConsent = (next: IConsent): void => {
   consent = next;
-  const { googleTagId, metaPixelId } = getRuntimeConfig();
+  const { googleTagId, googleAdsId, metaPixelId } = getRuntimeConfig();
   const signals = googleConsent(next.analytics, next.advertisement);
 
+  // One Google tag serves both products; each joins it once its own category is allowed.
+  const google = [next.analytics ? googleTagId : '', next.advertisement ? googleAdsId : ''].filter(
+    (id) => id && !googleProducts.has(id)
+  );
   if (tags.gtag) tags.gtag('consent', 'update', signals);
-  else if (googleTagId && next.analytics) tags.gtag = loadGoogleTag(googleTagId, signals);
+  else if (google.length > 0) tags.gtag = loadGoogleTag(google[0], signals);
+  for (const id of google) {
+    if (tags.gtag) configureGoogle(tags.gtag, id);
+    googleProducts.add(id);
+  }
 
   if (tags.fbq) tags.fbq('consent', next.advertisement ? 'grant' : 'revoke');
   else if (metaPixelId && next.advertisement) tags.fbq = loadMetaPixel(metaPixelId);
@@ -116,8 +126,8 @@ const applyConsent = (next: IConsent): void => {
 
 /** Waits for the visitor's cookie answer and starts the tags it allows. Called once at startup. */
 export const initAnalytics = (): void => {
-  const { googleTagId, metaPixelId } = getRuntimeConfig();
-  if (googleTagId || metaPixelId) onConsentChange(applyConsent);
+  const { googleTagId, googleAdsId, metaPixelId } = getRuntimeConfig();
+  if (googleTagId || googleAdsId || metaPixelId) onConsentChange(applyConsent);
 };
 
 /** Which page an event comes from, by the route under the locale: `shop`, `product`, `home`... */
