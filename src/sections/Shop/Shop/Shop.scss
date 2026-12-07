@@ -39,7 +39,9 @@
 
 .shop__layout {
   display: grid;
-  grid-template-columns: fluid(340px, 260px) minmax(0, 1fr);
+  // Wide enough for the longest category on one line, so the sidebar does not shrink with the
+  // compact scale.
+  grid-template-columns: fluid(340px, 300px, $scaled: false) minmax(0, 1fr);
   gap: fluid(60px, 24px);
   align-items: start;
 
