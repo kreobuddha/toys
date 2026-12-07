@@ -3,6 +3,7 @@ import { useEffect, useState, type ReactElement } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FormProvider, useFieldArray, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import { trackSellOffer } from '@/analytics/analytics';
 import { useLinks } from '@/app/useLinks';
 import { useErrorMessage, useValidationMessage } from '@/i18n/errorLabels';
 import type { ISubmitOfferRequest } from '@/types/sellToys';
@@ -144,6 +145,7 @@ const SellForm = (): ReactElement => {
 
     try {
       const { offerId } = await submitOffer(offer).unwrap();
+      trackSellOffer();
       const state: ISellSuccessState = { offerId, email: offer.email };
       window.scrollTo({ top: 0 });
       void navigate(links.sellSuccess, { state });
