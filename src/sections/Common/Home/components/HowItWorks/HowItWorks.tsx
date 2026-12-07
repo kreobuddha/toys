@@ -2,6 +2,7 @@ import './HowItWorks.scss';
 import type { ReactElement } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { trackCta } from '@/analytics/analytics';
 import { useLinks } from '@/app/useLinks';
 import ButtonLink from '@components/ButtonLink/ButtonLink';
 
@@ -15,6 +16,9 @@ const HowItWorks = (): ReactElement => {
   const steps = t('home.how', { returnObjects: true });
 
   // The first two steps explain in the journal, the last two act.
+  const destinations = ['article', 'article', 'shop', 'sell_to_us'];
+  const handleClick = (index: number) => (): void =>
+    trackCta(`how_it_works_${index + 1}`, destinations[index]);
   const targets = [
     links.article(ARTICLES.choose),
     links.article(ARTICLES.care),
@@ -35,12 +39,20 @@ const HowItWorks = (): ReactElement => {
               <h3 className="how-it-works__step-title">{step.title}</h3>
               <p className="how-it-works__step-text">{step.text}</p>
               {index < 2 ? (
-                <Link to={targets[index]} className="how-it-works__link">
+                <Link
+                  to={targets[index]}
+                  className="how-it-works__link"
+                  onClick={handleClick(index)}
+                >
                   {step.link}
                   <img src="/icons/arrow-right.svg" alt="" width={24} height={24} />
                 </Link>
               ) : (
-                <ButtonLink to={targets[index]} className="how-it-works__action">
+                <ButtonLink
+                  to={targets[index]}
+                  className="how-it-works__action"
+                  onClick={handleClick(index)}
+                >
                   {step.link}
                 </ButtonLink>
               )}

@@ -1,6 +1,7 @@
 import './SellSteps.scss';
 import { Fragment, type ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
+import { trackEvent } from '@/analytics/analytics';
 
 /** Drawings in `public/illustrations/`, one per step. */
 const ILLUSTRATIONS = ['sell-pickup', 'sell-care', 'sell-paid'] as const;
@@ -39,7 +40,13 @@ const SellSteps = ({ detailsHref }: SellStepsProps): ReactElement => {
           </Fragment>
         ))}
       </ol>
-      <a href={detailsHref} className="sell-steps__details">
+      <a
+        href={detailsHref}
+        className="sell-steps__details"
+        onClick={() =>
+          trackEvent('buyback_policy_click', { source_page: 'sell_to_us', placement: 'sell_steps' })
+        }
+      >
         {t('sellToUs.howDetails')}
         <img src="/icons/arrow-right.svg" alt="" className="sell-steps__details-icon" />
       </a>

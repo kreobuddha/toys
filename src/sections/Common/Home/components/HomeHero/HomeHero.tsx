@@ -1,6 +1,7 @@
 import './HomeHero.scss';
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
+import { trackCta } from '@/analytics/analytics';
 import { useLinks } from '@/app/useLinks';
 import ButtonLink from '@components/ButtonLink/ButtonLink';
 
@@ -19,8 +20,12 @@ const HomeHero = (): ReactElement => {
           <p className="home-hero__lead">{t('home.heroText')}</p>
         </div>
         <div className="home-hero__actions">
-          <ButtonLink to={links.shop}>{t('home.heroShop')}</ButtonLink>
-          <ButtonLink to={links.sellToUs}>{t('home.heroSell')}</ButtonLink>
+          <ButtonLink to={links.shop} onClick={() => trackCta('home_hero', 'shop')}>
+            {t('home.heroShop')}
+          </ButtonLink>
+          <ButtonLink to={links.sellToUs} onClick={() => trackCta('home_hero', 'sell_to_us')}>
+            {t('home.heroSell')}
+          </ButtonLink>
         </div>
       </div>
     </section>

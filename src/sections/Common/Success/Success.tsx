@@ -1,12 +1,12 @@
 import { useEffect, type ReactElement } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { trackPurchase } from '@/analytics/analytics';
 import { useAppDispatch } from '@/app/hooks';
 import { useLinks } from '@/app/useLinks';
 import { clearCart } from '@/features/cart/cartSlice';
 import PaymentResult from '@components/PaymentResult/PaymentResult';
-import { loadLastOrder, saveLastOrder } from '@sections/Order/lastOrder';
+import { loadLastOrder } from '@sections/Order/lastOrder';
+import { usePaymentTracking } from '@sections/Order/usePaymentTracking';
 
 /**
  * Where the payment provider sends the customer after a successful payment. The cart lives only
@@ -27,13 +27,7 @@ const Success = (): ReactElement => {
     dispatch(clearCart());
   }, [dispatch]);
 
-  // The order counts as a purchase once: the items leave the saved order with the event.
-  useEffect(() => {
-    const order = loadLastOrder(searchParams.get('order') ?? undefined);
-    if (!order?.items?.length) return;
-    trackPurchase(order.orderId, order.items);
-    saveLastOrder({ orderId: order.orderId, email: order.email });
-  }, [searchParams]);
+  usePaymentTracking('success');
 
   const text = !orderId
     ? t('success.paidTextNoOrder')

@@ -3,6 +3,7 @@ import { useRef, useState, type DragEvent, type ReactElement } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
+import { trackEvent } from '@/analytics/analytics';
 import Button from '@components/Button/Button';
 import Textarea from '@components/Textarea/Textarea';
 import type { SellFormValues } from '@sections/Common/SellToUs/components/SellForm/sellFormValues';
@@ -33,7 +34,16 @@ const ToyFields = ({ toyId, index, uploads, onRemove }: ToyFieldsProps): ReactEl
   const photos = uploads.photos.filter((photo) => photo.toyId === toyId);
 
   const handleFiles = (files: FileList | null): void => {
-    if (files && files.length > 0) setProblem(uploads.add(toyId, Array.from(files)));
+    if (!files || files.length === 0) return;
+    const found = uploads.add(toyId, Array.from(files));
+    setProblem(found);
+    if (found) {
+      trackEvent('form_error', {
+        form_type: 'sell_to_us',
+        field_name: 'photos',
+        error_code: found,
+      });
+    }
   };
 
   const handleDrop = (event: DragEvent): void => {

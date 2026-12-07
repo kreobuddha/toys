@@ -3,8 +3,10 @@ import { useState, type ReactElement } from 'react';
 import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import { useFormTracking } from '@/analytics/useFormTracking';
+import { trackCta, trackEvent } from '@/analytics/analytics';
 import { useLinks } from '@/app/useLinks';
-import { fieldViolationsOf } from '@/utils/apiError';
+import { errorReasonOf, fieldViolationsOf } from '@/utils/apiError';
 import Button from '@components/Button/Button';
 import Input from '@components/Input/Input';
 import { useSubscribeToLaunchMutation } from '@sections/Shop/api/launchApi';
@@ -22,18 +24,21 @@ const LaunchSignup = (): ReactElement => {
   const [subscribe] = useSubscribeToLaunchMutation();
   const [done, setDone] = useState(false);
   const [failed, setFailed] = useState(false);
+  const form = useForm<LaunchForm>({ defaultValues: { email: '' } });
   const {
     register,
     handleSubmit,
     setError,
     formState: { errors, isSubmitting },
-  } = useForm<LaunchForm>({ defaultValues: { email: '' } });
+  } = form;
+  const formTracking = useFormTracking(form, 'notify_me');
 
   const onSubmit = async ({ email }: LaunchForm): Promise<void> => {
     setFailed(false);
     try {
       await subscribe({ email: email.trim() }).unwrap();
       setDone(true);
+      trackEvent('notify_me_success', { form_type: 'notify_me' });
     } catch (error) {
       // The backend is stricter about addresses than the pattern: say so instead of "try again".
       const violation = fieldViolationsOf(error).email;
@@ -43,6 +48,7 @@ const LaunchSignup = (): ReactElement => {
         setError('email', { message }, { shouldFocus: true });
       } else {
         setFailed(true);
+        formTracking.error('form', errorReasonOf(error) ?? 'submit_failed');
       }
     }
   };
@@ -57,7 +63,12 @@ const LaunchSignup = (): ReactElement => {
       ) : (
         <>
           <p className="launch-signup__text">{t('launch.text')}</p>
-          <form className="launch-signup__form" onSubmit={handleSubmit(onSubmit)} noValidate>
+          <form
+            className="launch-signup__form"
+            onSubmit={handleSubmit(onSubmit)}
+            onFocus={formTracking.onFocus}
+            noValidate
+          >
             <Input
               id="launch-email"
               type="email"
@@ -80,7 +91,9 @@ const LaunchSignup = (): ReactElement => {
       <p className="launch-signup__sell">
         {t('launch.sellQuestion')}
         <br />
-        <Link to={links.sellToUs}>{t('launch.sellLink')}</Link>
+        <Link to={links.sellToUs} onClick={() => trackCta('launch_signup', 'sell_to_us')}>
+          {t('launch.sellLink')}
+        </Link>
       </p>
     </div>
   );

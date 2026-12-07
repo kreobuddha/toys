@@ -5,9 +5,11 @@ import type { IProduct } from '@/types/product';
 import { onConsentChange, type IConsent } from './consent';
 import { googleConsent, loadGoogleTag, loadMetaPixel } from './tags';
 
-// Shop events for Google Analytics and the Meta pixel. A tag runs only once the visitor allows
-// its category in the cookie banner: Analytics for Google, Advertisement for Meta. Events from
-// before the answer wait for it and are dropped if the answer is no.
+// Site events for Google Analytics and the Meta pixel, named as the analytics brief names them
+// (GA4's recommended e-commerce events where one fits). A tag runs only once the visitor allows its
+// category in the cookie banner: Analytics for Google, Advertisement for Meta. Events from before
+// the answer wait for it and are dropped if the answer is no. Meta gets only the events it has a
+// standard name for.
 
 /** A toy as the events describe it; prices in euro cents, as the catalog sends them. */
 export interface ITrackedItem {
@@ -15,12 +17,49 @@ export interface ITrackedItem {
   title: string;
   price?: number;
   quantity?: number;
+  /** Position in the list it was shown in, from 0. */
+  index?: number;
 }
 
-export const productItem = (product: IProduct): ITrackedItem => ({
+export type EcommerceEvent =
+  | 'view_item_list'
+  | 'select_item'
+  | 'view_item'
+  | 'add_to_cart'
+  | 'remove_from_cart'
+  | 'view_cart'
+  | 'begin_checkout'
+  | 'add_shipping_info'
+  | 'purchase';
+
+type Params = Record<string, string | number | boolean | undefined>;
+
+type Send = (tags: ITags) => void;
+
+interface ITags {
+  gtag?: (...args: unknown[]) => void;
+  fbq?: (...args: unknown[]) => void;
+}
+
+const META_EVENTS: Partial<Record<string, string>> = {
+  view_item: 'ViewContent',
+  add_to_cart: 'AddToCart',
+  begin_checkout: 'InitiateCheckout',
+  purchase: 'Purchase',
+  generate_lead: 'Lead',
+};
+
+const MAX_WAITING = 30;
+
+const tags: ITags = {};
+let consent: IConsent | undefined;
+const waiting: Send[] = [];
+
+export const productItem = (product: IProduct, index?: number): ITrackedItem => ({
   id: product.id,
   title: product.title,
   price: product.priceEuroCents,
+  index,
 });
 
 export const cartItems = (items: ICartItem[]): ITrackedItem[] =>
@@ -31,30 +70,19 @@ export const cartItems = (items: ICartItem[]): ITrackedItem[] =>
     quantity: item.quantity,
   }));
 
-type Send = (tags: ITags) => void;
-
-interface ITags {
-  gtag?: (...args: unknown[]) => void;
-  fbq?: (...args: unknown[]) => void;
-}
-
-const MAX_WAITING = 20;
-
-const tags: ITags = {};
-let consent: IConsent | undefined;
-const waiting: Send[] = [];
-
 const euros = (cents = 0): number => cents / 100;
 
 const valueOf = (items: ITrackedItem[]): number =>
   euros(items.reduce((sum, item) => sum + (item.price ?? 0) * (item.quantity ?? 1), 0));
 
-const googleItems = (items: ITrackedItem[]): Record<string, unknown>[] =>
+const googleItems = (items: ITrackedItem[], listId?: string): Record<string, unknown>[] =>
   items.map((item) => ({
     item_id: String(item.id),
     item_name: item.title,
     price: euros(item.price),
     quantity: item.quantity ?? 1,
+    index: item.index,
+    item_list_id: listId,
   }));
 
 const metaContents = (items: ITrackedItem[]): Record<string, unknown> => ({
@@ -63,6 +91,7 @@ const metaContents = (items: ITrackedItem[]): Record<string, unknown> => ({
   content_type: 'product',
   currency: CURRENCY,
   value: valueOf(items),
+  num_items: items.reduce((sum, item) => sum + (item.quantity ?? 1), 0),
 });
 
 const send = (event: Send): void => {
@@ -91,61 +120,98 @@ export const initAnalytics = (): void => {
   if (googleTagId || metaPixelId) onConsentChange(applyConsent);
 };
 
-/** A route change. Analytics sees it on its own; the pixel counts only its first page. */
+/** Which page an event comes from, by the route under the locale: `shop`, `product`, `home`... */
+export const pageType = (pathname = window.location.pathname): string => {
+  const [section = '', slug] = pathname.split('/').filter(Boolean).slice(1);
+  if (section === 'shop' && slug) return 'product';
+  if (section === 'journal' && slug) return 'article';
+  if (section === 'sell-to-us' && slug) return 'sell_to_us_success';
+  return section ? section.replaceAll('-', '_') : 'home';
+};
+
+/**
+ * A page opened, the first one included. Sent by hand rather than by Analytics' history tracking
+ * (turned off in the data stream), so the shop's filters, which only change the query, are not
+ * counted as pages.
+ */
+let lastPage = '';
+
 export const trackPageView = (): void => {
-  send(({ fbq }) => fbq?.('track', 'PageView'));
-};
-
-export const trackViewItem = (item: ITrackedItem): void => {
+  const { href, pathname } = window.location;
+  // React's development double mount must not count the page twice.
+  if (href === lastPage) return;
+  lastPage = href;
   send(({ gtag, fbq }) => {
-    gtag?.('event', 'view_item', {
-      currency: CURRENCY,
-      value: valueOf([item]),
-      items: googleItems([item]),
+    gtag?.('event', 'page_view', {
+      page_location: href,
+      page_path: pathname,
+      page_title: document.title,
+      page_type: pageType(pathname),
     });
-    fbq?.('track', 'ViewContent', metaContents([item]));
+    fbq?.('track', 'PageView');
   });
 };
 
-export const trackAddToCart = (item: ITrackedItem): void => {
+/** Any event the brief names; Meta hears of it when it has a name for it. */
+export const trackEvent = (name: string, params: Params = {}): void => {
   send(({ gtag, fbq }) => {
-    gtag?.('event', 'add_to_cart', {
-      currency: CURRENCY,
-      value: valueOf([item]),
-      items: googleItems([item]),
-    });
-    fbq?.('track', 'AddToCart', metaContents([item]));
+    gtag?.('event', name, params);
+    const meta = META_EVENTS[name];
+    if (meta) fbq?.('track', meta, params);
   });
 };
 
-export const trackBeginCheckout = (items: ITrackedItem[]): void => {
+/** A GA4 e-commerce event: the toys, their value in euros and whatever else the event takes. */
+export const trackEcommerce = (
+  name: EcommerceEvent,
+  items: ITrackedItem[],
+  params: Params = {}
+): void => {
+  const listId = typeof params.item_list_id === 'string' ? params.item_list_id : undefined;
   send(({ gtag, fbq }) => {
-    gtag?.('event', 'begin_checkout', {
-      currency: CURRENCY,
-      value: valueOf(items),
-      items: googleItems(items),
-    });
-    fbq?.('track', 'InitiateCheckout', { ...metaContents(items), num_items: items.length });
-  });
-};
-
-/** A paid order; the order id keeps a reloaded success page from counting it twice. */
-export const trackPurchase = (orderId: string, items: ITrackedItem[]): void => {
-  send(({ gtag, fbq }) => {
-    gtag?.('event', 'purchase', {
-      transaction_id: orderId,
+    gtag?.('event', name, {
       currency: CURRENCY,
       value: valueOf(items),
-      items: googleItems(items),
+      items: googleItems(items, listId),
+      ...params,
     });
-    fbq?.('track', 'Purchase', metaContents(items), { eventID: orderId });
+    const meta = META_EVENTS[name];
+    if (!meta) return;
+    // The order id lets Meta drop a purchase counted twice.
+    const options = name === 'purchase' ? { eventID: params.transaction_id } : undefined;
+    fbq?.('track', meta, metaContents(items), options);
   });
 };
 
-/** A toy offered through the Sell to Us form. */
-export const trackSellOffer = (): void => {
-  send(({ gtag, fbq }) => {
-    gtag?.('event', 'generate_lead', { lead_source: 'sell_to_us' });
-    fbq?.('track', 'Lead', { content_name: 'sell_to_us' });
+const LEAVE_TIMEOUT_MS = 1000;
+
+/**
+ * An event sent right before the browser leaves for another site: resolves once Google has it, or
+ * after a second at most, so a slow network never holds the customer back.
+ */
+export const trackEventBeforeLeaving = (name: string, params: Params = {}): Promise<void> =>
+  new Promise((resolve) => {
+    if (!tags.gtag) {
+      resolve();
+      return;
+    }
+    window.setTimeout(resolve, LEAVE_TIMEOUT_MS);
+    if (tags.gtag) {
+      tags.gtag('event', name, {
+        ...params,
+        transport_type: 'beacon',
+        event_callback: resolve,
+        event_timeout: LEAVE_TIMEOUT_MS,
+      });
+    }
   });
+
+/** An internal call to action: where it was and where it leads. */
+export const trackCta = (placement: string, destination: string): void => {
+  trackEvent('cta_click', { source_page: pageType(), placement, destination });
+};
+
+/** An error the visitor saw on a page, as opposed to one in a form. */
+export const trackSiteError = (operation: string, errorCode: string | number): void => {
+  trackEvent('site_error', { page_type: pageType(), operation, error_code: String(errorCode) });
 };

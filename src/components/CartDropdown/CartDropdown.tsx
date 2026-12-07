@@ -6,13 +6,9 @@ import clsx from 'clsx';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { getRuntimeConfig } from '@/app/runtimeConfig';
 import { useLinks } from '@/app/useLinks';
-import {
-  removeItem,
-  selectCartCount,
-  selectCartItems,
-  selectCartTotal,
-  setQuantity,
-} from '@/features/cart/cartSlice';
+import { cartItems, trackEcommerce } from '@/analytics/analytics';
+import { selectCartCount, selectCartItems, selectCartTotal } from '@/features/cart/cartSlice';
+import { useCartActions } from '@/features/cart/useCartActions';
 import { selectCartOpen, setCartOpen } from '@/features/cartPanel/cartPanelSlice';
 import { CURRENCY } from '@/constants/productAttributes';
 import { formatPrice, useLocale } from '@/i18n';
@@ -33,6 +29,7 @@ const CartDropdown = (): ReactElement => {
   const total = useAppSelector(selectCartTotal);
 
   const open = useAppSelector(selectCartOpen);
+  const cart = useCartActions('cart');
   const rootRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const [listHeight, setListHeight] = useState<number>();
@@ -74,6 +71,8 @@ const CartDropdown = (): ReactElement => {
   }, [open, dispatch]);
 
   const handleToggle = (): void => {
+    // view_cart each time the visitor opens the panel on a cart with toys in it.
+    if (!open && items.length > 0) trackEcommerce('view_cart', cartItems(items));
     dispatch(setCartOpen(!open));
   };
   const handleClose = (): void => {
@@ -146,7 +145,7 @@ const CartDropdown = (): ReactElement => {
                       type="button"
                       className="cart-dropdown__round cart-dropdown__remove"
                       aria-label={t('cart.remove')}
-                      onClick={() => dispatch(removeItem(item.productId))}
+                      onClick={() => cart.remove(item)}
                     >
                       <img src="/icons/trash.svg" alt="" />
                     </button>
@@ -154,9 +153,7 @@ const CartDropdown = (): ReactElement => {
                       value={item.quantity}
                       max={item.available}
                       size="xs"
-                      onChange={(quantity) =>
-                        dispatch(setQuantity({ productId: item.productId, quantity }))
-                      }
+                      onChange={(quantity) => cart.change(item, quantity)}
                     />
                   </div>
                 </li>
