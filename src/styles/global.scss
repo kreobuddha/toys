@@ -2,6 +2,7 @@
 @use 'sass:math';
 @use 'variables' as *;
 @use 'mixins' as *;
+@use 'cookie-consent';
 
 :root {
   // Palette, named as the design's variables.

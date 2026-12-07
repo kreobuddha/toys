@@ -1,0 +1,202 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// The CookieYes banner and preference centre (index.html loads the script), dressed in the site's
+// palette and type. The script injects its own stylesheet after ours, so the rules sit under
+// `html` to outrank it; the colours it writes into `style` attributes from the dashboard need
+// `!important`.
+
+html {
+  // The banner: a white card in the corner, as rounded and shadowed as the cart panel.
+  .cky-consent-container {
+    width: 460px;
+    border-radius: 24px;
+
+    .cky-consent-bar {
+      border: 0;
+      border-radius: inherit;
+      background: var(--white) !important;
+      box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.12),
+        0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .cky-notice-content-wrapper {
+      padding: 28px 28px 16px;
+    }
+
+    @include mobile {
+      width: 100%;
+      border-radius: 24px 24px 0 0;
+
+      .cky-notice-content-wrapper {
+        padding: 24px 0 12px;
+      }
+    }
+  }
+
+  .cky-notice .cky-title {
+    margin-bottom: 12px;
+    color: var(--brown) !important;
+    font-family: var(--font-display);
+    font-size: 26px;
+    line-height: 1.2;
+
+    @include mobile {
+      font-size: 22px;
+    }
+  }
+
+  .cky-consent-bar .cky-notice-des,
+  .cky-consent-bar .cky-notice-des * {
+    color: var(--black) !important;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .cky-consent-bar .cky-notice-des a {
+    color: var(--blue-green) !important;
+  }
+
+  // Buttons as the site's: pills, the choices outlined, the answers filled. Reject All carries the
+  // same weight as Accept All, as Dutch consent rules ask.
+  .cky-consent-bar .cky-btn,
+  .cky-modal .cky-btn {
+    min-height: 44px;
+    padding: 8px 20px;
+    border: 1px solid var(--blue-green) !important;
+    border-radius: 100px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-transform: uppercase;
+    transition: background-color 0.15s;
+
+    &:hover {
+      filter: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--blue-green);
+      outline-offset: 2px;
+    }
+  }
+
+  .cky-consent-bar .cky-btn-accept,
+  .cky-consent-bar .cky-btn-reject,
+  .cky-modal .cky-btn-accept,
+  .cky-modal .cky-btn-reject {
+    background: var(--blue-green) !important;
+    color: var(--white) !important;
+
+    &:hover {
+      background: var(--blue-green-hover) !important;
+    }
+
+    &:active {
+      background: var(--blue-green-pressed) !important;
+    }
+  }
+
+  .cky-consent-bar .cky-btn-customize,
+  .cky-modal .cky-btn-preferences {
+    background: var(--white) !important;
+    color: var(--blue-green) !important;
+
+    &:hover {
+      background: color-mix(in srgb, var(--blue-green) 6%, var(--white)) !important;
+    }
+  }
+
+  .cky-notice-btn-wrapper {
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  // Three equal pills in one row; phones stack them, as CookieYes does.
+  @media (min-width: $bp-tablet) {
+    .cky-notice-btn-wrapper .cky-btn {
+      flex: 1 1 0;
+      padding-inline: 12px;
+      font-size: 14px;
+    }
+  }
+
+  // The preference centre: a centred sheet over a dimmed page.
+  .cky-overlay {
+    background: rgba(58, 60, 62, 0.4);
+  }
+
+  .cky-modal {
+    border-radius: 24px;
+    color: var(--black);
+  }
+
+  .cky-modal .cky-preference-center {
+    border-color: var(--light-grey) !important;
+    border-radius: 24px;
+    background: var(--white) !important;
+    color: var(--black) !important;
+  }
+
+  .cky-preference-header {
+    padding: 28px 28px 24px;
+  }
+
+  .cky-preference-header .cky-preference-title {
+    color: var(--brown) !important;
+    font-family: var(--font-display);
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .cky-preference-content-wrapper,
+  .cky-preference-content-wrapper *,
+  .cky-accordion-header-des,
+  .cky-accordion-header-des * {
+    color: var(--black) !important;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .cky-preference-content-wrapper .cky-show-desc-btn {
+    color: var(--blue-green) !important;
+  }
+
+  .cky-accordion-header .cky-accordion-btn {
+    color: var(--black) !important;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .cky-accordion-header .cky-always-active {
+    color: var(--blue-green) !important;
+  }
+
+  .cky-switch input[type='checkbox']:checked {
+    background: var(--blue-green) !important;
+  }
+
+  .cky-audit-table {
+    border-color: var(--light-grey) !important;
+    border-radius: 16px;
+    background: var(--cream) !important;
+    color: var(--black) !important;
+  }
+
+  .cky-prefrence-btn-wrapper {
+    padding: 20px 28px 16px;
+  }
+
+  // The floating button that reopens the choices, where the dashboard shows it.
+  .cky-btn-revisit-wrapper {
+    background: var(--blue-green) !important;
+  }
+
+  // Focus rings in the accent colour instead of CookieYes blue.
+  .cky-modal :is(.cky-btn-close, .cky-accordion-btn, .cky-show-desc-btn):focus-visible,
+  .cky-switch input[type='checkbox']:focus-visible,
+  [data-cky-tag='powered-by'] a:focus-visible {
+    outline-color: var(--blue-green);
+  }
+}
