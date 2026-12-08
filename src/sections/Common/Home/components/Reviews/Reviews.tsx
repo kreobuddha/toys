@@ -51,7 +51,7 @@ const Reviews = (): ReactElement => {
           disabled={page === 0}
           onClick={() => goTo(page - 1)}
         >
-          <img src="/icons/chevron-left.svg" alt="" width={80} height={80} />
+          <img src="/icons/chevron-right.svg" alt="" width={80} height={80} />
         </button>
         <ul ref={trackRef} className="reviews__track">
           {reviews.map((review) => (
