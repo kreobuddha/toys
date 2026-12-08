@@ -23,7 +23,7 @@ const percent = (value: number, of: number): string => `${(value / of) * 100}%`;
  */
 const BackgroundShapes = ({
   speed = 50,
-  density = 1,
+  density = 1.5,
   seed = 1,
   toys = BACKGROUND_TOYS,
 }: BackgroundShapesProps): ReactElement => {
