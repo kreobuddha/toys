@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
 import { trackEvent } from '@/analytics/analytics';
 import { useLinks } from '@/app/useLinks';
-import { toyColorUrl, toySilhouetteUrl, type ToyName } from '@/constants/toys';
+import { toyColorUrl, toyScale, toySilhouetteUrl, type ToyName } from '@/constants/toys';
 
 /** Age stages; each is also the shop URL's alias for that age range. */
 type Stage = '0-6' | '6-12' | '12-24' | '24-36' | '36-plus';
@@ -66,7 +66,11 @@ const PlayActivities = (): ReactElement => {
             <li key={activity.title}>
               {/* Both faces share one grid cell and stay laid out, so showing the explanation
                   never changes the card's size. */}
-              <div className="play-activities__item" tabIndex={0}>
+              <div
+                className="play-activities__item"
+                tabIndex={0}
+                style={{ '--toy-scale': toyScale(ILLUSTRATIONS[stage][index]) } as CSSProperties}
+              >
                 <span className="play-activities__face play-activities__face--rest">
                   <img
                     src={toyColorUrl(ILLUSTRATIONS[stage][index])}

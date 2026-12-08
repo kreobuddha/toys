@@ -57,6 +57,7 @@
   border: 0;
   background: none;
 
+  // One chevron for both arrows, so they look alike while active.
   &.reviews__arrow--left {
     transform: rotate(180deg);
   }
@@ -144,8 +145,8 @@
 }
 
 .reviews__dot {
-  width: 19px;
-  height: 19px;
+  width: 14px;
+  height: 14px;
   padding: 0;
   border: 0;
   border-radius: 50%;

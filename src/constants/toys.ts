@@ -29,6 +29,35 @@ export const toyColorUrl = (toy: ToyName): string => `/toys/color/${toy}.svg`;
 
 export const toySilhouetteUrl = (toy: ToyName): string => `/toys/silhouette/${toy}.svg`;
 
+/** Height of each drawing inside its 320px frame. */
+const DRAWING_HEIGHTS: Record<ToyName, number> = {
+  'abc-blocks': 208,
+  'balance-board': 151,
+  blocks: 240,
+  cups: 217,
+  domino: 238,
+  drum: 156,
+  elephant: 141,
+  'house-and-car': 168,
+  lacing: 84,
+  'puzzle-piece': 240,
+  pyramid: 240,
+  rattle: 240,
+  'shape-puzzle': 221,
+  'soft-book': 165,
+  sorter: 170,
+  teapot: 168,
+  teether: 240,
+  top: 240,
+};
+
+/** Taller drawings are shrunk to this height, so tall toys look about as big as flat ones. */
+const MAX_DRAWING_HEIGHT = 180;
+
+/** How much to shrink a toy's drawing so the set looks even: 1 for the flat ones like the elephant. */
+export const toyScale = (toy: ToyName): number =>
+  Math.min(1, MAX_DRAWING_HEIGHT / DRAWING_HEIGHTS[toy]);
+
 export const BACKGROUND_TOYS = [
   'blocks',
   'car',
