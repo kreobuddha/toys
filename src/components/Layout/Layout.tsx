@@ -11,21 +11,39 @@ import BackgroundShapes from '@components/BackgroundShapes/BackgroundShapes';
 import type { IRouteHandle } from '@/app/routes';
 import { trackPageView } from '@/analytics/analytics';
 
+const ANCHOR_WAIT_MS = 3000;
+
+/** Scrolls to the element with the id as soon as it exists; returns a cleanup that stops waiting. */
+const scrollToAnchor = (id: string): (() => void) => {
+  const started = performance.now();
+  let frame = 0;
+  const attempt = (): void => {
+    const target = document.getElementById(decodeURIComponent(id));
+    if (target) target.scrollIntoView();
+    else if (performance.now() - started < ANCHOR_WAIT_MS) frame = requestAnimationFrame(attempt);
+  };
+  attempt();
+  return () => cancelAnimationFrame(frame);
+};
+
 const Layout = (): ReactElement => {
   const { t } = useTranslation();
   const unavailable = useAppSelector(selectApiUnavailable);
-  const { pathname, search, key } = useLocation();
+  const { pathname, search, hash, key } = useLocation();
   const navigationType = useNavigationType();
   const previous = useRef({ pathname, search });
   // A new page opens at its top, and so does a link to the page already open (a footer link
   // clicked at the bottom of its own page). Back and forward keep the browser's own position, and
   // a change of the query alone (the shop's filters) does not move the page.
+  // A link with an anchor (the Buyback Policy's Sell your toys) opens at that anchor instead,
+  // once the lazily loaded page has rendered it.
   useEffect(() => {
     const before = previous.current;
     previous.current = { pathname, search };
     if (navigationType === 'POP') return;
+    if (hash) return scrollToAnchor(hash.slice(1));
     if (pathname !== before.pathname || search === before.search) window.scrollTo(0, 0);
-  }, [key, pathname, search, navigationType]);
+  }, [key, pathname, search, hash, navigationType]);
   // Every new path is a page, the first one too; filters only change the query. A layout effect,
   // so the page view goes out before the events the page's own effects send.
   useLayoutEffect(() => {

@@ -86,7 +86,8 @@
   min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
-  padding: 0 fluid(100px, 0px);
+  // Equal room above the photo (under the close button) and below it (above the arrows).
+  padding: fluid(16px, 8px) fluid(100px, 0px);
 }
 
 .lightbox__zoom {

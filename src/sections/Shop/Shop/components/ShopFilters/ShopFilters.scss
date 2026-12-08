@@ -12,7 +12,7 @@
 .shop-filters__panel {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: fluid(24px, 16px);
   padding: 24px 20px;
   border: 1px solid var(--light-grey);
   border-radius: fluid(20px, 16px);

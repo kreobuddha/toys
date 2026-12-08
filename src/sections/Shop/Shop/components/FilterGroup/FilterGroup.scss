@@ -3,7 +3,9 @@
 .filter-group {
   min-width: 0;
   margin: 0;
-  padding: 24px 0;
+  // 24px at 1920, as in the design, in em of the option text so the space shrinks with it.
+  padding: 1.2em 0;
+  font-size: font-size(20px);
   border: 0;
   border-top: 1px solid var(--light-grey);
 

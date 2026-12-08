@@ -12,6 +12,7 @@ export const paths = {
   paymentError: 'payment-error',
   sellToUs: 'sell-to-us',
   sellSuccess: 'sell-to-us/success',
+  buyback: 'buyback-policy',
   ourStory: 'our-story',
   journal: 'journal',
   article: (slug = ':slug'): string => `journal/${slug}`,
@@ -20,18 +21,16 @@ export const paths = {
   terms: 'terms-of-service',
   company: 'company-details',
   privacy: 'privacy-policy',
-  cookies: 'cookie-preferences',
 } as const;
 
-/** The legal and service pages linked from the footer; each key is a route in `paths`. */
-export const LEGAL_PAGES = [
-  'shipping',
-  'refunds',
-  'terms',
-  'company',
-  'privacy',
-  'cookies',
-] as const;
+/** The Sell to Us form's anchor: the Buyback Policy's call to action leads straight to it. */
+export const SELL_FORM_ANCHOR = 'sell-form';
+
+/**
+ * The legal pages linked from the footer; each key is a route in `paths`. Cookie preferences, the
+ * last footer link, opens the CookieYes panel instead of a page.
+ */
+export const LEGAL_PAGES = ['shipping', 'refunds', 'terms', 'company', 'privacy'] as const;
 
 export type LegalPage = (typeof LEGAL_PAGES)[number];
 
@@ -47,6 +46,7 @@ export interface Links {
   paymentError: string;
   sellToUs: string;
   sellSuccess: string;
+  buyback: string;
   ourStory: string;
   journal: string;
   article: (slug: string) => string;
@@ -64,6 +64,7 @@ export const buildLinks = (locale: Locale): Links => {
     paymentError: to(paths.paymentError),
     sellToUs: to(paths.sellToUs),
     sellSuccess: to(paths.sellSuccess),
+    buyback: to(paths.buyback),
     ourStory: to(paths.ourStory),
     journal: to(paths.journal),
     article: (slug) => to(paths.article(slug)),
@@ -73,7 +74,6 @@ export const buildLinks = (locale: Locale): Links => {
       terms: to(paths.terms),
       company: to(paths.company),
       privacy: to(paths.privacy),
-      cookies: to(paths.cookies),
     },
   };
 };

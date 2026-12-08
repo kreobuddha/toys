@@ -162,7 +162,7 @@ const Product = (): ReactElement => {
                   <div className="product__buyback">
                     <p className="product__buyback-text">{t('product.buyback')}</p>
                     <Link
-                      to={links.sellToUs}
+                      to={links.buyback}
                       className="product__buyback-link"
                       onClick={() =>
                         trackEvent('buyback_policy_click', {
@@ -173,7 +173,7 @@ const Product = (): ReactElement => {
                       }
                     >
                       {t('product.buybackLink')}
-                      <img src="/icons/arrow-up-right.svg" alt="" width={24} height={24} />
+                      <img src="/icons/arrow-right.svg" alt="" width={24} height={24} />
                     </Link>
                   </div>
                 </div>
