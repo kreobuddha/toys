@@ -24,9 +24,11 @@
     color: var(--black);
   }
 
+  // The product page's pill: 120×51 around "new" in the design, 8px above and below, 29px aside.
   &--lg {
-    padding: fluid(8px, 4px) fluid(18px, 12px);
+    padding: fluid(8px, 4px) fluid(29px, 14px);
     font-size: font-size(32px);
     font-weight: 400;
+    line-height: 1.1;
   }
 }
