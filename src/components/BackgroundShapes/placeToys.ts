@@ -1,4 +1,4 @@
-import type { BackgroundToyName } from '@/constants/toys';
+import { BACKGROUND_TOY_SIZES, type BackgroundToyName } from '@/constants/toys';
 
 /** Width of the design the background is laid out in; everything scales with the page width. */
 export const DESIGN_WIDTH = 1920;
@@ -6,14 +6,31 @@ export const DESIGN_WIDTH = 1920;
 /** Height of one tile in design px. Tiles repeat down the page, so a taller one repeats less. */
 export const TILE_HEIGHT = 3000;
 
-/** Box side of a toy in design px; the drawing fills about 70% of it. */
-const SIZE = { min: 480, max: 960 } as const;
+/**
+ * How big a toy looks, in design px: the side of a square with the same area as its drawing. All
+ * toys get about the same area, the elephant's on the home page, so a tall pyramid and a flat car
+ * look alike in size.
+ */
+const TOY_AREA_SIDE = 360;
+
+/** Spread of the size around TOY_AREA_SIDE, so the toys do not look stamped out. */
+const SIZE_SPREAD = 0.1;
+
+/**
+ * Side of the square box a toy's drawing is fitted into (contain), so the drawing covers the
+ * given area: a wide drawing fills the box's width and only part of its height.
+ */
+const boxSide = (toy: BackgroundToyName, areaSide: number): number => {
+  const [width, height] = BACKGROUND_TOY_SIZES[toy];
+  return areaSide / Math.sqrt(Math.min(width, height) / Math.max(width, height));
+};
 
 export interface IToyPlacement {
   toy: BackgroundToyName;
   /** Centre in design px, within the tile. */
   x: number;
   y: number;
+  /** Side of the square box the drawing is fitted into, design px. */
   size: number;
   /** Starting angle, degrees. */
   angle: number;
@@ -75,11 +92,12 @@ export const placeToys = ({ density, seed, toys }: IPlaceToysOptions): IToyPlace
   for (let row = 0; row < rows; row += 1) {
     const shift = row % 2 === 0 ? 0 : 0.5;
     for (let column = 0; column < columns; column += 1) {
+      const toy = deal();
       placements.push({
-        toy: deal(),
+        toy,
         x: (column + shift + between(random, 0.2, 0.8)) * cellWidth,
         y: (row + between(random, 0.2, 0.8)) * cellHeight,
-        size: between(random, SIZE.min, SIZE.max),
+        size: boxSide(toy, TOY_AREA_SIDE * between(random, 1 - SIZE_SPREAD, 1 + SIZE_SPREAD)),
         angle: between(random, 0, 360),
         spin: between(random, 40, 90) * (random() < 0.5 ? -1 : 1),
       });
