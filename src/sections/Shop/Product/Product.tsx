@@ -173,7 +173,7 @@ const Product = (): ReactElement => {
                       }
                     >
                       {t('product.buybackLink')}
-                      <img src="/icons/arrow-up-right.svg" alt="" width={24} height={24} />
+                      <img src="/icons/arrow-right.svg" alt="" width={24} height={24} />
                     </Link>
                   </div>
                 </div>
