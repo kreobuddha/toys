@@ -22,6 +22,7 @@ const Checkout = lazy(() => import('@sections/Order/Checkout/Checkout'));
 const Journal = lazy(() => import('@sections/Journal/Journal/Journal'));
 const Article = lazy(() => import('@sections/Journal/Article/Article'));
 const Legal = lazy(() => import('@sections/Legal/Legal/Legal'));
+const BuybackPolicy = lazy(() => import('@sections/Legal/BuybackPolicy/BuybackPolicy'));
 
 /** Route handle for a page with the falling toys behind it; the seed sets its arrangement. */
 const background = (seed: number): IRouteHandle => ({ backgroundSeed: seed });
@@ -60,6 +61,7 @@ export const router = createBrowserRouter(
             { path: paths.paymentError, element: <PaymentError /> },
             { path: paths.sellToUs, element: <SellToUs /> },
             { path: paths.sellSuccess, element: <SellSuccess /> },
+            { path: paths.buyback, element: <BuybackPolicy />, handle: background(5) },
             { path: paths.ourStory, element: <OurStory /> },
             { path: paths.journal, element: <Journal /> },
             { path: paths.article(), element: <Article /> },

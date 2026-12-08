@@ -5,6 +5,7 @@ import { FormProvider, useFieldArray, useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next';
 import { trackEvent } from '@/analytics/analytics';
 import { useFormTracking } from '@/analytics/useFormTracking';
+import { SELL_FORM_ANCHOR } from '@/app/routes';
 import { useLinks } from '@/app/useLinks';
 import { useErrorMessage, useValidationMessage } from '@/i18n/errorLabels';
 import type { ISubmitOfferRequest } from '@/types/sellToys';
@@ -201,7 +202,7 @@ const SellForm = (): ReactElement => {
     <FormProvider {...form}>
       <form
         className="sell-form"
-        id="sell-form"
+        id={SELL_FORM_ANCHOR}
         onSubmit={(event) => void handleSubmit(onSubmit, () => setSubmitError(null))(event)}
         onFocus={formTracking.onFocus}
         noValidate

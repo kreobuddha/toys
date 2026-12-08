@@ -254,7 +254,7 @@
             "Submitting a request does not oblige you to sell your toys or guarantee that we will buy them.",
             "We assess your toys and make you an offer based on their type, brand and condition. You can choose whether to accept or decline our offer.",
             "The buyback agreement is concluded when you accept our offer.",
-            "For information about the toys we accept, our pricing, handover options and payment, see our Buyback Policy."
+            "For information about the toys we accept, our pricing, handover options and payment, see our [Buyback Policy](page:buyback)."
           ]
         },
         {
@@ -593,5 +593,207 @@
     }
   },
   "copyTemplate": "Copy template",
-  "templateCopied": "Copied"
+  "templateCopied": "Copied",
+  "buyback": {
+    "title": "Buyback Policy",
+    "tocTitle": "On this page",
+    "brands": "View selected brands ({{count}})",
+    "sections": [
+      {
+        "id": "what-we-buy",
+        "title": "What we buy",
+        "blocks": [
+          {
+            "subtitle": "Types of toys"
+          },
+          "We buy toys for children aged 0–4 that encourage exploration, creativity, independent play and the development of new skills. You can find the types of toys we buy in our pricing table below.",
+          {
+            "subtitle": "Materials"
+          },
+          "We favour natural materials, especially wood. Toys may also include plastic, silicone, metal or textile elements, provided they can be safely cleaned.",
+          {
+            "subtitle": "Condition and completeness"
+          },
+          "We accept toys in excellent or good condition. They must be safe, fully functional and include all the parts needed for play. The original packaging is not required.",
+          {
+            "subtitle": "Where you bought them"
+          },
+          "Your toys don’t have to come from The Keepers. We welcome toys bought elsewhere, including those from brands outside our selected list.",
+          {
+            "subtitle": "Quantity"
+          },
+          "There is no minimum or maximum number of toys you can offer us."
+        ]
+      },
+      {
+        "id": "what-we-dont-buy",
+        "title": "What we don’t buy",
+        "blocks": [
+          {
+            "callout": "We focus on toys that we can safely clean, prepare for another childhood, store and transport with care. This means some toys, even in excellent condition, may not be a good fit for our shop."
+          },
+          "We don’t buy:",
+          {
+            "items": [
+              "Broken toys or toys with significant damage.",
+              "Toys with missing parts that affect play, including incomplete puzzles.",
+              "Toys with permanent stains, mould or persistent unpleasant smells.",
+              "Soft toys and standalone textile toys.",
+              "Toys made entirely of cardboard, plastic, silicone or metal.",
+              "Large movement and ride-on toys, such as Pikler triangles, ride-on cars, balance bikes and bicycles.",
+              "Outdoor toys, including sandpit toys.",
+              "Bath toys.",
+              "Books.",
+              "Toys that fall outside our selection criteria."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pricing",
+        "title": "How we assess and price toys",
+        "blocks": [
+          "Our buyback prices depend on the type of toy, its brand and its condition.",
+          {
+            "subtitle": "Condition"
+          },
+          {
+            "cards": [
+              {
+                "title": "Excellent",
+                "text": "Like new, with no visible signs of wear or damage."
+              },
+              {
+                "title": "Good",
+                "text": "Minor signs of wear that do not affect safe use or play."
+              }
+            ]
+          },
+          {
+            "subtitle": "Brand"
+          },
+          "We have two pricing groups: selected brands and other brands, including unbranded toys.",
+          {
+            "brands": true
+          },
+          {
+            "subtitle": "Buyback prices"
+          },
+          "Select the brand group and find your type of toy in the table below.",
+          {
+            "pricing": true
+          },
+          "Larger toys, combined sets and unusual items may be priced individually.",
+          {
+            "subtitle": "Want an estimate first?"
+          },
+          "Include a short description and a few clear photos in your [Sell to Us](page:sellToUs) request, so we can see what toys you have and assess their condition.",
+          "We’ll email you an approximate estimate based on our buyback prices. Your final offer will be confirmed once we’ve assessed your toys in person."
+        ]
+      },
+      {
+        "id": "handover",
+        "title": "How to hand over your toys",
+        "blocks": [
+          "Submit a request on our [Sell to Us](page:sellToUs) page and choose how you’d like to hand over your toys. We’ll email you to arrange the next steps.",
+          "Both options are free of charge.",
+          {
+            "cards": [
+              {
+                "title": "Drop-off",
+                "text": "Bring your toys to your chosen drop-off point. We’ll assess them within 3 working days and email you our offer."
+              },
+              {
+                "title": "Home collection",
+                "text": "We’ll arrange a visit to your home in Amsterdam and assess your toys while you’re there. Allow about 30 minutes."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "offer",
+        "title": "Your offer and payment",
+        "blocks": [
+          "Our offer includes a list of the toys we can buy, the price for each toy and the total amount.",
+          "Our prices are based on our buyback pricing criteria and are not negotiable. You can accept or decline the offer as a whole.",
+          "Payments are made via Tikkie or bank transfer.",
+          {
+            "items": [
+              "**Drop-off:** We’ll send your payment within 3 working days of accepting our offer.",
+              "**Home collection:** We’ll pay you on the spot if you accept our offer."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "decline",
+        "title": "If you decline our offer",
+        "blocks": [
+          "You’re under no obligation to sell your toys to us.",
+          "If you’ve dropped off your toys, we’ll arrange a time for you to collect them. During a home collection, you can simply keep your toys.",
+          "There is no charge for declining our offer."
+        ]
+      },
+      {
+        "id": "not-bought",
+        "title": "Toys we can’t buy",
+        "blocks": [
+          "If some of your toys aren’t included in our offer, you can take them back or ask us to pass them on to a local second-hand shop (kringloopwinkel), provided the shop accepts them.",
+          "This is free of charge, and we’ll only pass on your toys with your permission."
+        ]
+      }
+    ],
+    "pricing": {
+      "draftNote": "Example prices only — not final.",
+      "groupLabel": "Brand group",
+      "selected": "Selected brands",
+      "other": "Other brands",
+      "note": "{{group}} · Price per toy or set",
+      "tableLabel": "Buyback prices",
+      "type": "Type of toy",
+      "excellent": "Excellent",
+      "good": "Good",
+      "toys": {
+        "sensory-exploration": "Sensory exploration",
+        "small-sensory-toys": "Small sensory toys",
+        "activity-toys": "Activity toys",
+        "play-gyms": "Play gyms",
+        "reaching-grasping": "Reaching & grasping",
+        "sound-music": "Sound & music",
+        "rattles-sound-toys": "Rattles & sound toys",
+        "musical-instruments": "Musical instruments",
+        "musical-activity-toys": "Musical activity toys",
+        "put-in-take-out": "Put in & take out",
+        "push-pull-rolling": "Push, pull & rolling toys",
+        "small-rolling-toys": "Small rolling & pull-along toys",
+        "trains-vehicle-sets": "Trains & vehicle sets",
+        "activity-walkers": "Activity walkers",
+        "puzzles-sorting": "Puzzles, sorting & matching",
+        "simple-puzzles": "Simple puzzles",
+        "complex-puzzles": "Complex puzzles",
+        "sorting-matching-toys": "Sorting & matching toys",
+        "mazes-boards": "Mazes & activity boards",
+        "bead-mazes": "Bead mazes",
+        "activity-boards": "Activity boards",
+        "stacking-building": "Stacking & building",
+        "stacking-toys": "Stacking toys",
+        "nesting-toys": "Nesting toys",
+        "small-building-sets": "Small building sets",
+        "large-building-sets": "Large building sets",
+        "threading-lacing": "Threading & lacing",
+        "stories-pretend-play": "Stories & pretend play",
+        "small-pretend-play-toys": "Small pretend play toys",
+        "pretend-play-sets": "Pretend play sets",
+        "pretend-play-equipment": "Pretend play equipment",
+        "balance-coordination": "Balance & coordination",
+        "first-games": "First games",
+        "letters-numbers": "Letters & numbers"
+      }
+    },
+    "cta": {
+      "title": "Ready to sell your toys?",
+      "action": "Sell your toys"
+    }
+  }
 }
