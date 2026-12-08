@@ -31,9 +31,9 @@
       "refunds": "Refund policy",
       "terms": "Terms of service",
       "company": "Company details",
-      "privacy": "Privacy policy",
-      "cookies": "Cookie preferences"
-    }
+      "privacy": "Privacy policy"
+    },
+    "cookiePreferences": "Cookie preferences"
   },
   "cart": {
     "title": "Your Cart",

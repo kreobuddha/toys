@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { LEGAL_PAGES } from '@/app/routes';
 import { useLinks } from '@/app/useLinks';
 import { CONTACT_EMAIL } from '@/constants/contacts';
+import { openCookiePreferences } from '@/utils/cookieConsent';
 
 const INSTAGRAM_URL = 'https://www.instagram.com/thekeepers_stories/';
 const REVIEW_URL = 'https://tally.so/r/5X1P9d';
@@ -81,6 +82,15 @@ const Footer = (): ReactElement => {
                 </Link>
               </li>
             ))}
+            <li>
+              <button
+                type="button"
+                className="footer__legal-link footer__legal-button"
+                onClick={openCookiePreferences}
+              >
+                {t('footer.cookiePreferences')}
+              </button>
+            </li>
           </ul>
         </div>
       </div>

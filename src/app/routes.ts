@@ -20,18 +20,13 @@ export const paths = {
   terms: 'terms-of-service',
   company: 'company-details',
   privacy: 'privacy-policy',
-  cookies: 'cookie-preferences',
 } as const;
 
-/** The legal and service pages linked from the footer; each key is a route in `paths`. */
-export const LEGAL_PAGES = [
-  'shipping',
-  'refunds',
-  'terms',
-  'company',
-  'privacy',
-  'cookies',
-] as const;
+/**
+ * The legal pages linked from the footer; each key is a route in `paths`. Cookie preferences, the
+ * last footer link, opens the CookieYes panel instead of a page.
+ */
+export const LEGAL_PAGES = ['shipping', 'refunds', 'terms', 'company', 'privacy'] as const;
 
 export type LegalPage = (typeof LEGAL_PAGES)[number];
 
@@ -73,7 +68,6 @@ export const buildLinks = (locale: Locale): Links => {
       terms: to(paths.terms),
       company: to(paths.company),
       privacy: to(paths.privacy),
-      cookies: to(paths.cookies),
     },
   };
 };

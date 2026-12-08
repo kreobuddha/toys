@@ -177,3 +177,12 @@ $contact-gap: 20px;
     text-decoration: underline;
   }
 }
+
+// Cookie preferences opens the CookieYes panel, so it is a button dressed as the links beside it.
+.footer__legal-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
