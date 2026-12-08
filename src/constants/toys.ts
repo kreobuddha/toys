@@ -73,4 +73,18 @@ export const BACKGROUND_TOYS = [
 
 export type BackgroundToyName = (typeof BACKGROUND_TOYS)[number];
 
+/** Width and height of each background shape's drawing, as its SVG's viewBox gives them. */
+export const BACKGROUND_TOY_SIZES: Record<BackgroundToyName, readonly [number, number]> = {
+  blocks: [188, 202],
+  car: [246, 170],
+  elephant: [268, 169],
+  house: [249, 265],
+  pear: [221, 241],
+  pot: [301, 220],
+  'puzzle-piece': [198, 198],
+  pyramid: [187, 224],
+  teapot: [324, 313],
+  tomato: [255, 245],
+};
+
 export const backgroundToyUrl = (toy: BackgroundToyName): string => `/toys/background/${toy}.svg`;
