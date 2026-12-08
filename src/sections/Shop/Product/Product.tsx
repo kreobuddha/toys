@@ -162,7 +162,7 @@ const Product = (): ReactElement => {
                   <div className="product__buyback">
                     <p className="product__buyback-text">{t('product.buyback')}</p>
                     <Link
-                      to={links.sellToUs}
+                      to={links.buyback}
                       className="product__buyback-link"
                       onClick={() =>
                         trackEvent('buyback_policy_click', {
