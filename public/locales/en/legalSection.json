@@ -1,5 +1,4 @@
 {
-  "cookiePreferencesButton": "Change cookie preferences",
   "pages": {
     "shipping": {
       "title": "Shipping & payment",
@@ -299,16 +298,16 @@
           "blocks": [
             {
               "lines": [
-                "Registered business name: SK Play Studio",
-                "Registered trade name: The Keepers: toys",
-                "Legal structure: General partnership (vennootschap onder firma, VOF)",
-                "KVK number: 42124623",
-                "VAT identification number (btw-id): NL869837151B01"
+                "**Registered business name:** SK Play Studio",
+                "**Registered trade name:** The Keepers: toys",
+                "**Legal structure:** General partnership (vennootschap onder firma, VOF)",
+                "**KVK number:** 42124623",
+                "**VAT identification number (btw-id):** NL869837151B01"
               ]
             },
             {
               "lines": [
-                "Business address:",
+                "**Business address:**",
                 "Esther de Boer-van Rijkstraat 136",
                 "1065 GS Amsterdam",
                 "Netherlands"
@@ -321,8 +320,8 @@
           "blocks": [
             {
               "lines": [
-                "Email: thekeepers.toys@gmail.com",
-                "Phone: [+31 6 15079494](tel:+31615079494)"
+                "**Email:** thekeepers.toys@gmail.com",
+                "**Phone:** [+31 6 15079494](tel:+31615079494)"
               ]
             },
             "We aim to reply within 1–2 business days.",
@@ -341,16 +340,16 @@
               "blocks": [
                 {
                   "lines": [
-                    "Geregistreerde bedrijfsnaam: SK Play Studio",
-                    "Handelsnaam: The Keepers: toys",
-                    "Rechtsvorm: Vennootschap onder firma (VOF)",
-                    "KVK-nummer: 42124623",
-                    "Btw-identificatienummer (btw-id): NL869837151B01"
+                    "**Geregistreerde bedrijfsnaam:** SK Play Studio",
+                    "**Handelsnaam:** The Keepers: toys",
+                    "**Rechtsvorm:** Vennootschap onder firma (VOF)",
+                    "**KVK-nummer:** 42124623",
+                    "**Btw-identificatienummer (btw-id):** NL869837151B01"
                   ]
                 },
                 {
                   "lines": [
-                    "Vestigingsadres:",
+                    "**Vestigingsadres:**",
                     "Esther de Boer-van Rijkstraat 136",
                     "1065 GS Amsterdam",
                     "Nederland"
@@ -363,8 +362,8 @@
               "blocks": [
                 {
                   "lines": [
-                    "E-mail: thekeepers.toys@gmail.com",
-                    "Telefoon: [+31 6 15079494](tel:+31615079494)"
+                    "**E-mail:** thekeepers.toys@gmail.com",
+                    "**Telefoon:** [+31 6 15079494](tel:+31615079494)"
                   ]
                 },
                 "Wij streven ernaar binnen 1–2 werkdagen te reageren.",
@@ -377,7 +376,7 @@
     },
     "privacy": {
       "title": "Privacy policy",
-      "updated": "Last updated: 5 December 2026",
+      "updated": "Last updated: 8 December 2026",
       "sections": [
         {
           "title": "Who is responsible for your data",
@@ -386,7 +385,7 @@
             "SK Play Studio is the data controller responsible for processing your personal data.",
             {
               "lines": [
-                "Business address:",
+                "**Business address:**",
                 "Esther de Boer-van Rijkstraat 136",
                 "1065 GS Amsterdam",
                 "Netherlands"
@@ -394,9 +393,9 @@
             },
             {
               "lines": [
-                "KVK number: 42124623",
-                "Email: thekeepers.toys@gmail.com",
-                "Phone: [+31 6 15079494](tel:+31615079494)"
+                "**KVK number:** 42124623",
+                "**Email:** thekeepers.toys@gmail.com",
+                "**Phone:** [+31 6 15079494](tel:+31615079494)"
               ]
             },
             "For further business information, see our [Company details](page:company) page."
@@ -464,6 +463,17 @@
           ]
         },
         {
+          "title": "Analytics and advertising",
+          "level": 3,
+          "blocks": [
+            "With your consent, we use Google Analytics to understand how visitors use our website, for example which pages they view, how they find us and whether they complete an order or a buyback request. We use this information to improve our website and service.",
+            "With your consent, we use Google Ads and the Meta Pixel to measure the effectiveness of our advertising on Google, Facebook and Instagram and to show our ads to people who have visited our website.",
+            "These tools collect information such as the pages you view, actions on our website (for example adding a toy to the cart or placing an order), order value, device and browser information, an approximate location derived from your IP address and cookie identifiers. We do not send your name, email address, phone number or address to these services.",
+            "We process this information based on your consent. You can withdraw it at any time through [Cookie preferences](cookie-preferences); the tools then stop collecting data from your visits.",
+            "Google and Meta also process this information under their own privacy policies: [Google’s Privacy Policy](https://policies.google.com/privacy) and [Meta’s Privacy Policy](https://www.facebook.com/privacy/policy/)."
+          ]
+        },
+        {
           "title": "Email communications",
           "blocks": [
             "If you sign up to receive a notification about our shop opening, we use your email address to send you that notification.",
@@ -478,14 +488,16 @@
             "We use trusted service providers to operate The Keepers:",
             {
               "items": [
-                "Stripe — payment processing.",
-                "PostNL — order delivery.",
-                "Tally — online feedback and cancellation forms.",
-                "Notion — managing form responses and customer requests.",
-                "Google (Gmail and Google Sheets) — email communications and accounting records.",
-                "Resend — automated email communications, including order and cancellation confirmations.",
-                "CookieYes — managing cookie preferences.",
-                "Hetzner — website hosting and infrastructure."
+                "**Stripe** — payment processing.",
+                "**PostNL** — order delivery.",
+                "**Tally** — online feedback and cancellation forms.",
+                "**Notion** — managing form responses and customer requests.",
+                "**Google (Gmail and Google Sheets)** — email communications and accounting records.",
+                "**Resend** — automated email communications, including order and cancellation confirmations.",
+                "**Google (Google Analytics and Google Ads)** — website analytics and advertising measurement, only with your consent.",
+                "**Meta (Meta Pixel)** — advertising on Facebook and Instagram and measuring its effectiveness, only with your consent.",
+                "**CookieYes** — managing cookie preferences.",
+                "**Hetzner** — website hosting and infrastructure."
               ]
             },
             "We share only the information necessary for each provider to perform its services.",
@@ -507,7 +519,7 @@
           "title": "International data transfers",
           "blocks": [
             "Our website and database are hosted within the European Union.",
-            "Some of our service providers, including Stripe and Resend, may process personal data outside the European Economic Area (EEA), including in the United States.",
+            "Some of our service providers, including Stripe, Resend, Google and Meta, may process personal data outside the European Economic Area (EEA), including in the United States.",
             "For international data transfers, we rely on applicable legal safeguards, including the EU–US Data Privacy Framework and the European Commission’s Standard Contractual Clauses, where applicable.",
             "You can contact us for further information about these safeguards or to request a copy of them."
           ]
@@ -518,16 +530,17 @@
             "We keep personal data only for as long as necessary for the purposes described in this policy.",
             {
               "items": [
-                "Accounting records: 7 years.",
-                "Orders, returns and completed buyback agreements: 2 years after completion, unless longer retention is required for accounting, legal obligations or legal claims.",
-                "Buyback requests that do not result in an agreement, including photos: 3 months after our last contact.",
-                "Routine correspondence: 12 months after the enquiry is closed.",
-                "Unpublished feedback: 12 months.",
-                "Published feedback: for as long as it remains published, subject to your consent.",
-                "Shop opening notifications: until the notification has been sent, plus 30 days.",
-                "Marketing subscriptions: until you unsubscribe or we no longer use your data for this purpose.",
-                "Technical logs: 30 days, unless required for a security investigation.",
-                "Consent records: for as long as we rely on your consent and for a justified period afterwards to demonstrate compliance."
+                "**Accounting records:** 7 years.",
+                "**Orders, returns and completed buyback agreements:** 2 years after completion, unless longer retention is required for accounting, legal obligations or legal claims.",
+                "**Buyback requests that do not result in an agreement, including photos:** 3 months after our last contact.",
+                "**Routine correspondence:** 12 months after the enquiry is closed.",
+                "**Unpublished feedback:** 12 months.",
+                "**Published feedback:** for as long as it remains published, subject to your consent.",
+                "**Shop opening notifications:** until the notification has been sent, plus 30 days.",
+                "**Marketing subscriptions:** until you unsubscribe or we no longer use your data for this purpose.",
+                "**Technical logs:** 30 days, unless required for a security investigation.",
+                "**Analytics and advertising data:** according to the retention settings of Google and Meta; in Google Analytics, no longer than 14 months.",
+                "**Consent records:** for as long as we rely on your consent and for a justified period afterwards to demonstrate compliance."
               ]
             },
             "We may retain relevant information for longer where necessary to comply with legal obligations, resolve disputes or establish, exercise or defend legal claims.",
@@ -539,10 +552,10 @@
           "blocks": [
             "We use cookies and similar technologies to support essential website functions, such as keeping items in your cart and remembering your cookie preferences.",
             "We use CookieYes to manage your cookie preferences.",
-            "Necessary cookies are always active. Where we use optional cookies that require consent, they are only enabled with your permission.",
-            "You can review and change your cookie preferences or withdraw your consent at any time through Cookie preferences in the footer.",
+            "Necessary cookies are always active. With your consent, we also use analytics cookies (Google Analytics) and advertising cookies (Google Ads and Meta Pixel). They are only set after you allow them, and we stop using them when you withdraw your consent.",
+            "You can review and change your cookie preferences or withdraw your consent at any time through [Cookie preferences](cookie-preferences) in the footer.",
             "Rejecting optional cookies does not prevent you from using our shop or placing an order.",
-            "Information about the cookies we use, their purposes and duration is available in Cookie preferences."
+            "Information about the cookies we use, their purposes and duration is available in [Cookie preferences](cookie-preferences)."
           ]
         },
         {
@@ -574,29 +587,6 @@
           "blocks": [
             "We may update this Privacy policy as our services and data processing practices change.",
             "The latest version will always be available on our website, together with the date it was last updated. Where necessary, we will inform you of significant changes."
-          ]
-        }
-      ]
-    },
-    "cookies": {
-      "title": "Cookie preferences",
-      "intro": "We use necessary cookies to make our website work. With your permission, we may also use optional cookies for analytics and advertising. You can accept them, reject them or choose individual categories. You can change your choices at any time through Cookie preferences in the footer.",
-      "sections": [
-        {
-          "title": "Categories",
-          "blocks": [
-            {
-              "items": [
-                "Necessary — always active. Enable essential website functions, such as the shopping cart and remembering your cookie choices.",
-                "Analytics. Help us understand how visitors use our website and improve it.",
-                "Marketing. Used to show personalised advertising and measure its effectiveness."
-              ]
-            }
-          ]
-        },
-        {
-          "blocks": [
-            "For more about how we handle your data, see our [Privacy policy](page:privacy)."
           ]
         }
       ]

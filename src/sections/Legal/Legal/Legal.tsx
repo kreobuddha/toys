@@ -3,8 +3,6 @@ import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
 import type { LegalPage } from '@/app/routes';
-import { openCookiePreferences } from '@/utils/cookieConsent';
-import Button from '@components/Button/Button';
 import LegalText from './components/LegalText/LegalText';
 import LegalTemplate from './components/LegalTemplate/LegalTemplate';
 
@@ -121,11 +119,6 @@ const Legal = ({ page }: LegalProps): ReactElement => {
             <div className="legal__card">
               {document.updated && <p className="legal__updated">{document.updated}</p>}
               {document.intro && <p className="legal__intro">{document.intro}</p>}
-              {page === 'cookies' && index === 0 && (
-                <Button className="legal__action" onClick={openCookiePreferences}>
-                  {t('cookiePreferencesButton')}
-                </Button>
-              )}
               {document.sections.map((section, sectionIndex) => {
                 const Heading = section.level === 3 ? 'h3' : 'h2';
                 return (
