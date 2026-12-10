@@ -9,8 +9,9 @@ const HomeHero = (): ReactElement => {
   const { t } = useTranslation('commonSection');
   const links = useLinks();
 
+  // The hero keeps the full scale on a compact page.
   return (
-    <section className="home-hero">
+    <section className="home-hero full-scale">
       <img src="/illustrations/hero-shape.svg" alt="" className="home-hero__shape" />
       <img src="/photos/hero.png" alt="" className="home-hero__photo" />
       <div className="container home-hero__inner">

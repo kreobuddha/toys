@@ -37,7 +37,7 @@ export const router = createBrowserRouter(
         {
           element: <Layout />,
           children: [
-            { index: true, element: <Home />, handle: background(1) },
+            { index: true, element: <Home />, handle: { ...background(1), compact: true } },
             { path: paths.shop, element: <Shop />, handle: background(2) },
             {
               path: paths.product(),

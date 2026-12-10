@@ -1,6 +1,7 @@
 import './Layout.scss';
 import { Suspense, useEffect, useLayoutEffect, useRef, type ReactElement } from 'react';
 import { Outlet, useLocation, useMatches, useNavigationType } from 'react-router-dom';
+import clsx from 'clsx';
 import Header from '@components/Header/Header';
 import Footer from '@components/Footer/Footer';
 import { useTranslation } from 'react-i18next';
@@ -51,13 +52,15 @@ const Layout = (): ReactElement => {
   useLayoutEffect(() => {
     trackPageView();
   }, [pathname]);
-  const backgroundSeed = useMatches()
-    .map((match) => (match.handle as IRouteHandle | undefined)?.backgroundSeed)
+  const handles = useMatches().map((match) => match.handle as IRouteHandle | undefined);
+  const backgroundSeed = handles
+    .map((handle) => handle?.backgroundSeed)
     .findLast((seed) => seed !== undefined);
+  const compact = handles.some((handle) => handle?.compact);
   if (unavailable) return <SiteUnavailable />;
 
   return (
-    <div className="layout">
+    <div className={clsx('layout', compact && 'layout--compact')}>
       <Header />
       {/* The page and the footer share one background, so the toys fall on under the footer. */}
       <div className="layout__body">
