@@ -130,6 +130,7 @@
 // Company details read as a list of fields: a little room between them, none inside an address.
 .legal__line--field + .legal__line--field {
   margin-top: 7px;
+  line-height: 1.8;
 }
 
 .legal__list {
