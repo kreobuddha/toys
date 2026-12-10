@@ -58,7 +58,7 @@ const Product = (): ReactElement => {
 
   // A <details> section opened by the visitor: the click lands on its summary while still closed.
   const handleSectionClick =
-    (section: 'included' | 'details') =>
+    (section: 'included' | 'details' | 'safety') =>
     (event: MouseEvent<HTMLElement>): void => {
       const details = event.currentTarget.parentElement;
       if (product && details instanceof HTMLDetailsElement && !details.open) {
@@ -209,6 +209,19 @@ const Product = (): ReactElement => {
                     <img src="/icons/chevron-down.svg" alt="" className="product__chevron" />
                   </summary>
                   {renderFacts(details)}
+                </details>
+              )}
+
+              {product.safetyInfo && (
+                <details className="product__section product__details">
+                  <summary
+                    className="product__section-title product__summary"
+                    onClick={handleSectionClick('safety')}
+                  >
+                    {t('product.safety')}
+                    <img src="/icons/chevron-down.svg" alt="" className="product__chevron" />
+                  </summary>
+                  <p className="product__description">{product.safetyInfo}</p>
                 </details>
               )}
             </div>
