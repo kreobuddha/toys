@@ -40,15 +40,16 @@
 
   // The compact scale: desktops show the design smaller than drawn, a 16" MacBook (1728px) and
   // wider screens at 90%, smaller laptops at 85%. Tablets and phones keep their own sizes. fluid()
-  // and font-size() apply it.
-  --ui-scale: 1;
+  // and font-size() apply it through `--ui-scale`, which a compact page reduces further.
+  --ui-base: 1;
+  --ui-scale: var(--ui-base);
 
   @media (min-width: $bp-desktop) {
-    --ui-scale: 0.85;
+    --ui-base: 0.85;
   }
 
   @media (min-width: 1680px) {
-    --ui-scale: 0.9;
+    --ui-base: 0.9;
   }
 
   @each $size, $steps in $font-sizes {
@@ -131,5 +132,20 @@ button {
 .container {
   max-width: $design-width;
   margin-inline: auto;
-  padding-inline: $container-pad;
+  padding-inline: var(--container-pad, #{$container-pad});
+}
+
+// A compact page (the home page for now) on a desktop: its blocks, the header and the footer at
+// 80% of the usual scale, with side margins of about a tenth of the screen. Backgrounds still run
+// edge to edge; a block that keeps the full scale resets both properties (the home hero).
+.layout--compact {
+  @media (min-width: $bp-desktop) {
+    --ui-scale: calc(var(--ui-base) * 0.8);
+    --container-pad: max(#{$container-pad}, min(10vw, 192px));
+  }
+}
+
+.layout--compact .full-scale {
+  --ui-scale: var(--ui-base);
+  --container-pad: initial;
 }
