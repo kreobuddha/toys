@@ -254,6 +254,7 @@
       "email": "Enter your email address.",
       "emailInvalid": "Enter a valid email address, for example name@example.com.",
       "delivery": "Choose a delivery option.",
+      "cityOutsideArea": "We collect toys from homes in Amsterdam only. For another city, choose a drop-off point.",
       "description": "Describe the toy.",
       "submit": "Could not send the request. Please try again."
     },
