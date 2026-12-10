@@ -1,6 +1,6 @@
 import '../Legal/Legal.scss';
 import './BuybackPolicy.scss';
-import type { ReactElement } from 'react';
+import type { CSSProperties, ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { trackCta, trackEvent } from '@/analytics/analytics';
 import { SELL_FORM_ANCHOR } from '@/app/routes';
@@ -90,7 +90,10 @@ const BuybackPolicy = (): ReactElement => {
               <h2 id="buyback-toc-title" className="buyback__toc-title">
                 {t('buyback.tocTitle')}
               </h2>
-              <ul className="buyback__toc-list">
+              <ul
+                className="buyback__toc-list"
+                style={{ '--rows': Math.ceil(sections.length / 2) } as CSSProperties}
+              >
                 {sections.map((section) => (
                   <li key={section.id}>
                     <a

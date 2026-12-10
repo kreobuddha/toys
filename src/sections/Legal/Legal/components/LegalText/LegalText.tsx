@@ -1,7 +1,7 @@
 import type { ReactElement, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useLinks } from '@/app/useLinks';
-import type { Links } from '@/app/routes';
+import { SELL_FORM_ANCHOR, type Links } from '@/app/routes';
 import { pageType, trackEvent } from '@/analytics/analytics';
 import { openCookiePreferences } from '@/utils/cookieConsent';
 
@@ -27,6 +27,7 @@ const COOKIE_PREFERENCES = 'cookie-preferences';
 /** Site pages a text may link to as `page:<name>`. */
 const pageHref = (links: Links, page: string): string | undefined => {
   if (page === 'sellToUs') return links.sellToUs;
+  if (page === 'sellForm') return `${links.sellToUs}#${SELL_FORM_ANCHOR}`;
   if (page === 'buyback') return links.buyback;
   return page in links.legal ? links.legal[page as keyof Links['legal']] : undefined;
 };

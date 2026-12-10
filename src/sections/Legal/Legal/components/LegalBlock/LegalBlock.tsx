@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react';
+import clsx from 'clsx';
 import LegalText from '../LegalText/LegalText';
 import LegalTemplate from '../LegalTemplate/LegalTemplate';
 
@@ -13,6 +14,9 @@ export type ILegalBlock =
   | { lines: string[] }
   | { action: { label: string; href: string } }
   | { template: { title: string; lines: string[]; copy?: boolean } };
+
+/** "**KVK number:** 42124623": a labelled field, as opposed to a line of an address. */
+const FIELD_LINE = /^\*\*[^*]+:\*\*\s*\S/;
 
 interface LegalBlockProps {
   block: ILegalBlock;
@@ -43,7 +47,10 @@ const LegalBlock = ({ block }: LegalBlockProps): ReactElement => {
     return (
       <p className="legal__text">
         {block.lines.map((line) => (
-          <span key={line} className="legal__line">
+          <span
+            key={line}
+            className={clsx('legal__line', FIELD_LINE.test(line) && 'legal__line--field')}
+          >
             <LegalText text={line} />
           </span>
         ))}
