@@ -30,7 +30,9 @@
 
   // Paragraphs end without a lone word on the last line, at any width.
   p,
-  li {
+  li,
+  td,
+  th {
     text-wrap: pretty;
   }
 }
@@ -123,6 +125,11 @@
 
 .legal__line {
   display: block;
+}
+
+// Company details read as a list of fields: a little room between them, none inside an address.
+.legal__line--field + .legal__line--field {
+  margin-top: 7px;
 }
 
 .legal__list {

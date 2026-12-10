@@ -376,7 +376,7 @@
     },
     "privacy": {
       "title": "Privacy policy",
-      "updated": "Last updated: 8 December 2026",
+      "updated": "Last updated: 10 December 2026",
       "sections": [
         {
           "title": "Who is responsible for your data",
@@ -539,7 +539,7 @@
                 "**Shop opening notifications:** until the notification has been sent, plus 30 days.",
                 "**Marketing subscriptions:** until you unsubscribe or we no longer use your data for this purpose.",
                 "**Technical logs:** 30 days, unless required for a security investigation.",
-                "**Analytics and advertising data:** according to the retention settings of Google and Meta; in Google Analytics, no longer than 14 months.",
+                "**Analytics and advertising data:** User-level and event-level data in Google Analytics is retained for up to 14 months. Aggregated reports may be retained for longer. Advertising data is retained in accordance with the applicable settings and policies of Google and Meta.",
                 "**Consent records:** for as long as we rely on your consent and for a justified period afterwards to demonstrate compliance."
               ]
             },
@@ -635,15 +635,15 @@
           "We don’t buy:",
           {
             "items": [
-              "Broken toys or toys with significant damage.",
-              "Toys with missing parts that affect play, including incomplete puzzles.",
-              "Toys with permanent stains, mould or persistent unpleasant smells.",
-              "Soft toys and standalone textile toys.",
-              "Toys made entirely of cardboard, plastic, silicone or metal.",
-              "Large movement and ride-on toys, such as Pikler triangles, ride-on cars, balance bikes and bicycles.",
-              "Outdoor toys, including sandpit toys.",
-              "Bath toys.",
-              "Books.",
+              "Broken toys or toys with significant damage;",
+              "Toys with missing parts that affect play, including incomplete puzzles;",
+              "Toys with permanent stains, mould or persistent unpleasant smells;",
+              "Soft toys and standalone textile toys;",
+              "Toys made entirely of cardboard, plastic, silicone or metal;",
+              "Large movement and ride-on toys, such as Pikler triangles, ride-on cars, balance bikes and bicycles;",
+              "Outdoor toys, including sandpit toys;",
+              "Bath toys;",
+              "Books;",
               "Toys that fall outside our selection criteria."
             ]
           }
@@ -687,15 +687,15 @@
           {
             "subtitle": "Want an estimate first?"
           },
-          "Include a short description and a few clear photos in your [Sell to Us](page:sellToUs) request, so we can see what toys you have and assess their condition.",
-          "We’ll email you an approximate estimate based on our buyback prices. Your final offer will be confirmed once we’ve assessed your toys in person."
+          "Include a short description and a few clear photos in your [Sell to Us](page:sellForm) request, so we can see what toys you have and assess their condition.",
+          "We’ll email you an estimate based on our buyback prices. Your final offer will be confirmed once we’ve assessed your toys in person."
         ]
       },
       {
         "id": "handover",
         "title": "How to hand over your toys",
         "blocks": [
-          "Submit a request on our [Sell to Us](page:sellToUs) page and choose how you’d like to hand over your toys. We’ll email you to arrange the next steps.",
+          "Submit a request on our [Sell to Us](page:sellForm) page and choose how you’d like to hand over your toys. We’ll email you to arrange the next steps.",
           "Both options are free of charge.",
           {
             "cards": [
@@ -745,11 +745,9 @@
       }
     ],
     "pricing": {
-      "draftNote": "Example prices only — not final.",
       "groupLabel": "Brand group",
       "selected": "Selected brands",
       "other": "Other brands",
-      "note": "{{group}} · Price per toy or set",
       "tableLabel": "Buyback prices",
       "type": "Type of toy",
       "excellent": "Excellent",

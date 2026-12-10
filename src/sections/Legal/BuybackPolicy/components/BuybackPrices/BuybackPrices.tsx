@@ -38,7 +38,6 @@ const BuybackPrices = (): ReactElement => {
 
   return (
     <div className="buyback-prices">
-      <p className="buyback-prices__draft">{t('buyback.pricing.draftNote')}</p>
       <div
         className="buyback-prices__tabs"
         role="group"
@@ -59,48 +58,39 @@ const BuybackPrices = (): ReactElement => {
           </button>
         ))}
       </div>
-      <p id="buyback-prices-note" className="buyback-prices__note" aria-live="polite">
-        {t('buyback.pricing.note', { group: t(`buyback.pricing.${group}`) })}
-      </p>
-      <div className="buyback-prices__scroll">
-        <table
-          className="buyback-prices__table"
-          aria-label={t('buyback.pricing.tableLabel')}
-          aria-describedby="buyback-prices-note"
-        >
-          <thead>
-            <tr>
-              <th scope="col">{t('buyback.pricing.type')}</th>
-              <th scope="col">{t('buyback.pricing.excellent')}</th>
-              <th scope="col">{t('buyback.pricing.good')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {PRICE_GROUPS.map((row) =>
-              row.items ? (
-                <Fragment key={row.id}>
-                  <tr className="buyback-prices__group">
-                    <th scope="colgroup" colSpan={3}>
-                      {toys[row.id]}
-                    </th>
-                  </tr>
-                  {row.items.map((item) => (
-                    <tr key={item.id} className="buyback-prices__item">
-                      <td>{toys[item.id]}</td>
-                      {priceCells(item.prices[group])}
-                    </tr>
-                  ))}
-                </Fragment>
-              ) : (
-                <tr key={row.id} className="buyback-prices__standalone">
-                  <th scope="row">{toys[row.id]}</th>
-                  {row.prices && priceCells(row.prices[group])}
+      <table className="buyback-prices__table" aria-label={t('buyback.pricing.tableLabel')}>
+        <thead>
+          <tr>
+            <th scope="col">{t('buyback.pricing.type')}</th>
+            <th scope="col">{t('buyback.pricing.excellent')}</th>
+            <th scope="col">{t('buyback.pricing.good')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {PRICE_GROUPS.map((row) =>
+            row.items ? (
+              <Fragment key={row.id}>
+                <tr className="buyback-prices__group">
+                  <th scope="colgroup" colSpan={3}>
+                    {toys[row.id]}
+                  </th>
                 </tr>
-              )
-            )}
-          </tbody>
-        </table>
-      </div>
+                {row.items.map((item) => (
+                  <tr key={item.id} className="buyback-prices__item">
+                    <td>{toys[item.id]}</td>
+                    {priceCells(item.prices[group])}
+                  </tr>
+                ))}
+              </Fragment>
+            ) : (
+              <tr key={row.id} className="buyback-prices__standalone">
+                <th scope="row">{toys[row.id]}</th>
+                {row.prices && priceCells(row.prices[group])}
+              </tr>
+            )
+          )}
+        </tbody>
+      </table>
     </div>
   );
 };

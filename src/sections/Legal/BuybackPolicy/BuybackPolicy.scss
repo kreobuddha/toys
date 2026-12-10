@@ -18,7 +18,10 @@
 
 .buyback__toc-list {
   display: grid;
+  // Down the left column first, then the right one, as the sections follow each other.
+  grid-template-rows: repeat(var(--rows), auto);
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
   gap: 8px 24px;
   margin: 0;
   padding: 0;
@@ -27,7 +30,9 @@
   line-height: 1.4;
 
   @include mobile {
+    grid-template-rows: none;
     grid-template-columns: 1fr;
+    grid-auto-flow: row;
   }
 }
 
