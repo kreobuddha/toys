@@ -8,13 +8,22 @@ import girlBalloon from '@/assets/girl-balloon.svg?raw';
 
 const ILLUSTRATION = `data:image/svg+xml,${encodeURIComponent(girlBalloon)}`;
 
-/** Shown instead of the whole site when the backend cannot be reached. */
-const SiteUnavailable = (): ReactElement => {
+interface ISiteUnavailableProps {
+  /** What failed, for the `site_error` event: the backend by default. */
+  operation?: string;
+  errorCode?: string;
+}
+
+/** Shown instead of the whole site when the backend or a part of the site cannot be loaded. */
+const SiteUnavailable = ({
+  operation = 'api',
+  errorCode = 'unavailable',
+}: ISiteUnavailableProps): ReactElement => {
   const { t } = useTranslation();
 
   useEffect(() => {
-    trackSiteError('api', 'unavailable');
-  }, []);
+    trackSiteError(operation, errorCode);
+  }, [operation, errorCode]);
 
   return (
     <main className="container site-unavailable">
