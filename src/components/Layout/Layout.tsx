@@ -36,10 +36,12 @@ const Layout = (): ReactElement => {
   // clicked at the bottom of its own page). Back and forward keep the browser's own position, and
   // a change of the query alone (the shop's filters) does not move the page.
   // A link with an anchor (the Buyback Policy's Sell your toys) opens at that anchor instead,
-  // once the lazily loaded page has rendered it.
+  // once the lazily loaded page has rendered it, also when the site is opened by such a link.
   useEffect(() => {
     const before = previous.current;
     previous.current = { pathname, search };
+    // The page the site was opened on has the location key `default`.
+    if (key === 'default' && hash) return scrollToAnchor(hash.slice(1));
     if (navigationType === 'POP') return;
     if (hash) return scrollToAnchor(hash.slice(1));
     if (pathname !== before.pathname || search === before.search) window.scrollTo(0, 0);
