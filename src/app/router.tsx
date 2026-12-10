@@ -4,6 +4,7 @@ import { lazy } from 'react';
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { DEFAULT_LOCALE } from '@/i18n/locales';
 import Layout from '@components/Layout/Layout';
+import RouteError from '@components/RouteError/RouteError';
 import LocaleRoute from './LocaleRoute';
 import PrelaunchGate from './PrelaunchGate';
 import { LEGAL_PAGES, paths, type IRouteHandle } from './routes';
@@ -33,11 +34,12 @@ export const router = createBrowserRouter(
     {
       path: '/:locale',
       element: <LocaleRoute />,
+      errorElement: <RouteError />,
       children: [
         {
           element: <Layout />,
           children: [
-            { index: true, element: <Home />, handle: background(1) },
+            { index: true, element: <Home />, handle: { ...background(1), compact: true } },
             { path: paths.shop, element: <Shop />, handle: background(2) },
             {
               path: paths.product(),

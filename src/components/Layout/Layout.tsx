@@ -1,6 +1,7 @@
 import './Layout.scss';
 import { Suspense, useEffect, useLayoutEffect, useRef, type ReactElement } from 'react';
 import { Outlet, useLocation, useMatches, useNavigationType } from 'react-router-dom';
+import clsx from 'clsx';
 import Header from '@components/Header/Header';
 import Footer from '@components/Footer/Footer';
 import { useTranslation } from 'react-i18next';
@@ -36,10 +37,12 @@ const Layout = (): ReactElement => {
   // clicked at the bottom of its own page). Back and forward keep the browser's own position, and
   // a change of the query alone (the shop's filters) does not move the page.
   // A link with an anchor (the Buyback Policy's Sell your toys) opens at that anchor instead,
-  // once the lazily loaded page has rendered it.
+  // once the lazily loaded page has rendered it, also when the site is opened by such a link.
   useEffect(() => {
     const before = previous.current;
     previous.current = { pathname, search };
+    // The page the site was opened on has the location key `default`.
+    if (key === 'default' && hash) return scrollToAnchor(hash.slice(1));
     if (navigationType === 'POP') return;
     if (hash) return scrollToAnchor(hash.slice(1));
     if (pathname !== before.pathname || search === before.search) window.scrollTo(0, 0);
@@ -49,13 +52,15 @@ const Layout = (): ReactElement => {
   useLayoutEffect(() => {
     trackPageView();
   }, [pathname]);
-  const backgroundSeed = useMatches()
-    .map((match) => (match.handle as IRouteHandle | undefined)?.backgroundSeed)
+  const handles = useMatches().map((match) => match.handle as IRouteHandle | undefined);
+  const backgroundSeed = handles
+    .map((handle) => handle?.backgroundSeed)
     .findLast((seed) => seed !== undefined);
+  const compact = handles.some((handle) => handle?.compact);
   if (unavailable) return <SiteUnavailable />;
 
   return (
-    <div className="layout">
+    <div className={clsx('layout', compact && 'layout--compact')}>
       <Header />
       {/* The page and the footer share one background, so the toys fall on under the footer. */}
       <div className="layout__body">

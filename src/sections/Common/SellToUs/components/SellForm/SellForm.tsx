@@ -51,6 +51,12 @@ type FormField = (typeof FORM_FIELDS)[FieldPath] | 'delivery';
 const handoverOf = (delivery: string): string =>
   delivery === HOME_COLLECTION ? 'home_collection' : 'pickup_point';
 
+/** Toys are collected at home only here; the backend checks the city alone and trusts the rest. */
+const COLLECTION_CITY = 'Amsterdam';
+
+const isCollectionCity = (city: string): boolean =>
+  city.trim().toLocaleLowerCase('nl') === COLLECTION_CITY.toLocaleLowerCase('nl');
+
 const fieldOf = (path: string): FormField | undefined => {
   if (path in FORM_FIELDS) return FORM_FIELDS[path as FieldPath];
   return path.startsWith('deliveryInfo') ? 'delivery' : undefined;
@@ -189,7 +195,11 @@ const SellForm = (): ReactElement => {
         return field ? [{ field, reason }] : [];
       });
       for (const { field, reason } of named) {
-        setError(field, { message: validationMessage(reason) });
+        const message =
+          field === 'city' && reason === 'INVALID'
+            ? t('sellToUs.errors.cityOutsideArea')
+            : validationMessage(reason);
+        setError(field, { message });
       }
       const reason = errorReasonOf(error);
       const failure = reason ? errorMessage(reason) : t('sellToUs.errors.submit');
@@ -277,6 +287,9 @@ const SellForm = (): ReactElement => {
               title={t('sellToUs.pickupAddress')}
               notesLabel={t('sellToUs.pickupNotes')}
               notesPlaceholder={t('sellToUs.pickupNotesPlaceholder')}
+              validateCity={(city) =>
+                isCollectionCity(city) || t('sellToUs.errors.cityOutsideArea')
+              }
             />
           </div>
         )}

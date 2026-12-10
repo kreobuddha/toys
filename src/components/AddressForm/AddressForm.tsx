@@ -16,6 +16,8 @@ interface AddressFormProps {
   title: string;
   notesLabel: string;
   notesPlaceholder: string;
+  /** An extra rule for the city, such as a service area: true when it fits, else the message. */
+  validateCity?: (city: string) => true | string;
 }
 
 /**
@@ -23,7 +25,12 @@ interface AddressFormProps {
  * in the street and the city; the customer can still overwrite them, and a missing lookup never
  * blocks the form.
  */
-const AddressForm = ({ title, notesLabel, notesPlaceholder }: AddressFormProps): ReactElement => {
+const AddressForm = ({
+  title,
+  notesLabel,
+  notesPlaceholder,
+  validateCity,
+}: AddressFormProps): ReactElement => {
   const { t } = useTranslation();
   const {
     register,
@@ -107,7 +114,10 @@ const AddressForm = ({ title, notesLabel, notesPlaceholder }: AddressFormProps):
         placeholder={t('address.city')}
         autoComplete="address-level2"
         error={errors.city?.message}
-        {...register('city', { required: t('address.errors.cityRequired') })}
+        {...register('city', {
+          required: t('address.errors.cityRequired'),
+          validate: validateCity,
+        })}
       />
       <Textarea
         id="deliveryNotes"

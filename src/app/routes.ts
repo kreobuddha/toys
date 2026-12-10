@@ -82,4 +82,6 @@ export const buildLinks = (locale: Locale): Links => {
 export interface IRouteHandle {
   /** Seed of the falling toys background behind the page and the footer; none when absent. */
   backgroundSeed?: number;
+  /** Shown smaller, with wider side margins, on desktops (`.layout--compact`). */
+  compact?: boolean;
 }

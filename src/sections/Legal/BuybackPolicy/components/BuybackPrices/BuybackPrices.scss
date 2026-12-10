@@ -2,6 +2,10 @@
 @use '@/styles/mixins' as *;
 
 .buyback-prices {
+  // The brand switch sticks under the site's header, and the column headings under the switch.
+  --tabs-height: 56px;
+  --tabs-ring: 8px;
+
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -10,15 +14,14 @@
   border-radius: fluid(20px, 14px);
 }
 
-.buyback-prices__draft {
-  margin: 0;
-  color: var(--dark-pink);
-  font-weight: 600;
-  font-size: font-size(20px);
-}
-
-// One rounded grey bar with two equal tabs; the chosen one is filled blue-green.
+// One rounded grey bar with two equal tabs; the chosen one is filled blue-green. A white ring
+// around it hides the rows scrolling under it while it sticks.
 .buyback-prices__tabs {
+  position: sticky;
+  top: calc(var(--header-height, 0px) + var(--tabs-ring));
+  z-index: 2;
+  height: var(--tabs-height);
+  box-shadow: 0 0 0 var(--tabs-ring) var(--white);
   display: flex;
   gap: 4px;
   padding: 4px;
@@ -38,6 +41,8 @@
   font: inherit;
   font-weight: 600;
   font-size: font-size(20px);
+  // One line, so the sticky bar keeps its height on phones.
+  white-space: nowrap;
   cursor: pointer;
 
   &:hover:not(&--active) {
@@ -53,16 +58,6 @@
     outline: 2px solid var(--blue-green);
     outline-offset: 2px;
   }
-}
-
-.buyback-prices__note {
-  margin: 0;
-  color: var(--color-muted);
-  font-size: font-size(18px);
-}
-
-.buyback-prices__scroll {
-  overflow-x: auto;
 }
 
 .buyback-prices__table {
@@ -85,8 +80,15 @@
     text-align: center;
   }
 
+  // The column headings stay in view under the site's header while the table scrolls past.
   thead th {
+    position: sticky;
+    // 1px under the ring, so no sliver of a row shows between them.
+    top: calc(var(--header-height, 0px) + var(--tabs-height) + 2 * var(--tabs-ring) - 1px);
+    z-index: 1;
+    background: var(--white);
     font-weight: 600;
+    box-shadow: inset 0 -1px 0 var(--light-grey);
   }
 
   tr:last-child > * {
@@ -94,16 +96,12 @@
   }
 }
 
-.buyback-prices__group th {
-  background: var(--cream);
-  color: var(--brown);
-  font-weight: 600;
-  text-align: left;
-}
-
+// Every main category reads the same, with sub-items under it or with prices of its own.
+.buyback-prices__group th,
 .buyback-prices__standalone th {
   color: var(--brown);
   font-weight: 600;
+  text-align: left;
 }
 
 .buyback-prices__item td:first-child {
