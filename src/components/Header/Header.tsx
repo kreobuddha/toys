@@ -14,9 +14,11 @@ const useHeaderHeight = (): ((element: HTMLElement | null) => (() => void) | und
   useCallback((element: HTMLElement | null) => {
     if (!element) return undefined;
     const root = document.documentElement;
-    const observer = new ResizeObserver(() =>
-      root.style.setProperty('--header-height', `${element.offsetHeight}px`)
-    );
+    const publish = (): void =>
+      root.style.setProperty('--header-height', `${element.offsetHeight}px`);
+    // Right away too: the observer only reports on a rendered frame, which a hidden tab may not get.
+    publish();
+    const observer = new ResizeObserver(publish);
     observer.observe(element);
     return () => {
       observer.disconnect();
