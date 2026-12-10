@@ -48,6 +48,8 @@ export interface IProduct {
   conditionNotes?: string;
   /** What a set includes, when the toy is a set. */
   setContents?: string;
+  /** Precautions for using this toy, shown before purchase. */
+  safetyInfo?: string;
 }
 
 /**
